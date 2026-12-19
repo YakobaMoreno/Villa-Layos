@@ -15,6 +15,12 @@ ROOT = Path(__file__).resolve().parents[1]
 STAGING = ROOT / 'tmp/vistas-parcelas'
 
 
+def add_return_link(text, parcel_id):
+    text = text.replace('</head>', '<link rel="stylesheet" href="../viewer-navigation.css?v=1">\n</head>', 1)
+    link = f'<a id="return-to-parcel" href="../../../index.html?parcela={html.escape(parcel_id, quote=True)}#ficha" target="_self"><span aria-hidden="true">×</span> Volver a la ficha</a>'
+    return text.replace('<body>', '<body>\n' + link, 1)
+
+
 def ranges(data):
     points = [p for line in data['profiles'] for p in line['points']]
     x = math.ceil(max(p['distance'] for p in points) / 5) * 5
@@ -118,6 +124,7 @@ def main():
         text=(dest/'index.html').read_text()
         for name in ('threejs/','Qgis2threejs.js','Qgis2threejs.css','Qgis2threejs.png'):
             text=text.replace('./'+name,'../shared/'+name)
+        text=add_return_link(text,pid)
         (dest/'index.html').write_text(text)
         out=ROOT/'assets/profiles'/pid;out.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(src/'profiles.csv',out/'profiles.csv')

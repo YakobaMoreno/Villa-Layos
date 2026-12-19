@@ -1,0 +1,21 @@
+#return-to-parcel {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  right: calc(env(safe-area-inset-right, 0px) + 10px);
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #176a53;
+  border-radius: 9px;
+  background: #fff;
+  color: #173b37;
+  box-shadow: 0 2px 8px #0003;
+  font: 600 15px/1.2 system-ui, sans-serif;
+  text-decoration: none;
+}
+#return-to-parcel span { font-size: 26px; font-weight: 400; }
+#return-to-parcel:focus-visible { outline: 3px solid #d23b58; outline-offset: 3px; }
+#header { top: calc(env(safe-area-inset-top, 0px) + 64px); right: 12px; }

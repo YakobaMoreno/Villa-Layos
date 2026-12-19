@@ -18,7 +18,7 @@ const views = [
   ["about", "i", "About"]
 ];
 
-const BUILD = "20261219-1";
+const BUILD = "20261219-2";
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 const num = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 1 });
 let DATA;
@@ -427,6 +427,8 @@ function renderFicha() {
     <div id="parcelCard"></div>
   `;
   $("#parcelSelect").addEventListener("change", drawFicha);
+  const requestedParcel = new URLSearchParams(location.search).get("parcela");
+  if (DATA.parcels.some((p) => p.id === requestedParcel)) $("#parcelSelect").value = requestedParcel;
   drawFicha();
 }
 
