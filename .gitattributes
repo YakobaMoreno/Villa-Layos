@@ -1,1 +1,3 @@
 *.pdf binary
+# Bibliotecas de Qgis2threejs exportadas sin reformatear.
+assets/3d/shared/** -whitespace

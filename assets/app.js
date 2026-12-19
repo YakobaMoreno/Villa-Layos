@@ -18,7 +18,7 @@ const views = [
   ["about", "i", "About"]
 ];
 
-const BUILD = "20261109-2";
+const BUILD = "20261219-1";
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 const num = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 1 });
 let DATA;
@@ -454,18 +454,21 @@ function drawFicha() {
         ${t.hasReport ? rows([
           ["Referencia", esc(t.reference)],
           ["Pendiente media plano", `${num.format(t.slope)}%`],
-          ["Categoría calculada", esc(slopeClass(t.slope))],
+          ...(t.localMeanSlope != null ? [["Pendiente media local MDT02", `${num.format(t.localMeanSlope)}%`], ["Pendiente local p95 / máxima", `${num.format(t.localP95Slope)} / ${num.format(t.localMaxSlope)}%`]] : []),
+          ["Categoría por pendiente del plano", esc(slopeClass(t.slope))],
           ["Cotas mínima / máxima", `${num.format(t.zMin)} / ${num.format(t.zMax)} m`],
           ["Desnivel", `${num.format(t.relief)} m`],
           ["RMSE plano", `${num.format(t.rmse)} m`],
           ["Fuente", `${esc(t.crs)}, malla ${t.gridM} m, vuelo ${t.sourceYear}`],
-          ["Informe", pdfButton(t.report, "PDF preliminar")]
+          ["Informe", pdfButton(t.report, "PDF preliminar")],
+          ...(t.viewer3d ? [["Vista 3D", pdfButton(t.viewer3d, "Abrir vista 3D")]] : []),
+          ...(t.profiles ? [["Perfiles del terreno", pdfButton(t.profiles, "Explorar perfiles") + " " + pdfButton(t.profilesPdf, "PDF de perfiles")]] : [])
         ]) : `<p class="sub">${esc(t.quality)}</p>`}
       </div>
     </div>
     <div class="grid cols-2">
       <div class="card"><h3>Documentación disponible</h3><ul class="list">${p.docs.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div>
-      <div class="card"><h3>Riesgos</h3><ul class="list"><li>Coste de obra civil pendiente de validar.</li><li>Nota simple, cargas y urbanismo no cerrados.</li><li>${esc(t.quality)}</li></ul></div>
+      <div class="card"><h3>Riesgos</h3><ul class="list">${p.note ? `<li>${esc(p.note)}</li>` : ""}<li>Coste de obra civil pendiente de validar.</li><li>Nota simple, cargas y urbanismo no cerrados.</li><li>${esc(t.quality)}</li></ul></div>
     </div>
   `;
 }
@@ -538,7 +541,7 @@ function renderTopografia() {
         ${withTopo.map((p) => stat(p.name, `${num.format(p.topography.slope)}%`, `${slopeClass(p.topography.slope)} · ${num.format(p.topography.relief)} m desnivel`)).join("")}
       </div>
       <div class="table-wrap scroll-table"><table class="data-table"><thead><tr><th>Parcela</th><th class="num">Pendiente</th><th class="num">Desnivel</th><th class="num">Cotas</th><th class="num">RMSE</th><th>Informe</th></tr></thead><tbody>
-        ${withTopo.map((p) => `<tr><td><strong>${esc(p.name)}</strong><br><span class="source">${esc(p.topography.reference)}</span></td><td class="num">${num.format(p.topography.slope)}%</td><td class="num">${num.format(p.topography.relief)} m</td><td class="num">${num.format(p.topography.zMin)}-${num.format(p.topography.zMax)} m</td><td class="num">${num.format(p.topography.rmse)} m</td><td>${pdfButton(p.topography.report, "PDF")}</td></tr>`).join("")}
+        ${withTopo.map((p) => `<tr><td><strong>${esc(p.name)}</strong><br><span class="source">${esc(p.topography.reference)}</span></td><td class="num">${num.format(p.topography.slope)}%</td><td class="num">${num.format(p.topography.relief)} m</td><td class="num">${num.format(p.topography.zMin)}-${num.format(p.topography.zMax)} m</td><td class="num">${num.format(p.topography.rmse)} m</td><td>${pdfButton(p.topography.report, "PDF")}${p.topography.viewer3d ? " " + pdfButton(p.topography.viewer3d, "3D") : ""}${p.topography.profiles ? " " + pdfButton(p.topography.profiles, "Perfiles") : ""}</td></tr>`).join("")}
       </tbody></table></div>
     </div>
   `;

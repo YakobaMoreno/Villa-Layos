@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-09-19",
+  "updatedAt": "2026-12-19",
   "project": {
     "name": "Villa Layos",
     "location": "Layos Golf, Toledo",
@@ -33,6 +33,91 @@
     "scenario": "desfavorable"
   },
   "parcels": [
+    {
+      "id": "alcotan-57",
+      "phones": [],
+      "name": "Alcotán 57",
+      "price": 33900,
+      "area": 731,
+      "manualSlope": "Inclinada",
+      "golfViews": "Pendiente",
+      "golfShare": "Pendiente",
+      "seller": "Agencia",
+      "contact": "Amâbit Toledo",
+      "ibi": null,
+      "status": "En observación",
+      "note": "Anuncio guardado: 33.900 EUR, 731 m², agencia Amâbit Toledo (ref. P230). Parcela urbana según la documentación catastral indicada por el propietario del proyecto; la etiqueta del anuncio se considera un error comercial. MDT02: pendiente general 8,15%, media local 10,77%, p95 18,49%, desnivel 3,87 m, bajada NE. Vistas, acción de golf, suministros, teléfono e IBI pendientes.",
+      "link": "https://www.idealista.com/inmueble/111955361/",
+      "docs": [
+        "Anuncio",
+        "Croquis catastral",
+        "Informe topográfico preliminar"
+      ],
+      "documentation": [
+        {
+          "name": "Anuncio",
+          "status": "disponible",
+          "action": "PDF local revisado; precio de 33.900 EUR, agencia Amâbit Toledo, referencia P230."
+        },
+        {
+          "name": "Informe topográfico QGIS",
+          "status": "disponible",
+          "action": "MDT02 preliminar; contrastar cotas, linderos y rasante mediante levantamiento."
+        },
+        {
+          "name": "Normativa / urbanismo",
+          "status": "pendiente",
+          "action": "Confirmar edificabilidad, ocupación, retranqueos y plantas por escrito."
+        },
+        {
+          "name": "Nota simple actualizada",
+          "status": "pendiente",
+          "action": "Solicitar nota simple actualizada."
+        },
+        {
+          "name": "Cargas y titularidad",
+          "status": "pendiente",
+          "action": "Revisar con nota simple."
+        },
+        {
+          "name": "Deudas urbanización / comunidad",
+          "status": "pendiente",
+          "action": "Solicitar certificado de deudas y cuotas."
+        },
+        {
+          "name": "Suministros y acometidas",
+          "status": "pendiente",
+          "action": "Confirmar disponibilidad efectiva y costes."
+        },
+        {
+          "name": "Valor de referencia fiscal",
+          "status": "pendiente",
+          "action": "Consultar antes de calcular impuestos definitivos."
+        }
+      ],
+      "topography": {
+        "hasReport": true,
+        "reference": "8028629VK0082N",
+        "sourceYear": "sin verificar",
+        "crs": "EPSG:25830",
+        "gridM": 2,
+        "areaM2": 731.2242431640625,
+        "zMin": 655.1589848571749,
+        "zMax": 659.033474064646,
+        "relief": 3.874489207471129,
+        "slope": 8.153563479701068,
+        "localMeanSlope": 10.769824133544672,
+        "localP95Slope": 18.488552474975588,
+        "localMaxSlope": 21.700815200805664,
+        "rmse": 0.18361692328321785,
+        "downslopeAzimuth": 58.16681825968442,
+        "report": "assets/reports/alcotan-57-topografia.pdf",
+        "profiles": "assets/profiles/alcotan-57/index.html",
+        "profilesPdf": "assets/profiles/alcotan-57/profiles.pdf",
+        "viewer3d": "assets/3d/alcotan-57/index.html",
+        "quality": "MDT02 IGN/CNIG de 2 m. Fecha de vuelo sin verificar. Análisis preliminar; requiere levantamiento profesional."
+      }
+    },
     {
       "id": "alcotan-52",
       "phones": ["600436146"],
@@ -73,6 +158,9 @@
         "rmse": 0.152,
         "downslopeAzimuth": 43.2,
         "report": "assets/reports/alcotan-52-topografia.pdf",
+        "viewer3d": "assets/3d/alcotan-52/index.html",
+        "profiles": "assets/profiles/alcotan-52/index.html",
+        "profilesPdf": "assets/profiles/alcotan-52/profiles.pdf",
         "quality": "MDT02 IGN/CNIG 2019. Preliminar; no sustituye levantamiento profesional."
       }
     },
@@ -151,6 +239,9 @@
         "rmse": 0.385,
         "downslopeAzimuth": 232.531,
         "report": "assets/reports/aguila-real-84-topografia.pdf",
+        "viewer3d": "assets/3d/aguila-real-84/index.html",
+        "profiles": "assets/profiles/aguila-real-84/index.html",
+        "profilesPdf": "assets/profiles/aguila-real-84/profiles.pdf",
         "quality": "MDT02 IGN/CNIG + QGIS. Preliminar."
       }
     },
@@ -229,6 +320,9 @@
         "rmse": 0.324,
         "downslopeAzimuth": 182.292,
         "report": "assets/reports/aguila-real-137-topografia.pdf",
+        "viewer3d": "assets/3d/aguila-real-137/index.html",
+        "profiles": "assets/profiles/aguila-real-137/index.html",
+        "profilesPdf": "assets/profiles/aguila-real-137/profiles.pdf",
         "quality": "MDT02 IGN/CNIG + QGIS. Preliminar."
       }
     },
@@ -307,6 +401,9 @@
         "rmse": 0.23,
         "downslopeAzimuth": 344.285,
         "report": "assets/reports/alcotan-6-topografia.pdf",
+        "viewer3d": "assets/3d/alcotan-6/index.html",
+        "profiles": "assets/profiles/alcotan-6/index.html",
+        "profilesPdf": "assets/profiles/alcotan-6/profiles.pdf",
         "quality": "MDT02 IGN/CNIG + QGIS. Preliminar."
       }
     },
@@ -385,6 +482,9 @@
         "rmse": 0.189,
         "downslopeAzimuth": 57.874,
         "report": "assets/reports/alcotan-20-topografia.pdf",
+        "viewer3d": "assets/3d/alcotan-20/index.html",
+        "profiles": "assets/profiles/alcotan-20/index.html",
+        "profilesPdf": "assets/profiles/alcotan-20/profiles.pdf",
         "quality": "MDT02 IGN/CNIG + QGIS. Preliminar."
       }
     },
@@ -462,6 +562,9 @@
         "rmse": 0.105,
         "downslopeAzimuth": 67.219,
         "report": "assets/reports/alcotan-25-topografia.pdf",
+        "viewer3d": "assets/3d/alcotan-25/index.html",
+        "profiles": "assets/profiles/alcotan-25/index.html",
+        "profilesPdf": "assets/profiles/alcotan-25/profiles.pdf",
         "quality": "MDT02 IGN/CNIG + QGIS. Preliminar."
       }
     },
@@ -540,6 +643,9 @@
         "rmse": 0.114,
         "downslopeAzimuth": 56.814,
         "report": "assets/reports/alcotan-41-topografia.pdf",
+        "viewer3d": "assets/3d/alcotan-41/index.html",
+        "profiles": "assets/profiles/alcotan-41/index.html",
+        "profilesPdf": "assets/profiles/alcotan-41/profiles.pdf",
         "quality": "MDT02 IGN/CNIG + QGIS. Preliminar."
       }
     },
@@ -619,6 +725,9 @@
         "rmse": 0.137,
         "downslopeAzimuth": 62.103,
         "report": "assets/reports/alimoche-21-topografia.pdf",
+        "viewer3d": "assets/3d/alimoche-21/index.html",
+        "profiles": "assets/profiles/alimoche-21/index.html",
+        "profilesPdf": "assets/profiles/alimoche-21/profiles.pdf",
         "quality": "MDT02 IGN/CNIG + QGIS. Preliminar."
       }
     },
@@ -696,6 +805,9 @@
         "rmse": 0.12,
         "downslopeAzimuth": 71.224,
         "report": "assets/reports/alcotan-29-topografia.pdf",
+        "viewer3d": "assets/3d/alcotan-29/index.html",
+        "profiles": "assets/profiles/alcotan-29/index.html",
+        "profilesPdf": "assets/profiles/alcotan-29/profiles.pdf",
         "quality": "MDT02 IGN/CNIG + QGIS. Preliminar."
       }
     },
@@ -773,6 +885,9 @@
         "rmse": 0.103,
         "downslopeAzimuth": 48.913,
         "report": "assets/reports/alcotan-46-topografia.pdf",
+        "viewer3d": "assets/3d/alcotan-46/index.html",
+        "profiles": "assets/profiles/alcotan-46/index.html",
+        "profilesPdf": "assets/profiles/alcotan-46/profiles.pdf",
         "quality": "MDT02 IGN/CNIG + QGIS. Preliminar."
       }
     },
@@ -851,6 +966,9 @@
         "rmse": 0.124,
         "downslopeAzimuth": 63.08,
         "report": "assets/reports/alimoche-23-topografia.pdf",
+        "viewer3d": "assets/3d/alimoche-23/index.html",
+        "profiles": "assets/profiles/alimoche-23/index.html",
+        "profilesPdf": "assets/profiles/alimoche-23/profiles.pdf",
         "quality": "MDT02 IGN/CNIG + QGIS. Preliminar."
       }
     },
@@ -929,6 +1047,9 @@
         "rmse": 0.187,
         "downslopeAzimuth": 45.691,
         "report": "assets/reports/alimoche-49-topografia.pdf",
+        "viewer3d": "assets/3d/alimoche-49/index.html",
+        "profiles": "assets/profiles/alimoche-49/index.html",
+        "profilesPdf": "assets/profiles/alimoche-49/profiles.pdf",
         "quality": "MDT02 IGN/CNIG + QGIS. Preliminar."
       }
     },
@@ -1007,6 +1128,9 @@
         "rmse": 0.711,
         "downslopeAzimuth": 248.717,
         "report": "assets/reports/herrerillo-4-topografia.pdf",
+        "viewer3d": "assets/3d/herrerillo-4/index.html",
+        "profiles": "assets/profiles/herrerillo-4/index.html",
+        "profilesPdf": "assets/profiles/herrerillo-4/profiles.pdf",
         "quality": "MDT02 IGN/CNIG + QGIS. Preliminar."
       }
     },
@@ -1085,6 +1209,9 @@
         "rmse": 0.341,
         "downslopeAzimuth": 210.271,
         "report": "assets/reports/herrerillo-14-topografia.pdf",
+        "viewer3d": "assets/3d/herrerillo-14/index.html",
+        "profiles": "assets/profiles/herrerillo-14/index.html",
+        "profilesPdf": "assets/profiles/herrerillo-14/profiles.pdf",
         "quality": "MDT02 IGN/CNIG + QGIS. Preliminar."
       }
     },
@@ -1163,6 +1290,9 @@
         "rmse": 0.091,
         "downslopeAzimuth": 163.443,
         "report": "assets/reports/herrerillo-44-topografia.pdf",
+        "viewer3d": "assets/3d/herrerillo-44/index.html",
+        "profiles": "assets/profiles/herrerillo-44/index.html",
+        "profilesPdf": "assets/profiles/herrerillo-44/profiles.pdf",
         "quality": "MDT02 IGN/CNIG + QGIS. Preliminar."
       }
     },
@@ -1241,6 +1371,9 @@
         "rmse": 0.254,
         "downslopeAzimuth": 334.432,
         "report": "assets/reports/herrerillo-52-topografia.pdf",
+        "viewer3d": "assets/3d/herrerillo-52/index.html",
+        "profiles": "assets/profiles/herrerillo-52/index.html",
+        "profilesPdf": "assets/profiles/herrerillo-52/profiles.pdf",
         "quality": "MDT02 IGN/CNIG + QGIS. Preliminar."
       }
     },
@@ -1319,6 +1452,9 @@
         "rmse": 0.306,
         "downslopeAzimuth": 281.806,
         "report": "assets/reports/rascon-13-topografia.pdf",
+        "viewer3d": "assets/3d/rascon-13/index.html",
+        "profiles": "assets/profiles/rascon-13/index.html",
+        "profilesPdf": "assets/profiles/rascon-13/profiles.pdf",
         "quality": "MDT02 IGN/CNIG + QGIS. Preliminar."
       }
     },
@@ -1397,6 +1533,9 @@
         "rmse": 0.365,
         "downslopeAzimuth": 1.239,
         "report": "assets/reports/zorzal-2-topografia.pdf",
+        "viewer3d": "assets/3d/zorzal-2/index.html",
+        "profiles": "assets/profiles/zorzal-2/index.html",
+        "profilesPdf": "assets/profiles/zorzal-2/profiles.pdf",
         "quality": "MDT02 IGN/CNIG + QGIS. Preliminar."
       }
     },
@@ -1475,6 +1614,9 @@
         "rmse": 0.432,
         "downslopeAzimuth": 256.946,
         "report": "assets/reports/zorzal-29-topografia.pdf",
+        "viewer3d": "assets/3d/zorzal-29/index.html",
+        "profiles": "assets/profiles/zorzal-29/index.html",
+        "profilesPdf": "assets/profiles/zorzal-29/profiles.pdf",
         "quality": "MDT02 IGN/CNIG + QGIS. Preliminar."
       }
     }
