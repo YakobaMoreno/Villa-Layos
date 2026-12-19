@@ -2,10 +2,8 @@ const views = [
   ["inicio", "⌂", "Inicio"],
   ["resumen", "⌂", "Resumen"],
   ["parcelas", "▤", "Parcelas"],
-  ["ficha", "◫", "Ficha de parcela"],
   ["comparativa", "◎", "Comparativa"],
   ["costes", "€", "Costes"],
-  ["topografia", "▱", "Topografía"],
   ["vivienda", "⌁", "Vivienda"],
   ["modelos", "▧", "Modelos"],
   ["simulador", "◈", "Simulador"],
@@ -18,7 +16,8 @@ const views = [
   ["about", "i", "About"]
 ];
 
-const BUILD = "20261219-2";
+const BUILD = "20261219-3";
+const parcelViews = [["parcelas", "Listado"], ["ficha", "Ficha"], ["topografia", "Topografía"]];
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 const num = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 1 });
 let DATA;
@@ -258,8 +257,9 @@ function openView(id, options = {}) {
   if (id === "ingresos") renderIngresos();
   if (id === "viabilidad") renderViabilidad();
   $$(".view").forEach((view) => view.classList.toggle("active", view.id === id));
-  $$("#nav button").forEach((button) => button.classList.toggle("active", button.dataset.view === id));
-  const active = views.find(([viewId]) => viewId === id);
+  const navId = parcelViews.some(([viewId]) => viewId === id) ? "parcelas" : id;
+  $$("#nav button").forEach((button) => button.classList.toggle("active", button.dataset.view === navId));
+  const active = views.find(([viewId]) => viewId === navId);
   $("#mobileTitle").textContent = active ? active[2] : "Villa Layos";
   $("#sidebar").classList.remove("open");
   $("#menuButton").classList.remove("open");
@@ -267,6 +267,12 @@ function openView(id, options = {}) {
   if (!options.preserveScroll) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   if (location.hash !== `#${id}`) history.replaceState(null, "", `#${id}`);
   updatePlanProgress();
+}
+
+function openHashView() {
+  const hash = location.hash.slice(1) === "gestiones" ? "entrevistas" : location.hash.slice(1);
+  const known = views.some(([id]) => id === hash) || parcelViews.some(([id]) => id === hash);
+  openView(known ? hash : "inicio");
 }
 
 function renderInicio() {
@@ -357,19 +363,51 @@ function renderResumen() {
   `;
 }
 
+function parcelNavigation(active) {
+  return `<nav class="parcel-navigation" aria-label="Secciones de Parcelas">${parcelViews.map(([id, label]) => `<button type="button" data-parcel-view="${id}" aria-pressed="${id === active}">${label}</button>`).join("")}</nav>`;
+}
+
+function openParcel(id) {
+  if (!DATA.parcels.some((p) => p.id === id)) return;
+  $("#parcelSelect").value = id;
+  drawFicha();
+  const url = new URL(location.href);
+  url.searchParams.set("parcela", id);
+  history.replaceState(null, "", url);
+  openView("ficha");
+}
+
+function parcelCard(p) {
+  const t = p.topography;
+  return `<article class="parcel-mobile-card">
+    <div class="parcel-card-heading"><button type="button" class="parcel-name" data-parcel-id="${esc(p.id)}">${esc(p.name)}</button>${statusBadge(p.status)}</div>
+    <dl class="parcel-card-metrics">
+      <div><dt>Precio anunciado</dt><dd>${money.format(p.price)}</dd></div>
+      <div><dt>Superficie</dt><dd>${num.format(p.area)} m²</dd></div>
+      <div><dt>Coste desfavorable</dt><dd>${money.format(acquisitionCost(p))}</dd></div>
+      <div><dt>Pendiente del plano</dt><dd>${t.hasReport ? `${num.format(t.slope)} %` : esc(p.manualSlope)}</dd></div>
+    </dl>
+    <p class="source">${t.hasReport ? `${num.format(t.relief)} m de desnivel · ` : ""}Vistas al golf: ${esc(p.golfViews)} · ${esc(p.seller)}</p>
+    ${p.note ? `<p class="parcel-card-note">${esc(p.note)}</p>` : ""}
+    <div class="parcel-card-actions"><button type="button" class="button-link" data-parcel-id="${esc(p.id)}">Ficha completa</button>${t.viewer3d ? pdfButton(t.viewer3d, "Vista 3D") : ""}${t.profiles ? pdfButton(t.profiles, "Perfiles") : ""}</div>
+  </article>`;
+}
+
 function renderParcelas() {
   $("#parcelas").innerHTML = `
-    ${header("Inventario", "Parcelas comparables", "Tabla filtrable con coste desfavorable, topografía QGIS, atributos de golf y estado documental.", `
-      <div class="toolbar sticky-toolbar">
-        <input id="parcelSearch" placeholder="Buscar parcela, vendedor, contacto o nota">
-        <select id="parcelStatus"><option value="">Todos los estados</option>${[...new Set(DATA.parcels.map((p) => p.status))].map((s) => `<option>${esc(s)}</option>`).join("")}</select>
-        <select id="parcelTopo"><option value="">Toda la topografía</option><option value="qgis">Con informe QGIS</option><option value="manual">Solo manual</option></select>
-        <select id="parcelSort"><option value="rank">Orden: ranking</option><option value="price">Precio anuncio</option><option value="total">Precio total</option><option value="slope">Inclinación</option><option value="seller">Vendedor</option></select>
-        <select id="parcelSortDir"><option value="asc">Menor a mayor</option><option value="desc">Mayor a menor</option></select>
-      </div>
+    ${header("Inventario", "Parcelas", "Listado, ficha completa y topografía de cada terreno en un mismo lugar.", `
+      ${parcelNavigation("parcelas")}
+      <input class="parcel-search" id="parcelSearch" aria-label="Buscar parcelas" placeholder="Buscar parcela, vendedor o nota">
+      <details class="parcel-filters"><summary>Filtrar y ordenar</summary><div class="parcel-filter-grid">
+        <label>Estado<select id="parcelStatus"><option value="">Todos los estados</option>${[...new Set(DATA.parcels.map((p) => p.status))].map((s) => `<option>${esc(s)}</option>`).join("")}</select></label>
+        <label>Informes<select id="parcelTopo"><option value="">Toda la topografía</option><option value="qgis">Con informe QGIS</option><option value="manual">Solo manual</option></select></label>
+        <label>Ordenar por<select id="parcelSort"><option value="rank">Ranking</option><option value="price">Precio anuncio</option><option value="total">Precio total</option><option value="slope">Inclinación</option><option value="seller">Vendedor</option></select></label>
+        <label>Dirección<select id="parcelSortDir"><option value="asc">Menor a mayor</option><option value="desc">Mayor a menor</option></select></label>
+      </div></details><p class="source" id="parcelCount" aria-live="polite"></p>
     `)}
     <div class="scroll-body table-scroll-body">
-      <div class="table-wrap scroll-table"><table class="data-table parcel-table"><colgroup><col><col><col><col><col><col><col><col></colgroup><thead><tr>
+      <div id="parcelCards" class="parcel-card-grid"></div>
+      <div class="table-wrap scroll-table parcel-desktop-table"><table class="data-table parcel-table"><colgroup><col><col><col><col><col><col><col><col></colgroup><thead><tr>
         <th>Parcela</th><th class="num">Precio</th><th class="num">Total desf.</th><th class="num">€/m²</th><th>Pendiente</th><th>Golf</th><th>Vendedor</th><th>Estado</th>
       </tr></thead><tbody id="parcelRows"></tbody></table></div>
     </div>
@@ -403,7 +441,7 @@ function drawParcelRows() {
   });
   $("#parcelRows").innerHTML = filtered.map((p) => `
     <tr>
-      <td><strong>${esc(p.name)}</strong><span class="source parcel-note">${esc(p.note || "Sin nota adicional")}</span></td>
+      <td><button type="button" class="parcel-name" data-parcel-id="${esc(p.id)}">${esc(p.name)}</button><span class="source parcel-note">${esc(p.note || "Sin nota adicional")}</span></td>
       <td class="num nowrap">${money.format(p.price)}</td>
       <td class="num nowrap">${money.format(acquisitionCost(p))}</td>
       <td class="num nowrap">${money.format(perM2(p))}</td>
@@ -413,6 +451,8 @@ function drawParcelRows() {
       <td>${statusBadge(p.status)}</td>
     </tr>
   `).join("");
+  $("#parcelCards").innerHTML = filtered.map(parcelCard).join("");
+  $("#parcelCount").textContent = `${filtered.length} de ${DATA.parcels.length} parcelas`;
 }
 
 function statusBadge(status) {
@@ -422,11 +462,11 @@ function statusBadge(status) {
 
 function renderFicha() {
   $("#ficha").innerHTML = `
-    ${header("Ficha individual", "Parcela, coste y riesgos", "Selector con datos económicos, topográficos, documentación disponible, riesgos y enlaces de origen.")}
+    ${header("Parcelas · Ficha", "Parcela, coste y riesgos", "Datos, documentación y acceso al 3D y a los perfiles del terreno.", parcelNavigation("ficha"))}
     <div class="toolbar"><div class="selector-card"><label for="parcelSelect">Parcela</label><select id="parcelSelect">${DATA.parcels.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></div></div>
     <div id="parcelCard"></div>
   `;
-  $("#parcelSelect").addEventListener("change", drawFicha);
+  $("#parcelSelect").addEventListener("change", () => openParcel($("#parcelSelect").value));
   const requestedParcel = new URLSearchParams(location.search).get("parcela");
   if (DATA.parcels.some((p) => p.id === requestedParcel)) $("#parcelSelect").value = requestedParcel;
   drawFicha();
@@ -535,15 +575,13 @@ function renderCostes() {
 function renderTopografia() {
   const withTopo = DATA.parcels.filter((p) => p.topography.hasReport).sort((a, b) => a.topography.slope - b.topography.slope);
   $("#topografia").innerHTML = `
-    ${header("QGIS / MDT02", "Topografía real disponible", "Resumen de informes preliminares localizados. Las categorías se calculan desde pendiente, desnivel y cotas, no desde etiquetas manuales.")}
+    ${header("Parcelas · QGIS / MDT02", "Topografía de las parcelas", "Consulta los informes, el relieve 3D y los perfiles del terreno.", parcelNavigation("topografia"))}
     <div class="scroll-body">
       <div class="notice notice-spaced">${esc(DATA.project.topographyDisclaimer)}</div>
       <div class="card topo-summary"><h3>Informes incorporados</h3><div class="metric">${withTopo.length}/${DATA.parcels.length}<small>PDF QGIS/MDT02 disponibles en esta versión</small></div></div>
-      <div class="grid cols-3 topo-grid">
-        ${withTopo.map((p) => stat(p.name, `${num.format(p.topography.slope)}%`, `${slopeClass(p.topography.slope)} · ${num.format(p.topography.relief)} m desnivel`)).join("")}
-      </div>
-      <div class="table-wrap scroll-table"><table class="data-table"><thead><tr><th>Parcela</th><th class="num">Pendiente</th><th class="num">Desnivel</th><th class="num">Cotas</th><th class="num">RMSE</th><th>Informe</th></tr></thead><tbody>
-        ${withTopo.map((p) => `<tr><td><strong>${esc(p.name)}</strong><br><span class="source">${esc(p.topography.reference)}</span></td><td class="num">${num.format(p.topography.slope)}%</td><td class="num">${num.format(p.topography.relief)} m</td><td class="num">${num.format(p.topography.zMin)}-${num.format(p.topography.zMax)} m</td><td class="num">${num.format(p.topography.rmse)} m</td><td>${pdfButton(p.topography.report, "PDF")}${p.topography.viewer3d ? " " + pdfButton(p.topography.viewer3d, "3D") : ""}${p.topography.profiles ? " " + pdfButton(p.topography.profiles, "Perfiles") : ""}</td></tr>`).join("")}
+      <div class="parcel-card-grid">${withTopo.map(parcelCard).join("")}</div>
+      <div class="table-wrap scroll-table topo-desktop-table"><table class="data-table"><thead><tr><th>Parcela</th><th class="num">Pendiente</th><th class="num">Desnivel</th><th class="num">Cotas</th><th class="num">RMSE</th><th>Informe</th></tr></thead><tbody>
+        ${withTopo.map((p) => `<tr><td><button type="button" class="parcel-name" data-parcel-id="${esc(p.id)}">${esc(p.name)}</button><br><span class="source">${esc(p.topography.reference)}</span></td><td class="num">${num.format(p.topography.slope)}%</td><td class="num">${num.format(p.topography.relief)} m</td><td class="num">${num.format(p.topography.zMin)}-${num.format(p.topography.zMax)} m</td><td class="num">${num.format(p.topography.rmse)} m</td><td>${pdfButton(p.topography.report, "PDF")}${p.topography.viewer3d ? " " + pdfButton(p.topography.viewer3d, "3D") : ""}${p.topography.profiles ? " " + pdfButton(p.topography.profiles, "Perfiles") : ""}</td></tr>`).join("")}
       </tbody></table></div>
     </div>
   `;
@@ -938,6 +976,12 @@ async function init() {
   const response = await fetch(`data/project-data.json?v=${BUILD}`, { cache: "no-store" });
   DATA = await response.json();
   renderNav();
+  document.addEventListener("click", (event) => {
+    const parcel = event.target.closest("[data-parcel-id]");
+    const section = event.target.closest("[data-parcel-view]");
+    if (parcel) openParcel(parcel.dataset.parcelId);
+    else if (section) openView(section.dataset.parcelView);
+  });
   renderInicio();
   renderResumen();
   renderParcelas();
@@ -956,9 +1000,8 @@ async function init() {
   renderAyuda();
   renderAbout();
   updatePlanProgress();
-  const hash = location.hash.replace("#", "") === "gestiones" ? "entrevistas" : location.hash.replace("#", "");
-  if (views.some(([id]) => id === hash)) openView(hash);
-  else history.replaceState(null, "", "#inicio");
+  openHashView();
+  window.addEventListener("hashchange", openHashView);
   $("#menuButton").addEventListener("click", () => {
     const isOpen = $("#sidebar").classList.toggle("open");
     $("#menuButton").classList.toggle("open", isOpen);

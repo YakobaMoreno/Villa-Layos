@@ -422,6 +422,29 @@ a:hover { text-decoration: underline; }
   border-radius: 0 var(--row-radius) var(--row-radius) 0;
 }
 .data-table tr:hover td { background: rgba(185,119,50,.06); }
+.parcel-navigation { display: flex; gap: 6px; max-width: 440px; margin: 0 0 16px; }
+.parcel-navigation button { flex: 1; min-height: 44px; min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-solid); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.2; cursor: pointer; }
+.parcel-navigation button[aria-pressed="true"] { background: var(--sidebar); color: white; }
+.parcel-navigation button:focus-visible, .parcel-name:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.parcel-search { width: 100%; min-width: 0; min-height: 44px; }
+.parcel-filters { margin-top: 10px; }
+.parcel-filters summary { padding: 10px 0; min-height: 44px; cursor: pointer; font-weight: 700; }
+.parcel-filter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 4px 0 12px; }
+.parcel-filter-grid label { display: grid; gap: 5px; font-size: 12px; color: var(--muted); }
+.parcel-filter-grid select { width: 100%; min-width: 0; font-size: 14px; }
+.parcel-name { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 800; text-align: left; cursor: pointer; }
+.parcel-name:hover { color: var(--blue); }
+.parcel-card-grid { display: none; }
+.parcel-mobile-card { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-solid); }
+.parcel-card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.parcel-card-heading .parcel-name { font-size: 18px; }
+.parcel-card-heading .badge { flex-shrink: 0; }
+.parcel-card-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+.parcel-card-metrics dt { color: var(--muted); font-size: 12px; }
+.parcel-card-metrics dd { margin: 3px 0 0; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.parcel-card-note { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.parcel-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.parcel-card-actions .button-link { min-height: 44px; font: inherit; font-size: 13px; font-weight: 750; cursor: pointer; }
 .parcel-table { min-width: 1120px; table-layout: fixed; }
 .parcel-table col:nth-child(1) { width: 28%; }
 .parcel-table col:nth-child(2) { width: 8%; }
@@ -446,7 +469,6 @@ a:hover { text-decoration: underline; }
 .compact-lines { line-height: 1.3; }
 .section-gap { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--line); }
 .topo-summary { margin-bottom: 28px; }
-.topo-grid { margin-top: 0; }
 .progress-sticky {
   position: sticky;
   top: 0;
@@ -656,6 +678,7 @@ a:hover { text-decoration: underline; }
 .cost-comparison-card { margin-top: 28px; }
 
 @media (max-width: 980px) {
+  html { scroll-padding-top: 74px; }
   .sidebar { transform: translateX(-115%); transition: transform .22s ease; }
   .sidebar.open { transform: none; }
   .mobilebar {
@@ -737,6 +760,13 @@ a:hover { text-decoration: underline; }
   .home-facts div { min-height: 58px; padding: 11px 12px; }
   .home-facts strong { font-size: 17px; }
   .toolbar { display: grid; grid-template-columns: 1fr; }
+  #parcelas.active, #topografia.active { height: auto; overflow: visible; }
+  #parcelas, #ficha, #topografia { scroll-margin-top: 74px; }
+  #parcelas .scroll-body, #topografia .scroll-body { overflow: visible; }
+  .parcel-desktop-table, .topo-desktop-table { display: none; }
+  .parcel-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; }
+  .parcel-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #parcelas .sticky-head h2, #topografia .sticky-head h2 { font-size: 30px; }
   .selector-card { width: 100%; min-width: 0; }
   .selector-card select { width: 100%; min-width: 0; }
   input, select { width: 100%; min-width: 0; }
