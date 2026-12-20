@@ -2,9 +2,7 @@ const views = [
   ["inicio", "⌂", "Inicio"],
   ["resumen", "⌂", "Resumen"],
   ["parcelas", "▤", "Parcelas"],
-  ["costes", "€", "Costes"],
   ["vivienda", "⌁", "Vivienda"],
-  ["modelos", "▧", "Modelos"],
   ["simulador", "◈", "Simulador"],
   ["ingresos", "↗", "Ingresos"],
   ["viabilidad", "◇", "Viabilidad"],
@@ -15,8 +13,9 @@ const views = [
   ["about", "i", "About"]
 ];
 
-const BUILD = "20261219-4";
-const parcelViews = [["parcelas", "Listado"], ["ficha", "Ficha"], ["topografia", "Topografía"], ["comparativa", "Comparativa"]];
+const BUILD = "20261220-1";
+const parcelViews = [["parcelas", "Listado"], ["ficha", "Ficha"], ["topografia", "Topografía"], ["comparativa", "Comparativa"], ["costes", "Costes"]];
+const houseViews = [["vivienda", "Concepto"], ["sistemas", "Sistemas"], ["proveedores", "Proveedores"], ["modelos", "Modelos"]];
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 const num = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 1 });
 let DATA;
@@ -251,12 +250,13 @@ function renderNav() {
 function openView(id, options = {}) {
   if (id === "inicio") renderInicio();
   if (id === "resumen") renderResumen();
+  if (["vivienda", "sistemas", "proveedores"].includes(id)) renderVivienda(id);
   if (id === "modelos") renderModelos();
   if (id === "simulador") renderSimulador();
   if (id === "ingresos") renderIngresos();
   if (id === "viabilidad") renderViabilidad();
   $$(".view").forEach((view) => view.classList.toggle("active", view.id === id));
-  const navId = parcelViews.some(([viewId]) => viewId === id) ? "parcelas" : id;
+  const navId = parcelViews.some(([viewId]) => viewId === id) ? "parcelas" : houseViews.some(([viewId]) => viewId === id) ? "vivienda" : id;
   $$("#nav button").forEach((button) => button.classList.toggle("active", button.dataset.view === navId));
   const active = views.find(([viewId]) => viewId === navId);
   $("#mobileTitle").textContent = active ? active[2] : "Villa Layos";
@@ -270,7 +270,7 @@ function openView(id, options = {}) {
 
 function openHashView() {
   const hash = location.hash.slice(1) === "gestiones" ? "entrevistas" : location.hash.slice(1);
-  const known = views.some(([id]) => id === hash) || parcelViews.some(([id]) => id === hash);
+  const known = views.some(([id]) => id === hash) || parcelViews.some(([id]) => id === hash) || houseViews.some(([id]) => id === hash);
   openView(known ? hash : "inicio");
 }
 
@@ -557,7 +557,7 @@ function renderCostes() {
     ["Contingencia adquisición 3%", selected.price * a.contingency]
   ];
   $("#costes").innerHTML = `
-    ${header("Economía", "Coste completo antes de proyecto", "La calculadora separa adquisición de parcela de vivienda, licencia, obra civil, acometidas, urbanización y construcción.")}
+    ${header("Economía", "Coste completo antes de proyecto", "La calculadora separa adquisición de parcela de vivienda, licencia, obra civil, acometidas, urbanización y construcción.", parcelNavigation("costes"))}
     <div class="toolbar"><div class="selector-card"><label for="costParcelSelect">Detalle de costes</label><select id="costParcelSelect">${DATA.parcels.map((p) => `<option value="${p.id}" ${p.id === selected.id ? "selected" : ""}>${esc(p.name)} · ${money.format(acquisitionCost(p))}</option>`).join("")}</select></div></div>
     <div class="grid cols-2">
       <div class="card dark"><h3>Parcela de referencia</h3><div class="metric">${esc(selected.name)}<small>${money.format(acquisitionCost(selected))} · escenario desfavorable</small></div></div>
@@ -588,18 +588,20 @@ function renderTopografia() {
   `;
 }
 
-function renderVivienda() {
-  const catalog = houseCatalog();
-  const priced = catalog.filter((item) => item.price != null);
-  const noPrice = catalog.length - priced.length;
-  $("#vivienda").innerHTML = `
-    ${header("Programa", "Vivienda industrializada de bajo mantenimiento", "Concepto actual: vivienda de una planta, 100-120 m2, bloque técnico alto y plataforma residencial inferior cuando la parcela lo pida.")}
-    <div class="grid cols-2">
+function houseNavigation(active) {
+  return `<nav class="parcel-navigation" aria-label="Secciones de Vivienda">${houseViews.map(([id, label]) => `<button type="button" data-parcel-view="${id}" aria-pressed="${id === active}">${label}</button>`).join("")}</nav>`;
+}
+
+function renderVivienda(active = "vivienda") {
+  const content = {
+    vivienda: `    <div class="grid cols-2">
       <div class="card dark"><h3>Concepto activo</h3><p>${esc(DATA.house.concept)}</p></div>
       <div class="card"><h3>Programa funcional</h3><ul class="list">${DATA.house.program.map((item) => `<li>${esc(item)}</li>`).join("")}</ul></div>
     </div>
-    <section class="section-gap"><div class="card"><h3>Sistemas constructivos</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>Sistema</th><th>Encaje</th><th>Coste</th><th>Huella</th><th>Lectura</th></tr></thead><tbody>${DATA.house.systems.map((s) => `<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.fit)}</td><td>${esc(s.cost)}</td><td>${esc(s.carbon)}</td><td>${esc(s.note)}</td></tr>`).join("")}</tbody></table></div></div></section>
-    <section class="section-gap">
+`,
+    sistemas: `    <section class="section-gap"><div class="card"><h3>Sistemas constructivos</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>Sistema</th><th>Encaje</th><th>Coste</th><th>Huella</th><th>Lectura</th></tr></thead><tbody>${DATA.house.systems.map((s) => `<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.fit)}</td><td>${esc(s.cost)}</td><td>${esc(s.carbon)}</td><td>${esc(s.note)}</td></tr>`).join("")}</tbody></table></div></div></section>
+`,
+    proveedores: `    <section class="section-gap">
       <div class="section-heading">
         <div class="eyebrow">Empresas consultadas</div>
         <h3>Proveedores de vivienda industrializada</h3>
@@ -607,15 +609,9 @@ function renderVivienda() {
       </div>
       <div class="grid cols-2">${DATA.house.providers.map((p) => `<div class="card"><h3>${p.url ? `<a class="linked-title" href="${esc(p.url)}" target="_blank" rel="noreferrer">${esc(p.name)}</a>` : esc(p.name)}</h3><p><strong>${esc(p.reference)}</strong></p><p class="sub">${esc(p.risk)}</p></div>`).join("")}</div>
     </section>
-    <section class="section-gap">
-      <div class="card">
-        <h3>Modelos localizados</h3>
-        <p>${catalog.length} modelos incorporados: ${priced.length} con precio y ${noPrice} pendientes de presupuesto.</p>
-        <p><button class="button-link" id="openModelos" type="button">Abrir catálogo de modelos</button></p>
-      </div>
-    </section>
-  `;
-  $("#openModelos").addEventListener("click", () => openView("modelos"));
+`
+  };
+  $(`#${active}`).innerHTML = `${header("Vivienda", active === "sistemas" ? "Sistemas constructivos" : active === "proveedores" ? "Proveedores de vivienda industrializada" : "Vivienda industrializada de bajo mantenimiento", "Concepto actual: vivienda de una planta, 100-120 m2, bloque técnico alto y plataforma residencial inferior cuando la parcela lo pida.", houseNavigation(active))}${content[active]}`;
 }
 
 function renderModelos() {
@@ -623,7 +619,7 @@ function renderModelos() {
   const priced = catalog.filter((item) => item.price != null);
   const noPrice = catalog.length - priced.length;
   $("#modelos").innerHTML = `
-    ${header("Catálogo", "Modelos de vivienda localizados", "Catálogo filtrable de viviendas industrializadas y prefabricadas. El coste total se calcula con la parcela activa del simulador.")}
+    ${header("Catálogo", "Modelos de vivienda localizados", "Catálogo filtrable de viviendas industrializadas y prefabricadas. El coste total se calcula con la parcela activa del simulador.", houseNavigation("modelos"))}
     <div class="section-heading fixed-block">
       <div class="eyebrow">Catálogo y precios</div>
       <h3>Modelos localizados</h3>

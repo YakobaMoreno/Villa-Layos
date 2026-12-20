@@ -35,18 +35,18 @@
   "parcels": [
     {
       "id": "alcotan-57",
-      "phones": [],
+      "phones": ["825760242"],
       "name": "Alcotán 57",
       "price": 33900,
       "area": 731,
       "manualSlope": "Inclinada",
       "golfViews": "Pendiente",
-      "golfShare": "Pendiente",
+      "golfShare": "No",
       "seller": "Agencia",
       "contact": "Amâbit Toledo",
       "ibi": null,
       "status": "En observación",
-      "note": "Anuncio guardado: 33.900 EUR, 731 m², agencia Amâbit Toledo (ref. P230). Parcela urbana según la documentación catastral indicada por el propietario del proyecto; la etiqueta del anuncio se considera un error comercial. MDT02: pendiente general 8,15%, media local 10,77%, p95 18,49%, desnivel 3,87 m, bajada NE. Vistas, acción de golf, suministros, teléfono e IBI pendientes.",
+      "note": "Muy buenas vistas, pegado al lago. Agencia Amâbit. Teléfono 825760242. Anuncio Ref. P230. Acción de golf: No.",
       "link": "https://www.idealista.com/inmueble/111955361/",
       "docs": [
         "Anuncio",
