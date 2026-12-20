@@ -13,7 +13,7 @@ const views = [
   ["about", "i", "About"]
 ];
 
-const BUILD = "20261220-1";
+const BUILD = "20261220-2";
 const parcelViews = [["parcelas", "Listado"], ["ficha", "Ficha"], ["topografia", "Topografía"], ["comparativa", "Comparativa"], ["costes", "Costes"]];
 const houseViews = [["vivienda", "Concepto"], ["sistemas", "Sistemas"], ["proveedores", "Proveedores"], ["modelos", "Modelos"]];
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -386,7 +386,7 @@ function parcelCard(p) {
       <div><dt>Coste desfavorable</dt><dd>${money.format(acquisitionCost(p))}</dd></div>
       <div><dt>Pendiente del plano</dt><dd>${t.hasReport ? `${num.format(t.slope)} %` : esc(p.manualSlope)}</dd></div>
     </dl>
-    <p class="source">${t.hasReport ? `${num.format(t.relief)} m de desnivel · ` : ""}Vistas al golf: ${esc(p.golfViews)} · ${esc(p.seller)}</p>
+    <p class="source">${t.hasReport ? `${num.format(t.relief)} m de desnivel · ` : ""}Vistas: ${esc(p.viewsDescription || p.golfViews)} · ${esc(p.seller)}</p>
     ${p.note ? `<p class="parcel-card-note">${esc(p.note)}</p>` : ""}
     <div class="parcel-card-actions"><button type="button" class="button-link" data-parcel-id="${esc(p.id)}">Ficha completa</button>${t.viewer3d ? pdfButton(t.viewer3d, "Vista 3D") : ""}${t.profiles ? pdfButton(t.profiles, "Perfiles") : ""}</div>
   </article>`;
@@ -446,7 +446,7 @@ function drawParcelRows() {
       <td class="num nowrap">${money.format(acquisitionCost(p))}</td>
       <td class="num nowrap">${money.format(perM2(p))}</td>
       <td class="compact-lines nowrap">${slopeBadge(p)} <span class="source">${p.topography.hasReport ? `${esc(slopeClass(p.topography.slope))} · ${num.format(p.topography.relief)} m` : esc(p.manualSlope)}</span></td>
-      <td class="compact-lines nowrap">Vista ${esc(p.golfViews)} · Acc. ${esc(p.golfShare || "No")}</td>
+      <td class="compact-lines nowrap">Vista ${esc(p.viewsDescription || p.golfViews)} · Acc. ${esc(p.golfShare || "No")}</td>
       <td class="compact-lines">${esc(p.seller)}<br><span class="source">${esc(p.contact || "Sin contacto")}</span></td>
       <td>${statusBadge(p.status)}</td>
     </tr>
@@ -487,7 +487,7 @@ function drawFicha() {
         ["Vendedor", esc(p.seller)],
         ["Contacto", esc(p.contact || "Pendiente")],
         ["Teléfono", p.phones?.length ? p.phones.map((phone) => `<a href="tel:+34${esc(phone)}">${esc(phone.replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3"))}</a>`).join(" / ") : "Pendiente"],
-        ["Vistas al golf", esc(p.golfViews)],
+        ["Vistas", esc(p.viewsDescription || p.golfViews)],
         ["Acción de golf", esc(p.golfShare || "No")],
         ["Enlace", p.link ? pdfButton(p.link, "Idealista") : "Sin enlace en calculadora"]
       ])}</div>
