@@ -422,7 +422,7 @@ a:hover { text-decoration: underline; }
   border-radius: 0 var(--row-radius) var(--row-radius) 0;
 }
 .data-table tr:hover td { background: rgba(185,119,50,.06); }
-.parcel-navigation { display: flex; gap: 6px; max-width: 440px; margin: 0 0 16px; }
+.parcel-navigation { display: flex; gap: 6px; max-width: 560px; margin: 0 0 16px; }
 .parcel-navigation button { flex: 1; min-height: 44px; min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-solid); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.2; cursor: pointer; }
 .parcel-navigation button[aria-pressed="true"] { background: var(--sidebar); color: white; }
 .parcel-navigation button:focus-visible, .parcel-name:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
@@ -760,9 +760,10 @@ a:hover { text-decoration: underline; }
   .home-facts div { min-height: 58px; padding: 11px 12px; }
   .home-facts strong { font-size: 17px; }
   .toolbar { display: grid; grid-template-columns: 1fr; }
-  #parcelas.active, #topografia.active { height: auto; overflow: visible; }
-  #parcelas, #ficha, #topografia { scroll-margin-top: 74px; }
-  #parcelas .scroll-body, #topografia .scroll-body { overflow: visible; }
+  #parcelas.active, #topografia.active, #comparativa.active { height: auto; overflow: visible; }
+  #parcelas, #ficha, #topografia, #comparativa { scroll-margin-top: 74px; }
+  .parcel-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #parcelas .scroll-body, #topografia .scroll-body, #comparativa .scroll-body { overflow: visible; }
   .parcel-desktop-table, .topo-desktop-table { display: none; }
   .parcel-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; }
   .parcel-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

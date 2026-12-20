@@ -2,7 +2,6 @@ const views = [
   ["inicio", "⌂", "Inicio"],
   ["resumen", "⌂", "Resumen"],
   ["parcelas", "▤", "Parcelas"],
-  ["comparativa", "◎", "Comparativa"],
   ["costes", "€", "Costes"],
   ["vivienda", "⌁", "Vivienda"],
   ["modelos", "▧", "Modelos"],
@@ -16,8 +15,8 @@ const views = [
   ["about", "i", "About"]
 ];
 
-const BUILD = "20261219-3";
-const parcelViews = [["parcelas", "Listado"], ["ficha", "Ficha"], ["topografia", "Topografía"]];
+const BUILD = "20261219-4";
+const parcelViews = [["parcelas", "Listado"], ["ficha", "Ficha"], ["topografia", "Topografía"], ["comparativa", "Comparativa"]];
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 const num = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 1 });
 let DATA;
@@ -401,7 +400,7 @@ function renderParcelas() {
       <details class="parcel-filters"><summary>Filtrar y ordenar</summary><div class="parcel-filter-grid">
         <label>Estado<select id="parcelStatus"><option value="">Todos los estados</option>${[...new Set(DATA.parcels.map((p) => p.status))].map((s) => `<option>${esc(s)}</option>`).join("")}</select></label>
         <label>Informes<select id="parcelTopo"><option value="">Toda la topografía</option><option value="qgis">Con informe QGIS</option><option value="manual">Solo manual</option></select></label>
-        <label>Ordenar por<select id="parcelSort"><option value="rank">Ranking</option><option value="price">Precio anuncio</option><option value="total">Precio total</option><option value="slope">Inclinación</option><option value="seller">Vendedor</option></select></label>
+        <label>Ordenar por<select id="parcelSort"><option value="rank">Ranking</option><option value="name">Calle / nombre</option><option value="price">Precio anuncio</option><option value="total">Precio total</option><option value="slope">Inclinación</option><option value="seller">Vendedor</option></select></label>
         <label>Dirección<select id="parcelSortDir"><option value="asc">Menor a mayor</option><option value="desc">Mayor a menor</option></select></label>
       </div></details><p class="source" id="parcelCount" aria-live="polite"></p>
     `)}
@@ -424,6 +423,7 @@ function drawParcelRows() {
   const dir = $("#parcelSortDir").value === "desc" ? -1 : 1;
   const rankMap = new Map(scoreParcels().map((item, index) => [item.parcel.id, index]));
   const valueFor = (parcel) => {
+    if (sortKey === "name") return parcel.name;
     if (sortKey === "price") return parcel.price;
     if (sortKey === "total") return acquisitionCost(parcel);
     if (sortKey === "slope") return parcel.topography?.hasReport ? parcel.topography.slope : 99;
@@ -436,7 +436,7 @@ function drawParcelRows() {
   }).sort((a, b) => {
     const av = valueFor(a);
     const bv = valueFor(b);
-    if (typeof av === "string" || typeof bv === "string") return String(av).localeCompare(String(bv), "es") * dir;
+    if (typeof av === "string" || typeof bv === "string") return String(av).localeCompare(String(bv), "es", sortKey === "name" ? { numeric: true, sensitivity: "base" } : undefined) * dir;
     return (av - bv) * dir;
   });
   $("#parcelRows").innerHTML = filtered.map((p) => `
@@ -518,6 +518,7 @@ function drawFicha() {
 function renderComparativa() {
   $("#comparativa").innerHTML = `
     ${header("Modelo multicriterio", "Ranking configurable", "Puntuación transparente y prudente. Sirve para criba, no para decidir una compra sin documentación técnica y jurídica.", `
+      ${parcelNavigation("comparativa")}
       <div class="weight-grid">${Object.entries({ cost: "Coste", slope: "Pendiente", views: "Vistas", share: "Acción golf", direct: "Venta directa" }).map(([key, label]) => `
         <div class="weight"><label><span>${label}</span><strong id="w-${key}">${weights[key]}</strong></label><input type="range" min="0" max="60" value="${weights[key]}" data-weight="${key}"></div>
       `).join("")}</div>
