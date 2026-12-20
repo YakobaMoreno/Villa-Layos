@@ -35,6 +35,20 @@
   "parcels": [
     {
       "id": "alcotan-57",
+      "resources": [
+        {
+          "label": "Guion de llamada a Amâbit",
+          "url": "assets/documents/alcotan-57/guion-llamada-amabit.html"
+        },
+        {
+          "label": "Informe de inundabilidad",
+          "url": "assets/documents/alcotan-57/revision-inundabilidad.html"
+        },
+        {
+          "label": "Mapa de inundabilidad",
+          "url": "assets/documents/alcotan-57/mapa.html"
+        }
+      ],
       "phones": ["825760242"],
       "name": "Alcotán 57",
       "price": 33900,

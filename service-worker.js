@@ -1,10 +1,17 @@
-const CACHE = "villa-layos-v18";
+const CACHE = "villa-layos-v19";
 const ASSETS = [
   "./",
   "index.html",
   "assets/app.css",
   "assets/app.js",
   "assets/icon.svg",
+  "assets/documents/alcotan-57/documents.css",
+  "assets/documents/alcotan-57/guion-llamada-amabit.html",
+  "assets/documents/alcotan-57/revision-inundabilidad.html",
+  "assets/documents/alcotan-57/mapa.html",
+  "assets/documents/alcotan-57/mapa.png",
+  "assets/documents/alcotan-57/mapa.pdf",
+
   "assets/reports/aguila-real-137-topografia.pdf",
   "assets/reports/aguila-real-84-topografia.pdf",
   "assets/reports/alcotan-20-topografia.pdf",

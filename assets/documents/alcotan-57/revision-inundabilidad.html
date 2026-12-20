@@ -1,0 +1,102 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informe de inundabilidad · Alcotán 57</title><link rel="stylesheet" href="documents.css"></head><body><nav aria-label="Navegación del documento"><a href="../../../index.html?parcela=alcotan-57#ficha">← Volver a la ficha</a></nav><main><h1>Alcotán 57 · revisión cartográfica de inundabilidad</h1>
+<p>Consulta: <strong>20/12/2026</strong>. Referencia catastral <strong>8028629VK0082N</strong>. Fuente de las capas hidráulicas: <strong>© Ministerio para la Transición Ecológica y el Reto Demográfico</strong>. Consulta directa a los servicios oficiales WMS/WFS que publican la cartografía SNCZI; no es un certificado del organismo de cuenca ni un estudio hidráulico propio.</p>
+<h2>Resultado para decidir el siguiente paso</h2>
+<p><strong>No se detecta intersección de la parcela con las zonas inundables fluviales T10, T50, T100 o T500, la zona de flujo preferente ni el DPH cartográfico y sus franjas disponibles en las capas consultadas.</strong> Es un resultado favorable para continuar la comprobación de la compra. <strong>No acredita ausencia de riesgo de inundación local ni de desbordamiento del lago cercano.</strong></p>
+<p>La lámina T500 cartografiada más próxima de las consultadas está a aproximadamente <strong>1,31 km del lindero</strong>, en el estudio <strong>ES030-X-06-87 Arroyo Innominado en Layos</strong>. Es distancia a esa mancha de inundación; no distancia al lago ni una separación de seguridad universal.</p>
+<h2>Identificación y método verificable</h2>
+<ul>
+<li>Geometría: tabla <code>parcela_catastro</code> del GeoPackage topográfico de <strong>Alcotán 57 (731m inclinada)</strong>. Se comprobó dentro del archivo la referencia <code>8028629VK0082N</code> y el atributo catastral de superficie <code>731 m²</code>.</li>
+<li>Superficie geométrica: <strong>731,22445 m²</strong>.</li>
+<li>CRS de análisis: <strong>ETRS89 / UTM 30N, EPSG:25830</strong>.</li>
+<li>Centroide orientativo WGS84: <strong>latitud 39,76760033; longitud −4,07372782</strong>.</li>
+<li>Envolvente UTM: E 408017,27–408051,83; N 4402500,51–4402532,00 m.</li>
+<li>Se consultó la envolvente completa con 1 m de margen, y ventanas ampliadas de 100 m, 1 km y 10 km. Se descargaron las geometrías vectoriales, se comprobó su intersección exacta con el polígono y se midió la distancia entre bordes en metros.</li>
+<li>Se verificó que el número de entidades devueltas coincide con el total indicado por el servicio: no hay truncamiento por el límite de consulta.</li>
+<li>Las consultas de entorno devuelven zonas inundables, por lo que las respuestas vacías sobre la parcela no proceden de una capa inexistente o de un error de nombre. El filtrado por envolvente puede devolver geometrías cuyo rectángulo se aproxima a la parcela, aunque su trazado real no lo haga; el resultado final usa intersección geométrica exacta.</li>
+</ul>
+<h2>Capas y resultados</h2>
+<table>
+<thead>
+<tr>
+<th>Capa oficial</th>
+<th>Afección sobre la parcela</th>
+<th style="text-align: right;">Distancia mínima al elemento más próximo consultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Zi_laminas_q10</code> · inundación fluvial T10</td>
+<td>No detectada</td>
+<td style="text-align: right;">1.316 m</td>
+</tr>
+<tr>
+<td><code>Zi_laminas_q50</code> · inundación fluvial T50</td>
+<td>No detectada</td>
+<td style="text-align: right;">1.312 m</td>
+</tr>
+<tr>
+<td><code>Zi_laminas_q100</code> · inundación fluvial T100</td>
+<td>No detectada</td>
+<td style="text-align: right;">1.312 m</td>
+</tr>
+<tr>
+<td><code>Zi_laminas_q500</code> · inundación fluvial T500</td>
+<td>No detectada</td>
+<td style="text-align: right;">1.311 m</td>
+</tr>
+<tr>
+<td><code>ZI_Laminas_ZFP</code> · flujo preferente</td>
+<td>No detectada</td>
+<td style="text-align: right;">1.322 m</td>
+</tr>
+<tr>
+<td><code>DPH_Estimado</code> · zona de policía cartografiada</td>
+<td>No detectada</td>
+<td style="text-align: right;">1.244 m</td>
+</tr>
+<tr>
+<td><code>DPH_Estimado</code> · servidumbre cartografiada</td>
+<td>No detectada</td>
+<td style="text-align: right;">1.339 m</td>
+</tr>
+<tr>
+<td><code>DPH_Estimado</code> · DPH cartográfico</td>
+<td>No detectada</td>
+<td style="text-align: right;">1.344 m</td>
+</tr>
+<tr>
+<td><code>DPH_Deslindado</code></td>
+<td>Sin entidades en la ventana ampliada de consulta</td>
+<td style="text-align: right;">No calculable</td>
+</tr>
+<tr>
+<td><code>Zi_arpsi</code> · áreas de riesgo potencial significativo</td>
+<td>No detectada</td>
+<td style="text-align: right;">5.217 m</td>
+</tr>
+</tbody>
+</table>
+<p>Las distancias se redondean al metro para documentar la consulta; no tienen precisión de replanteo. Las capas tienen escalas, fechas y coberturas distintas. No se debe concluir que no existen servidumbres, zona de policía o DPH jurídicamente aplicables a otros cauces por no aparecer cartografiados.</p>
+<h2>Qué queda sin resolver sobre el lago</h2>
+<p>La cartografía consultada no permite dar por evaluado el comportamiento del lago/balsa junto a la parcela. No se ha identificado documentalmente su titularidad, naturaleza, capacidad, nivel máximo, rebosadero, conexiones ni plan de mantenimiento. Tampoco se ha modelizado el agua de lluvia que pueda llegar desde la calle, el golf o parcelas superiores, ni el efecto de obstrucciones en los desagües.</p>
+<p>Como comprobación complementaria, la red de ejes hidrográficos <code>rios_comp_pfaf</code> muestra un eje denominado <strong>«SIN NOMBRE»</strong> a unos <strong>108 m del lindero</strong>. Es una representación orientativa del eje: <strong>no delimita el borde del cauce ni permite concluir si la parcela está dentro o fuera de su zona de policía</strong>. No se ha demostrado que ese eje sea el lago o que sus aguas lo alimenten.</p>
+<p>No se encontró una entidad del inventario de tramos con estudios en la ventana inmediata de 1 km. Esto no demuestra que no exista ningún estudio: las propias capas de inundabilidad sí contienen un estudio próximo. La consulta de la red hidrográfica de planificación y de la capa de embalses con datos de nivel tampoco identifica por sí sola el lago local.</p>
+<p>El MITECO advierte que no todas las zonas inundables están cartografiadas: <a href="https://www.miteco.gob.es/es/agua/temas/gestion-de-los-riesgos-de-inundacion/cnih/tras-huellas-agua/aprende/zona-inundable1.html">cómo interpretar la ausencia de cartografía</a>.</p>
+<h2>Comprobaciones antes de unas arras sin protección</h2>
+<ol>
+<li>Pedir a Amâbit/propietario identificación del lago y su gestor, planos del rebosadero y drenaje, antecedentes de desbordamiento/encharcamiento y autorizaciones o informes disponibles. Si no existen, dejar constancia de ello.</li>
+<li>Solicitar al Ayuntamiento de Layos información escrita sobre afecciones hidráulicas y compatibilidad urbanística de la finca <code>8028629VK0082N</code>. Consultar a la Confederación Hidrográfica del Tajo sobre DPH, servidumbre, policía, inundabilidad y necesidad de autorizaciones, adjuntando el polígono, sin dar por probada ninguna afección.</li>
+<li>Visita con técnico para comprobar cotas respecto al lago, recorrido de escorrentías, drenaje de calle y lindero inferior, rebosadero y evidencias de encharcamiento. La geotecnia y el topográfico ayudan a diseñar la implantación, pero no sustituyen por sí solos un estudio hidráulico si resulta necesario.</li>
+<li>Si se firma antes de completar estas comprobaciones, acordar con revisión jurídica condiciones objetivas que permitan recuperar la señal ante una afección incompatible o un resultado técnico adverso, además de la financiación.</li>
+</ol>
+<p><strong>Conclusión:</strong> no aparece una afección cartográfica SNCZI que, por sí sola, descarte Alcotán 57. La seguridad hidráulica del lago y del drenaje local sigue pendiente de comprobación. No se ha asignado una categoría «riesgo bajo» ni emitido un certificado «no inundable».</p>
+<h2>Evidencia y fuentes</h2>
+<ul>
+<li><a href="mapa.html">Mapa de contexto y detalle</a> · <a href="mapa.pdf">PDF del mapa</a>. Es un mapa analítico sin ortofoto ni delimitación del lago.</li>
+<li>Evidencia reproducible: las consultas oficiales, geometrías, distancias y scripts se conservan en el archivo local del proyecto, <code>outputs/alcotan57-compra</code>.</li>
+<li><a href="https://www.miteco.gob.es/es/agua/temas/gestion-de-los-riesgos-de-inundacion/snczi.html">SNCZI · MITECO</a>.</li>
+<li><a href="https://www.miteco.gob.es/es/cartografia-y-sig/ide/directorio_datos_servicios/agua.html">Directorio oficial de servicios de agua</a>.</li>
+<li><a href="https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/agua/zi-lamina.html">Zonas inundables por periodo de retorno</a>.</li>
+<li><a href="https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/agua/laminas-zona-flujo-preferente.html">Zona de flujo preferente</a>.</li>
+<li><a href="https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/agua/dph-cartografico.html">DPH cartográfico</a>.</li>
+</ul></main></body></html>

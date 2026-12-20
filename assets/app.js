@@ -13,7 +13,7 @@ const views = [
   ["about", "i", "About"]
 ];
 
-const BUILD = "20261220-2";
+const BUILD = "20261220-3";
 const parcelViews = [["parcelas", "Listado"], ["ficha", "Ficha"], ["topografia", "Topografía"], ["comparativa", "Comparativa"], ["costes", "Costes"]];
 const houseViews = [["vivienda", "Concepto"], ["sistemas", "Sistemas"], ["proveedores", "Proveedores"], ["modelos", "Modelos"]];
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -508,6 +508,7 @@ function drawFicha() {
         ]) : `<p class="sub">${esc(t.quality)}</p>`}
       </div>
     </div>
+    ${p.resources?.length ? `<div class="card"><h3>Documentos para la compra</h3><ul class="list">${p.resources.map((resource) => `<li>${pdfButton(resource.url, esc(resource.label))}</li>`).join("")}</ul></div>` : ""}
     <div class="grid cols-2">
       <div class="card"><h3>Documentación disponible</h3><ul class="list">${p.docs.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div>
       <div class="card"><h3>Riesgos</h3><ul class="list">${p.note ? `<li>${esc(p.note)}</li>` : ""}<li>Coste de obra civil pendiente de validar.</li><li>Nota simple, cargas y urbanismo no cerrados.</li><li>${esc(t.quality)}</li></ul></div>
