@@ -4,8 +4,14 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#282a26;background:#f7f5ef;font:15px system-ui}header{padding:12px 18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #d5cfc4}h1{font-size:19px;margin:0 auto 0 0}button{font:inherit;background:white;border:1px solid #77786e;border-radius:4px;padding:6px 10px;cursor:pointer}#view{height:calc(100dvh - 130px);min-height:290px;touch-action:none}canvas{display:block}footer{padding:8px 18px;border-top:1px solid #d5cfc4}p{margin:6px 0}.legend{display:flex;flex-wrap:wrap;gap:16px}.ramp{color:#87461e}.upper{color:#725322}.lower{color:#226575}
 body{display:flex;flex-direction:column;min-height:100dvh}#view{height:auto;flex:1 0 290px}#result{font-variant-numeric:tabular-nums}
+.heading{display:flex;align-items:center;gap:8px;width:100%}.heading h1{min-width:0}.control-group{display:inline-flex;gap:4px;max-width:100%}.control-group button,.back-link{white-space:nowrap}.back-link{color:inherit;background:white;border:1px solid #77786e;border-radius:4px;padding:6px 9px;text-decoration:none}.wall-control{display:inline-flex;align-items:center;gap:5px}.wall-control input{width:105px}
 </style>
-<header><h1>Alcotán 57 · Rampa en 3D</h1><button id="orbit">Perspectiva</button><button id="top">Planta</button><button id="side">Perfil</button><button id="play">Recorrer</button><button id="reset">Volver al inicio</button></header>
+<header>
+<div class="heading"><h1>Alcotán 57 · Rampa en 3D</h1><a class="back-link" href="../index.html?parcela=alcotan-57#ficha">Volver a la ficha</a></div>
+<div class="control-group" role="group" aria-label="Vistas del modelo"><button id="orbit">Perspectiva</button><button id="top">Planta</button><button id="side">Perfil</button></div>
+<div class="control-group" role="group" aria-label="Paisaje"><button id="context" aria-pressed="true">Entorno</button><button id="patio">Vista al lago</button></div>
+<div class="control-group" role="group" aria-label="Recorrido"><button id="play">Recorrer</button><button id="reset">Volver al inicio</button></div>
+</header>
 <div id="view" aria-label="Modelo tridimensional de la parcela"></div>
 <footer><div class="legend"><span class="upper">■ Losa superior · 15 × 13 m</span><span class="lower">■ Losa inferior · 24 × 13 m</span><span class="ramp">■ Rampa · 3 m · 15 %</span><span>■ Rojo: carrocería fuera del pavimento dibujado</span></div><div id="result"><p><strong>Espacio libre cubierto:</strong> <span id="covered"></span></p><p><strong>Excavación evitada:</strong> <span id="avoided"></span></p><p><strong>Excavación pendiente:</strong> <span id="remaining"></span></p></div></footer>
 <script src="../assets/3d/shared/threejs/three.min.js"></script>
@@ -145,6 +151,7 @@ for(const [x,z,h] of [[36,-14,4.7],[39,-10,4.1],[37,-5,3.8],[41,1,4.2],[37,8,4.9
 }
 const header=document.querySelector('header');
 const wallLabel=document.createElement('label');
+wallLabel.className='wall-control';
 const wallPicker=document.createElement('input');
 Object.assign(wallPicker,{type:'range',min:'0',max:'12',step:'.1',value:'0'});
 wallPicker.setAttribute('aria-label','Desplazamiento del muro en metros');
@@ -187,13 +194,13 @@ wallPicker.oninput=()=>{
   : 'Dos coches aparcados · el muro alcanza su posición.';
 };
 wallPicker.oninput();
-const patio=document.createElement('button');patio.textContent='Vista al lago';header.append(patio);
+const patio=document.getElementById('patio');
 patio.onclick=()=>{controls.target.set(44,0,0);setView(8,1.65,0)};
 const overview=setView;
 for(const [id,position] of [['orbit',[-23,32,49]],['top',[14,55,.01]],['side',[14,4,52]]]){
  document.getElementById(id).onclick=()=>{controls.target.set(14,-1,0);overview(...position)};
 }
-const context=document.createElement('button');context.textContent='Entorno';context.setAttribute('aria-pressed','true');header.append(context);
+const context=document.getElementById('context');
 context.onclick=()=>{landscape.visible=!landscape.visible;context.setAttribute('aria-pressed',String(landscape.visible))};
 renderer.setAnimationLoop(t=>{
  if(running&&last){d=Math.min(finish,d+Math.min(.08,(t-last)/1000)*3);position();if(d>=finish)toggle(false)}
