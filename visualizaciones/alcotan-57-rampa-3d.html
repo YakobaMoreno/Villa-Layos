@@ -36,7 +36,9 @@ for(let i=1;i<boundary.length;i++){
  line([[a[0],a[1]+.65,a[2]],[b[0],b[1]+.65,b[2]]],0x74695c)
 }
 surface([[-5,0,-10],[-5,0,11],[-.48,0,11],[-.48,0,-10]],0xe3ded3);
-box(0,15,-.25,0,-6.5,6.5,0xe9d5a9);
+const upper=new THREE.Group();
+scene.add(upper);
+box(0,15,-.25,0,-6.5,6.5,0xe9d5a9,upper);
 box(3,27,-3.25,-3,-6.5,6.5,0xc0dce1);
 const wall=new THREE.Group(), retained=new THREE.Group();
 scene.add(wall,retained);
@@ -103,8 +105,8 @@ function dashed(points,color=0x735389){
  wire.computeLineDistances();scene.add(wire);return wire;
 }
 const footprint=[[0,-6.5],[15,-6.5],[15,-3],[4,-3],[4,3],[15,3],[15,6.5],[0,6.5]];
-for(const h of [.035,2.7])dashed([...footprint,footprint[0]].map(([x,z])=>[x,h,z]));
-for(const [x,z] of footprint)dashed([[x,.035,z],[x,2.7,z]]);
+for(const h of [.035,2.7])upper.add(dashed([...footprint,footprint[0]].map(([x,z])=>[x,h,z])));
+for(const [x,z] of footprint)upper.add(dashed([[x,.035,z],[x,2.7,z]]));
 const rooms=[
  {name:'Trastero',x:10,z:-6.5,l:2,w:2,color:0x8c6433},
  {name:'Taller',x:12,z:-6.5,l:3,w:2.5,color:0x38718e},
@@ -157,6 +159,13 @@ Object.assign(wallPicker,{type:'range',min:'0',max:'12',step:'.1',value:'0'});
 wallPicker.setAttribute('aria-label','Desplazamiento del muro en metros');
 const wallValue=document.createElement('output');
 wallLabel.append('Muro ',wallPicker,wallValue);header.append(wallLabel);
+const upperLabel=document.createElement('label');
+upperLabel.className='wall-control';
+const upperPicker=document.createElement('input');
+Object.assign(upperPicker,{type:'range',min:'0',max:'0',step:'.1',value:'0'});
+upperPicker.setAttribute('aria-label','Desplazamiento de la losa superior en metros');
+const upperValue=document.createElement('output');
+upperLabel.append('Losa superior ',upperPicker,upperValue);header.append(upperLabel);
 const initialExcavation=557;
 const garageClearance=document.createElement('p');
 document.getElementById('result').append(garageClearance);
@@ -167,6 +176,12 @@ const cutAreas=[34.938,33.051,31.47,30.279,28.925,27.301,25.911,24.942,24.382,24
 const meters=new Intl.NumberFormat('es-ES',{maximumFractionDigits:1});
 wallPicker.oninput=()=>{
  const offset=wallPicker.valueAsNumber;
+ const shift=Math.min(offset,upperPicker.valueAsNumber);
+ upperPicker.max=String(offset);
+ upperPicker.value=String(shift);
+ upperPicker.disabled=offset===0;
+ upper.position.x=shift;
+ upperValue.value=' +'+meters.format(shift)+' m';
  wall.position.x=offset;
  retained.visible=offset>0;
  retained.position.x=3;
@@ -177,7 +192,7 @@ wallPicker.oninput=()=>{
   volume+=dx*(cutAreas[i]+dx*(cutAreas[i+1]-cutAreas[i])/2);
  }
  wallValue.value=' +'+meters.format(offset)+' m';
- const depth=12-offset;
+ const depth=12+shift-offset;
  document.getElementById('covered').textContent=meters.format(depth*13)+' m² ('+meters.format(depth)+' × 13 m), sin descontar pilares ni cerramientos.';
  document.getElementById('avoided').textContent='≈ '+Math.round(volume)+' m³ en terreno natural.';
  document.getElementById('remaining').textContent='≈ '+Math.round(initialExcavation-volume)+' m³ en terreno natural (base preliminar: '+initialExcavation+' m³).';
@@ -193,9 +208,10 @@ wallPicker.oninput=()=>{
   ? 'Dos coches aparcados · holgura trasera al muro: '+meters.format(clearance)+' m.'
   : 'Dos coches aparcados · el muro alcanza su posición.';
 };
+upperPicker.oninput=wallPicker.oninput;
 wallPicker.oninput();
 const patio=document.getElementById('patio');
-patio.onclick=()=>{controls.target.set(44,0,0);setView(8,1.65,0)};
+patio.onclick=()=>{controls.target.set(44,0,0);setView(8+upper.position.x,1.65,0)};
 const overview=setView;
 for(const [id,position] of [['orbit',[-23,32,49]],['top',[14,55,.01]],['side',[14,4,52]]]){
  document.getElementById(id).onclick=()=>{controls.target.set(14,-1,0);overview(...position)};
