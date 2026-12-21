@@ -35,6 +35,7 @@
   "parcels": [
     {
       "id": "alcotan-57",
+      "design3d": "visualizaciones/alcotan-57-rampa-3d.html",
       "resources": [
         {
           "label": "Guion de llamada a Amâbit",

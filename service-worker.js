@@ -1,4 +1,4 @@
-const CACHE = "villa-layos-v19";
+const CACHE = "villa-layos-v20";
 const ASSETS = [
   "./",
   "index.html",
@@ -31,6 +31,7 @@ const ASSETS = [
   "assets/reports/zorzal-2-topografia.pdf",
   "assets/reports/zorzal-29-topografia.pdf",
   "data/project-data.json",
+  "visualizaciones/alcotan-57-rampa-3d.html",
   "manifest.webmanifest"
 ];
 

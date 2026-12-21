@@ -504,6 +504,7 @@ function drawFicha() {
           ["Fuente", `${esc(t.crs)}, malla ${t.gridM} m, vuelo ${t.sourceYear}`],
           ["Informe", pdfButton(t.report, "PDF preliminar")],
           ...(t.viewer3d ? [["Vista 3D", pdfButton(t.viewer3d, "Abrir vista 3D")]] : []),
+          ...(p.design3d ? [["Proyecto interactivo", pdfButton(p.design3d, "Abrir diseño 3D")]] : []),
           ...(t.profiles ? [["Perfiles del terreno", pdfButton(t.profiles, "Explorar perfiles") + " " + pdfButton(t.profilesPdf, "PDF de perfiles")]] : [])
         ]) : `<p class="sub">${esc(t.quality)}</p>`}
       </div>

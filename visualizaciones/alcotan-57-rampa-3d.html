@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alcotán 57 · Rampa en 3D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#282a26;background:#f7f5ef;font:15px system-ui}header{padding:12px 18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #d5cfc4}h1{font-size:19px;margin:0 auto 0 0}button{font:inherit;background:white;border:1px solid #77786e;border-radius:4px;padding:6px 10px;cursor:pointer}#view{height:calc(100dvh - 130px);min-height:290px;touch-action:none}canvas{display:block}footer{padding:8px 18px;border-top:1px solid #d5cfc4}p{margin:6px 0}.legend{display:flex;flex-wrap:wrap;gap:16px}.ramp{color:#87461e}.upper{color:#725322}.lower{color:#226575}
+body{display:flex;flex-direction:column;min-height:100dvh}#view{height:auto;flex:1 0 290px}#result{font-variant-numeric:tabular-nums}
+</style>
+<header><h1>Alcotán 57 · Rampa en 3D</h1><button id="orbit">Perspectiva</button><button id="top">Planta</button><button id="side">Perfil</button><button id="play">Recorrer</button><button id="reset">Volver al inicio</button></header>
+<div id="view" aria-label="Modelo tridimensional de la parcela"></div>
+<footer><div class="legend"><span class="upper">■ Losa superior · 15 × 13 m</span><span class="lower">■ Losa inferior · 24 × 13 m</span><span class="ramp">■ Rampa · 3 m · 15 %</span><span>■ Rojo: carrocería fuera del pavimento dibujado</span></div><div id="result"><p><strong>Espacio libre cubierto:</strong> <span id="covered"></span></p><p><strong>Excavación evitada:</strong> <span id="avoided"></span></p><p><strong>Excavación pendiente:</strong> <span id="remaining"></span></p></div></footer>
+<script src="../assets/3d/shared/threejs/three.min.js"></script>
+<script src="../assets/3d/shared/threejs/OrbitControls.js"></script>
+<script>
+const host=document.getElementById('view');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xfaf8f1);
+const camera=new THREE.PerspectiveCamera(42,1,.1,250);
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true})}catch(e){host.textContent='No se ha podido iniciar WebGL en este navegador.';throw e}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));host.appendChild(renderer.domElement);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.target.set(14,-1,0);controls.minDistance=12;controls.maxDistance=110;
+const v=([x,y,z])=>new THREE.Vector3(x,y,z);
+function line(points,color=0x56514a){scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points.map(v)),new THREE.LineBasicMaterial({color})))}
+function surface(points,color,edges=true){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(points.flat(),3));g.setIndex([0,1,2,0,2,3]);scene.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide})));if(edges)line([...points,points[0]])}
+function box(x0,x1,y0,y1,z0,z1,color,parent=scene){const g=new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color}));m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);parent.add(m);const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x51483e}));e.position.copy(m.position);parent.add(e)}
+const boundary=[[-0.353,-0.369,-10.02],[32.492,-3.374,-12.756],[32.457,-3.405,-12.161],[32.307,-3.413,-9.759],[32.111,-3.252,-7.372],[31.979,-3.171,-6.085],[31.871,-3.161,-4.978],[31.592,-3.199,-2.596],[31.272,-3.14,-0.215],[30.901,-3.046,2.16],[30.502,-2.894,4.527],[30.054,-2.846,6.879],[29.566,-2.788,9.229],[29.036,-2.63,11.577],[28.471,-2.505,13.903],[-0.862,0.493,9.975],[-0.652,0.446,8.366],[-0.487,0.427,6.764],[-0.341,0.239,5.156],[-0.223,0.084,3.541],[-0.137,0.024,1.925],[-0.073,0.036,0.313],[-0.041,-0.082,-1.298],[-0.037,-0.138,-2.917],[-0.068,-0.189,-4.527],[-0.117,-0.236,-6.142],[-0.199,-0.306,-7.757],[-0.302,-0.351,-9.367],[-0.353,-0.369,-10.02]];
+line(boundary,0x635845);
+for(let i=1;i<boundary.length;i++){
+ const a=boundary[i-1],b=boundary[i];
+ if((a[2]+b[2])/2>=6.5&&(a[0]+b[0])/2<0)continue;
+ line([[a[0],a[1]+.65,a[2]],[b[0],b[1]+.65,b[2]]],0x74695c)
+}
+surface([[-5,0,-10],[-5,0,11],[-.48,0,11],[-.48,0,-10]],0xe3ded3);
+box(0,15,-.25,0,-6.5,6.5,0xe9d5a9);
+box(3,27,-3.25,-3,-6.5,6.5,0xc0dce1);
+const wall=new THREE.Group(), retained=new THREE.Group();
+scene.add(wall,retained);
+box(2.75,3,-3,-.25,-6.5,6.5,0xa99f8d,wall);
+box(0,1,-3,-.25,-6.5,6.5,0xb8976d,retained);
+surface([[-.48,0,6.7],[-.83,0,9.7],[0,0,9.7],[0,0,6.7]],0xe9b585);
+surface([[0,0,6.7],[0,0,9.7],[20,-3,9.7],[20,-3,6.7]],0xcf8754);
+surface([[20,-3,6.7],[20,-3,9.7],[27,-3,9.7],[27,-3,6.7]],0xe9b585);
+surface([[22,-3,6.5],[27,-3,6.5],[27,-3,6.7],[22,-3,6.7]],0xe9b585);
+line([[27.2,-2.99,8.2],[32.2,-2.99,8.2]],0xa27d50);
+function setView(x,y,z){camera.position.set(x,y,z);controls.update()}
+document.getElementById('orbit').onclick=()=>setView(-23,32,49);
+document.getElementById('top').onclick=()=>setView(14,55,.01);
+document.getElementById('side').onclick=()=>setView(14,4,52);
+function resize(){const {clientWidth:w,clientHeight:h}=host;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
+new ResizeObserver(resize).observe(host);resize();setView(-23,32,49);
+const car=new THREE.Group();scene.add(car);
+function part(x,y,z,l,h,w,color){
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(l,h,w),new THREE.MeshBasicMaterial({color}));
+ mesh.position.set(x,y,z);car.add(mesh);
+}
+part(0,.60,0,4.7,.64,1.9,0x275953);
+part(-.28,1.12,0,2.4,.48,1.65,0x364854);
+for(const x of [-1.4,1.4])for(const z of [-.89,.89]){
+ const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.18,16),new THREE.MeshBasicMaterial({color:0x282726}));
+ wheel.rotation.x=Math.PI/2;wheel.position.set(x,.32,z);car.add(wheel);
+}
+const parkedCenter=12.15, carHalfLength=2.35;
+for(const z of [-2,2]){
+ const parked=car.clone();
+ parked.position.set(parkedCenter,-2.96,z);
+ scene.add(parked);
+}
+const radius=5, turn=21, arc=radius*Math.PI/2, finish=turn+arc+4.4;
+const height=x=>-Math.min(3,Math.max(0,.15*x));
+function pose(d){
+ if(d<=turn)return [d,8.2,0];
+ if(d>=turn+arc)return [turn+radius,3.2-(d-turn-arc),Math.PI/2];
+ const a=(d-turn)/radius;return [turn+radius*Math.sin(a),3.2+radius*Math.cos(a),a];
+}
+function corners([x,z,a]){
+ return [[2.35,.95],[2.35,-.95],[-2.35,-.95],[-2.35,.95]].map(([u,w])=>[x+u*Math.cos(a)+w*Math.sin(a),z-u*Math.sin(a)+w*Math.cos(a)]);
+}
+function paved(x,z){
+ return (x>=3&&x<=27&&Math.abs(z)<=6.5)||(x<=27&&z>=6.7&&z<=9.7)||(x>=22&&x<=27&&z>=6.5&&z<=6.7);
+}
+const track=[];
+for(let d=-2.5;d<=finish;d+=.14){
+ const p=pose(d),[x,z]=p;track.push([x,height(x)+.055,z]);
+ if(d<20)continue;
+ const c=corners(p);let outside=false;
+ for(let i=0;i<=24;i++)for(let j=0;j<=10;j++){
+  const u=i/24,w=j/10;
+  const at=k=>c[0][k]+u*(c[3][k]-c[0][k])+w*(c[1][k]-c[0][k]);
+  if(!paved(at(0),at(1)))outside=true;
+ }
+ if(Math.round((d-20)/.14)%3===0)line([...c,c[0]].map(([cx,cz])=>[cx,-2.974,cz]),outside?0xbd332c:0x548379);
+}
+line(track,0x235f63);
+line([[24.8,-2.96,-3.8],[27,-2.96,-3.8],[27,-2.96,1.5],[24.8,-2.96,1.5],[24.8,-2.96,-3.8]],0x235f63);
+function dashed(points,color=0x735389){
+ const geo=new THREE.BufferGeometry().setFromPoints(points.map(v));
+ const wire=new THREE.Line(geo,new THREE.LineDashedMaterial({color,dashSize:.28,gapSize:.18,transparent:true,opacity:.88}));
+ wire.computeLineDistances();scene.add(wire);return wire;
+}
+const footprint=[[0,-6.5],[15,-6.5],[15,-3],[4,-3],[4,3],[15,3],[15,6.5],[0,6.5]];
+for(const h of [.035,2.7])dashed([...footprint,footprint[0]].map(([x,z])=>[x,h,z]));
+for(const [x,z] of footprint)dashed([[x,.035,z],[x,2.7,z]]);
+const rooms=[
+ {name:'Trastero',x:10,z:-6.5,l:2,w:2,color:0x8c6433},
+ {name:'Taller',x:12,z:-6.5,l:3,w:2.5,color:0x38718e},
+ {name:'Gimnasio',x:11,z:3.5,l:4,w:3,color:0x4f7143}
+];
+for(const room of rooms){
+ const {x,z,l,w,color}=room;
+ const corners=[[x,z],[x+l,z],[x+l,z+w],[x,z+w]];
+ room.wires=[-2.95,-.65].map(y=>dashed([...corners,corners[0]].map(([a,b])=>[a,y,b]),color));
+ for(const [a,b] of corners)room.wires.push(dashed([[a,-2.95,b],[a,-.65,b]],color));
+}
+let d=-2.5,running=false,last=0;
+function position(){
+ const [x,z,a]=pose(d);car.position.set(x,height(x)+.04,z);car.rotation.y=a;
+}
+const play=document.getElementById('play');
+function toggle(on){running=on;play.textContent=on?'Pausar':'Recorrer'}
+play.onclick=()=>{if(d>=finish)d=-2.5;toggle(!running)};
+document.getElementById('reset').onclick=()=>{d=-2.5;toggle(false);position()};
+position();
+const landscape=new THREE.Group();
+// Align the schematic landscape with the east boundary near the axis of the slabs.
+landscape.position.y=-3.14-(-4.65);
+scene.add(landscape);
+function landscapeMesh(geometry,color,x,y,z){
+ const mesh=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide}));
+ mesh.position.set(x,y,z);landscape.add(mesh);return mesh;
+}
+const bank=new THREE.Shape();
+bank.moveTo(32,-21);bank.lineTo(53,-23);bank.lineTo(65,-14);bank.lineTo(63,18);
+bank.lineTo(48,24);bank.lineTo(32,19);bank.closePath();
+const ground=landscapeMesh(new THREE.ShapeGeometry(bank),0xd9ddc9,0,-4.65,0);
+ground.rotation.x=Math.PI/2;
+const lake=new THREE.Shape();
+lake.moveTo(44,-18);lake.bezierCurveTo(53,-25,66,-19,69,-8);
+lake.bezierCurveTo(76,8,66,23,56,22);lake.bezierCurveTo(45,21,48,11,45,5);
+lake.bezierCurveTo(42,-3,39,-10,44,-18);
+const water=landscapeMesh(new THREE.ShapeGeometry(lake),0x92b7bd,0,-4.60,0);
+water.rotation.x=Math.PI/2;
+for(const [x,z,h] of [[36,-14,4.7],[39,-10,4.1],[37,-5,3.8],[41,1,4.2],[37,8,4.9],[40,13,4.5],[35,17,5],[52,-17,4],[55,17,4.2]]){
+ landscapeMesh(new THREE.CylinderGeometry(.13,.21,h*.62,6),0x76644b,x,-4.65+h*.31,z);
+ const crown=landscapeMesh(new THREE.IcosahedronGeometry(h*.34,1),x%2?0x77865f:0x89966a,x,-4.65+h*.72,z);
+ crown.scale.set(.93,1.25,1);
+}
+const header=document.querySelector('header');
+const wallLabel=document.createElement('label');
+const wallPicker=document.createElement('input');
+Object.assign(wallPicker,{type:'range',min:'0',max:'12',step:'.1',value:'0'});
+wallPicker.setAttribute('aria-label','Desplazamiento del muro en metros');
+const wallValue=document.createElement('output');
+wallLabel.append('Muro ',wallPicker,wallValue);header.append(wallLabel);
+const initialExcavation=557;
+const garageClearance=document.createElement('p');
+document.getElementById('result').append(garageClearance);
+const roomSummary=document.createElement('p');
+document.getElementById('result').append(roomSummary);
+// Cross-section areas at 1 m spacing from MDT02, down to 655.35 m.
+const cutAreas=[34.938,33.051,31.47,30.279,28.925,27.301,25.911,24.942,24.382,24.619,25.015,24.659,23.835];
+const meters=new Intl.NumberFormat('es-ES',{maximumFractionDigits:1});
+wallPicker.oninput=()=>{
+ const offset=wallPicker.valueAsNumber;
+ wall.position.x=offset;
+ retained.visible=offset>0;
+ retained.position.x=3;
+ retained.scale.x=Math.max(.001,offset);
+ let volume=0;
+ for(let i=0;i<cutAreas.length-1&&i<offset;i++){
+  const dx=Math.min(1,offset-i);
+  volume+=dx*(cutAreas[i]+dx*(cutAreas[i+1]-cutAreas[i])/2);
+ }
+ wallValue.value=' +'+meters.format(offset)+' m';
+ const depth=12-offset;
+ document.getElementById('covered').textContent=meters.format(depth*13)+' m² ('+meters.format(depth)+' × 13 m), sin descontar pilares ni cerramientos.';
+ document.getElementById('avoided').textContent='≈ '+Math.round(volume)+' m³ en terreno natural.';
+ document.getElementById('remaining').textContent='≈ '+Math.round(initialExcavation-volume)+' m³ en terreno natural (base preliminar: '+initialExcavation+' m³).';
+ const clearance=parkedCenter-carHalfLength-(3+offset);
+ for(const room of rooms)for(const wire of room.wires)wire.material.color.setHex(3+offset>room.x?0xbd332c:room.color);
+ roomSummary.replaceChildren(...rooms.map((room,i)=>{
+  const label=document.createElement('span');
+  label.style.color='#'+(3+offset>room.x?0xbd332c:room.color).toString(16);
+  label.textContent=(i?' · ':'')+room.name+' '+meters.format(room.l*room.w)+' m²'+(3+offset>room.x?' (invadido por el muro)':'');
+  return label;
+ }));
+ garageClearance.textContent=clearance>0
+  ? 'Dos coches aparcados · holgura trasera al muro: '+meters.format(clearance)+' m.'
+  : 'Dos coches aparcados · el muro alcanza su posición.';
+};
+wallPicker.oninput();
+const patio=document.createElement('button');patio.textContent='Vista al lago';header.append(patio);
+patio.onclick=()=>{controls.target.set(44,0,0);setView(8,1.65,0)};
+const overview=setView;
+for(const [id,position] of [['orbit',[-23,32,49]],['top',[14,55,.01]],['side',[14,4,52]]]){
+ document.getElementById(id).onclick=()=>{controls.target.set(14,-1,0);overview(...position)};
+}
+const context=document.createElement('button');context.textContent='Entorno';context.setAttribute('aria-pressed','true');header.append(context);
+context.onclick=()=>{landscape.visible=!landscape.visible;context.setAttribute('aria-pressed',String(landscape.visible))};
+renderer.setAnimationLoop(t=>{
+ if(running&&last){d=Math.min(finish,d+Math.min(.08,(t-last)/1000)*3);position();if(d>=finish)toggle(false)}
+ last=t;renderer.render(scene,camera);
+});
+</script></html>
