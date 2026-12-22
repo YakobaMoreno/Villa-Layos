@@ -1992,6 +1992,7 @@
       },
       {
         "id": "findnido-cisne",
+        "resources": [{"label": "Otra vista", "url": "assets/models/resources/findnido-cisne-1.jpeg"}],
         "provider": "FindNido",
         "model": "Cisne",
         "area": 108.47,
@@ -2011,6 +2012,7 @@
       },
       {
         "id": "findnido-gavilan-127",
+        "resources": [{"label": "Otra vista", "url": "assets/models/resources/findnido-gavilan-127-1.jpeg"}],
         "provider": "FindNido",
         "model": "Gavilán 127",
         "area": 126.58,
@@ -2030,6 +2032,7 @@
       },
       {
         "id": "tini-tcs701",
+        "plan": "assets/models/resources/tini-tcs701-plan.png",
         "provider": "Tini Living",
         "model": "TCS701",
         "image": "assets/models/tini-tcs701.png",
@@ -2047,6 +2050,7 @@
       },
       {
         "id": "tini-tcs702",
+        "plan": "assets/models/resources/tini-tcs702-plan.png",
         "provider": "Tini Living",
         "model": "TCS702",
         "image": "assets/models/tini-tcs702.png",
@@ -2198,6 +2202,7 @@
       },
       {
         "id": "room2030-suite-plus-64",
+        "resources": [{"label": "Presupuesto orientativo · 24/09/2026", "url": "assets/models/resources/room2030-suite-plus-64-1.pdf"}],
         "provider": "ROOM2030",
         "model": "Suite Plus",
         "area": 64,
@@ -2224,6 +2229,7 @@
       },
       {
         "id": "room2030-suite-doble-80",
+        "resources": [{"label": "Presupuesto orientativo · 24/09/2026", "url": "assets/models/resources/room2030-suite-doble-80-1.pdf"}],
         "provider": "ROOM2030",
         "model": "Suite Doble",
         "area": 80,
@@ -2250,6 +2256,7 @@
       },
       {
         "id": "room2030-suite-z-80",
+        "resources": [{"label": "Presupuesto orientativo · 24/09/2026", "url": "assets/models/resources/room2030-suite-z-80-1.pdf"}],
         "provider": "ROOM2030",
         "model": "Suite Z",
         "area": 80,
@@ -2276,6 +2283,7 @@
       },
       {
         "id": "room2030-suite-u-100",
+        "resources": [{"label": "Presupuesto orientativo · 24/09/2026", "url": "assets/models/resources/room2030-suite-u-100-1.pdf"}],
         "provider": "ROOM2030",
         "model": "Suite U",
         "area": 100,
@@ -2302,6 +2310,7 @@
       },
       {
         "id": "resan-z2",
+        "plan": "assets/models/resources/resan-z2-plan.jpg",
         "provider": "Resan Modular",
         "model": "Z2",
         "area": 94.73,
@@ -2321,6 +2330,7 @@
       },
       {
         "id": "resan-z3",
+        "plan": "assets/models/resources/resan-z3-plan.jpg",
         "provider": "Resan Modular",
         "model": "Z3",
         "area": 107.78,
@@ -2340,6 +2350,7 @@
       },
       {
         "id": "resan-l1",
+        "plan": "assets/models/resources/resan-l1-plan.jpg",
         "provider": "Resan Modular",
         "model": "L1",
         "area": 114.52,
@@ -2359,6 +2370,7 @@
       },
       {
         "id": "resan-h",
+        "plan": "assets/models/resources/resan-h-plan.jpg",
         "provider": "Resan Modular",
         "model": "H",
         "area": 122.22,
@@ -2378,6 +2390,7 @@
       },
       {
         "id": "modumova-iria",
+        "plan": "assets/models/resources/modumova-iria-plan.jpg",
         "provider": "Modunova",
         "model": "Iria",
         "area": 85.09,
@@ -2393,10 +2406,11 @@
         "coveredChapters": [],
         "imageSource": "https://www.modunova.com/s/cc_images/cache_2471734667.jpg?t=1616349800",
         "reviewedAt": "2026-12-22",
-        "image": "assets/models/modumova-iria.jpg"
+        "image": "assets/models/modumova-iria-cover.jpg"
       },
       {
         "id": "modumova-intro",
+        "plan": "assets/models/resources/modumova-intro-plan.jpg",
         "provider": "Modunova",
         "model": "Intro",
         "area": 100,
@@ -2412,10 +2426,11 @@
         "coveredChapters": [],
         "imageSource": "https://www.modunova.com/s/cc_images/cache_2471728999.jpg?t=1612012089",
         "reviewedAt": "2026-12-22",
-        "image": "assets/models/modumova-intro.jpg"
+        "image": "assets/models/modumova-intro-cover.png"
       },
       {
         "id": "modumova-indie",
+        "plan": "assets/models/resources/modumova-indie-plan.jpg",
         "provider": "Modunova",
         "model": "Indie",
         "area": 100.24,
@@ -2431,10 +2446,11 @@
         "coveredChapters": [],
         "imageSource": "https://www.modunova.com/s/cc_images/cache_2471728766.jpg?t=1606326276",
         "reviewedAt": "2026-12-22",
-        "image": "assets/models/modumova-indie.jpg"
+        "image": "assets/models/modumova-indie-cover.png"
       },
       {
         "id": "modumova-gama",
+        "plan": "assets/models/resources/modumova-gama-plan.jpg",
         "provider": "Modunova",
         "model": "Gama",
         "area": 100.26,
@@ -2450,10 +2466,11 @@
         "coveredChapters": [],
         "imageSource": "https://www.modunova.com/s/cc_images/cache_2471734171.jpg?t=1614500229",
         "reviewedAt": "2026-12-22",
-        "image": "assets/models/modumova-gama.jpg"
+        "image": "assets/models/modumova-gama-cover.png"
       },
       {
         "id": "modumova-atik",
+        "plan": "assets/models/resources/modumova-atik-plan.jpg",
         "provider": "Modunova",
         "model": "Atik",
         "area": 100,
@@ -2469,10 +2486,11 @@
         "coveredChapters": [],
         "imageSource": "https://www.modunova.com/s/cc_images/cache_2488934925.jpg?t=1609697419",
         "reviewedAt": "2026-12-22",
-        "image": "assets/models/modumova-atik.jpg"
+        "image": "assets/models/modumova-atik-cover.png"
       },
       {
         "id": "modumova-polaris",
+        "plan": "assets/models/resources/modumova-polaris-plan.jpg",
         "provider": "Modunova",
         "model": "Polaris",
         "area": 102.22,
@@ -2492,6 +2510,7 @@
       },
       {
         "id": "modumova-aries",
+        "plan": "assets/models/resources/modumova-aries-plan.jpg",
         "provider": "Modunova",
         "model": "Aries",
         "area": 104.5,
@@ -2507,10 +2526,11 @@
         "coveredChapters": [],
         "imageSource": "https://www.modunova.com/s/cc_images/cache_2483306096.jpg?t=1610274099",
         "reviewedAt": "2026-12-22",
-        "image": "assets/models/modumova-aries.jpg"
+        "image": "assets/models/modumova-aries-cover.png"
       },
       {
         "id": "modumova-neptuno",
+        "plan": "assets/models/resources/modumova-neptuno-plan.jpg",
         "provider": "Modunova",
         "model": "Neptuno",
         "area": 158.24,
@@ -2526,10 +2546,12 @@
         "coveredChapters": [],
         "imageSource": "https://www.modunova.com/s/cc_images/cache_2471711913.jpg?t=1604911028",
         "reviewedAt": "2026-12-22",
-        "image": "assets/models/modumova-neptuno.jpg"
+        "image": "assets/models/modumova-neptuno-cover.png"
       },
       {
         "id": "hormitech-simply",
+        "plan": "assets/models/resources/hormitech-simply-plan.pdf",
+        "resources": [{"label": "Calidades Essential", "url": "assets/models/resources/hormitech-simply-1.pdf"}, {"label": "Calidades Comfort", "url": "assets/models/resources/hormitech-simply-2.pdf"}],
         "provider": "Hormitech",
         "model": "Simply",
         "area": 114,
@@ -2549,6 +2571,8 @@
       },
       {
         "id": "hormitech-mukava",
+        "plan": "assets/models/resources/hormitech-mukava-plan.pdf",
+        "resources": [{"label": "Calidades Essential", "url": "assets/models/resources/hormitech-mukava-1.pdf"}, {"label": "Calidades Comfort", "url": "assets/models/resources/hormitech-mukava-2.pdf"}],
         "provider": "Hormitech",
         "model": "Mukava",
         "area": 155,
@@ -2568,6 +2592,8 @@
       },
       {
         "id": "hormitech-sada",
+        "plan": "assets/models/resources/hormitech-sada-plan.pdf",
+        "resources": [{"label": "Calidades Essential", "url": "assets/models/resources/hormitech-sada-1.pdf"}, {"label": "Calidades Comfort", "url": "assets/models/resources/hormitech-sada-2.pdf"}],
         "provider": "Hormitech",
         "model": "Sada",
         "area": 205,

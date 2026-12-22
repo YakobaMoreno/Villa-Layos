@@ -13,7 +13,7 @@ const views = [
   ["about", "i", "About"]
 ];
 
-const BUILD = "20261222-6";
+const BUILD = "20261222-7";
 const parcelViews = [["parcelas", "Listado"], ["ficha", "Ficha"], ["topografia", "Topografía"], ["comparativa", "Comparativa"], ["costes", "Costes"]];
 const houseViews = [["vivienda", "Concepto"], ["sistemas", "Sistemas"], ["proveedores", "Proveedores"], ["modelos", "Modelos"]];
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -142,7 +142,8 @@ const selectedBudget = () => {
   const { parcel, house } = simulationSelection();
   return { parcel, house, budget: projectBudget(parcel, house) };
 };
-const modelVisual = (item) => item.image ? `<div class="model-visual has-image"><img src="${esc(item.image)}" alt="${esc(item.provider)} ${esc(item.model)}" loading="lazy"></div>` : `<div class="model-visual"><strong>${esc(item.model)}</strong><small>${esc(item.imageCaption || "Imagen no disponible")}</small></div>`;
+const modelVisual = (item) => item.image ? `<div class="model-visual has-image"><img src="${esc(item.image)}" alt="${esc(item.provider)} ${esc(item.model)}" loading="lazy"></div>` : `<div class="model-visual"><strong>Sin foto</strong><small>Imagen pendiente</small></div>`;
+const modelCardPrice = (item) => item.price == null ? "Precio pendiente" : `${/desde|mínimo/i.test(item.priceLabel) ? "Desde " : ""}${money.format(housePriceWithVat(item))} · IVA incluido${item.vatIncluded === true ? "" : "*"}`;
 const providerOptions = (catalog) => ["Todos los proveedores", ...new Set(catalog.map((item) => item.provider))];
 const fitOptions = (catalog) => ["Todos los encajes", ...new Set(catalog.map((item) => item.fit))];
 const housePriceLabel = (house) => {
@@ -638,7 +639,7 @@ function renderModelos() {
     <div class="section-heading fixed-block">
       <div class="eyebrow">Catálogo y precios</div>
       <h3>Modelos localizados</h3>
-      <p>${catalog.length} modelos incorporados: ${priced.length} con precio y ${noPrice} pendientes de presupuesto. Pulsa cualquier ficha para abrir superficie, alcance, riesgos y notas.</p>
+      <p>${catalog.length} modelos: ${priced.length} con precio y ${noPrice} pendientes. Pulsa una tarjeta para ver la ficha y sus archivos. * IVA estimado según el simulador; confirmar tipo y alcance con el proveedor.</p>
     </div>
     <div class="toolbar fixed-block">
       <input id="houseSearch" placeholder="Buscar proveedor, modelo o nota">
@@ -680,17 +681,27 @@ function drawHouseCards() {
     const covered = coveredBudgetChapters(item);
     const missing = missingBudgetChapters(item);
     return `
-      <details class="model-card">
-        <summary>
+      <article class="model-card">
+        <button type="button" class="model-open" data-model-id="${esc(item.id)}" aria-haspopup="dialog">
           ${modelVisual(item)}
           <div class="model-summary">
             <strong>${esc(item.provider)}</strong>
-            <span>${esc(item.model)} · ${esc(item.areaLabel || (item.area ? `${num.format(item.area)} m²` : "superficie pendiente"))}</span>
-            <b>${esc(item.priceLabel)}</b>
-            ${item.webStatus === "pendiente" || item.webStatus === "historico" ? `<span class="badge warn">${item.webStatus === "historico" ? "Modelo histórico · equivalencia pendiente" : "Enlace / modelo pendiente de verificar"}</span>` : ""}
+            <span>${esc(item.model)} · ${item.area ? `${num.format(item.area)} m²` : "superficie pendiente"}</span>
+            <b>${esc(modelCardPrice(item))}</b>
           </div>
-        </summary>
+        </button>
+        <template class="model-content">
+        ${modelVisual(item)}
         <div class="model-detail">
+          ${item.webStatus === "pendiente" || item.webStatus === "historico" ? `<p class="badge warn">${item.webStatus === "historico" ? "Referencia histórica" : "Enlace / modelo pendiente de verificar"}</p>` : ""}
+          <p><strong>Precio y alcance de referencia</strong><br>${esc(item.priceLabel)}</p>
+          ${item.price != null && item.vatIncluded !== true ? `<p class="source">Comparación: ${money.format(housePriceWithVat(item))}, aplicando el IVA estimado del simulador (${num.format((budgetAssumptions().houseVat ?? 0.1)*100)} %). El tipo depende del contrato y de la naturaleza de la operación; confirmar con el proveedor. <a href="https://www3.agenciatributaria.gob.es/Sede/iva/iva-operaciones-inmobiliarias/que-tipo-se-aplica-obras-viviendas/obras-construccion-rehabilitacion.html" target="_blank" rel="noreferrer">Criterio AEAT</a>.</p>` : ""}
+          <div class="model-resource-links">
+            ${item.image ? pdfButton(item.image, "Ver imagen") : ""}
+            ${item.plan ? pdfButton(item.plan, "Ver plano") : ""}
+            ${(item.resources || []).map((resource) => pdfButton(resource.url, esc(resource.label))).join("")}
+            ${pdfButton(item.url, esc(item.webLabel || "Abrir web"))}
+          </div>
           <div>${rows([
             ["Encaje", esc(item.fit)],
             ["Confianza", esc(item.confidence)],
@@ -705,13 +716,20 @@ function drawHouseCards() {
           <p class="source">${esc(item.notes || "Sin nota adicional.")}</p>
           ${covered.length ? `<p class="source"><strong>Marcado como cubierto:</strong> ${covered.map((chapter) => esc(chapter.label)).join(" · ")}</p>` : ""}
           ${missing.length ? `<p class="source"><strong>Partidas comparativas que el simulador puede sumar:</strong> ${missing.slice(0, 5).map((chapter) => esc(chapter.label)).join(" · ")}${missing.length > 5 ? "…" : ""}</p>` : ""}
-          ${item.plan ? `<p>${pdfButton(item.plan, "Ver plano")}</p>` : ""}
           ${item.alternatives?.length ? `<p><strong>Alternativas actuales por tamaño o programa</strong><br>${item.alternatives.map((id) => houseCatalog().find((model) => model.id === id)).filter(Boolean).map((model) => pdfButton(model.url, esc(model.model))).join(" ")}<br><span class="source">Equivalencia comercial y precios pendientes de confirmar.</span></p>` : ""}
-          <p>${pdfButton(item.url, esc(item.webLabel || "Abrir web"))}</p>
           ${item.reviewedAt ? `<p class="source">Revisión: ${esc(item.reviewedAt)}${item.sourceUrl ? ` · <a href="${esc(item.sourceUrl)}" target="_blank" rel="noreferrer">Fuente de precio y alcance</a>` : ""}</p>` : ""}
         </div>
-      </details>`;
+        </template>
+      </article>`;
   }).join("");
+  $$("#houseCards .model-open").forEach((button) => button.addEventListener("click", () => {
+    const item = catalog.find((model) => model.id === button.dataset.modelId);
+    $("#modelDialogTitle").textContent = `${item.provider} · ${item.model}`;
+    $("#modelDialogBody").replaceChildren(button.parentElement.querySelector("template").content.cloneNode(true));
+    $("#modelDialog").showModal();
+  }));
+  $("#modelDialogClose").onclick = () => $("#modelDialog").close();
+  $("#modelDialog").onclick = (event) => { if (event.target === event.currentTarget) event.currentTarget.close(); };
 }
 
 function renderSimulador() {

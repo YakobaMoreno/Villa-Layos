@@ -27,6 +27,15 @@ test('el presupuesto usa ingresos netos y descuenta la reserva una vez', () => {
   assert.equal(run('selectedBudget().budget.delta'), run('dynamicBudgetReference() - selectedBudget().budget.total'));
 });
 
+test('tarjetas: precio con IVA sin duplicarlo y etiquetas compactas', () => {
+  const run = app();
+  assert.equal(run('housePriceWithVat(houseCatalog().find(m=>m.id==="casas-cube-100"))'),188760);
+  assert.equal(run('housePriceWithVat(houseCatalog().find(m=>m.id==="casaredia-universal-112"))'),167400);
+  assert.match(run('modelCardPrice(houseCatalog().find(m=>m.id==="casas-cube-100"))'),/IVA incluido\*$/);
+  assert.doesNotMatch(run('modelCardPrice(houseCatalog().find(m=>m.id==="casaredia-universal-112"))'),/\*/);
+  assert.equal(run('modelCardPrice({price:null})'),'Precio pendiente');
+});
+
 test('el cálculo municipal utiliza el suelo y el tipo editados', () => {
   const run = app();
   run('localStorage.setItem(incomeStorageKey(DATA.incomeAssets[0].id, "cadastralLandValue"), "0")');
