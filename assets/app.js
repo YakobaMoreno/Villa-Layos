@@ -13,7 +13,7 @@ const views = [
   ["about", "i", "About"]
 ];
 
-const BUILD = "20261222-7";
+const BUILD = "20261222-8";
 const parcelViews = [["parcelas", "Listado"], ["ficha", "Ficha"], ["topografia", "Topografía"], ["comparativa", "Comparativa"], ["costes", "Costes"]];
 const houseViews = [["vivienda", "Concepto"], ["sistemas", "Sistemas"], ["proveedores", "Proveedores"], ["modelos", "Modelos"]];
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -84,7 +84,7 @@ const projectBudget = (parcel, house) => {
   const noTax = sum(noTaxChapters);
   const taxableHouse = houseNet + houseExtrasNet;
   const taxableExtras = otherExtrasNet;
-  const license = Math.round(taxableHouse * a.licenseRate);
+  const license = house.licenseIncluded ? 0 : Math.round(taxableHouse * a.licenseRate);
   const ajd = Math.round(taxableHouse * a.ajdRate);
   const vatHouse = Math.round(taxableHouse * a.houseVat);
   const vatExtras = Math.round(taxableExtras * a.extrasVat);
@@ -703,6 +703,7 @@ function drawHouseCards() {
             ${pdfButton(item.url, esc(item.webLabel || "Abrir web"))}
           </div>
           <div>${rows([
+            ["Superficie", esc(item.areaLabel || (item.area ? `${num.format(item.area)} m²` : "Pendiente de confirmar"))],
             ["Encaje", esc(item.fit)],
             ["Confianza", esc(item.confidence)],
             ["Nivel acabado estimado", `${finishLevel(item)}/4`],

@@ -36,6 +36,30 @@ test('tarjetas: precio con IVA sin duplicarlo y etiquetas compactas', () => {
   assert.equal(run('modelCardPrice({price:null})'),'Precio pendiente');
 });
 
+test('catálogo actual: Suite retirada y Tini 72 con tres opciones', () => {
+  const run = app();
+  assert.equal(run('houseCatalog().some(m=>m.id.startsWith("room2030-suite-") || m.id==="room2030-120")'),false);
+  assert.equal(run('houseCatalog().filter(m=>m.provider==="Tini Living" && m.area===72).length'),3);
+  assert.equal(run('houseCatalog().find(m=>m.id==="tini-72-opcion-3").price'),172580);
+  run('localStorage.setItem(simStorageKey("house"),"tini-tcs702")');
+  assert.equal(run('simulationSelection().house.model'),'Tini 72 · opción 2');
+  run('localStorage.setItem(simStorageKey("house"),"room2030-suite-u-100")');
+  assert.ok(run('simulationSelection().house && Number.isFinite(selectedBudget().budget.total)'));
+});
+
+test('modelos nuevos: archivos accesibles y presupuestos finitos, sin duplicar licencias incluidas', () => {
+  const run = app();
+  assert.equal(run('new Set(houseCatalog().map(m=>m.id)).size'),run('houseCatalog().length'));
+  assert.equal(run('projectBudget(DATA.parcels[0],houseCatalog().find(m=>m.id==="tch-cannes")).license'),0);
+  assert.ok(run('houseCatalog().filter(m=>m.price!==null).every(m=>Number.isFinite(projectBudget(DATA.parcels[0],m).total))'));
+  const catalog=JSON.parse(run('JSON.stringify(houseCatalog())'));
+  for(const model of catalog) {
+    for(const url of [model.image,model.plan,...(model.resources||[]).map(r=>r.url)].filter(Boolean)) {
+      if(url.startsWith('assets/')) assert.ok(fs.existsSync(path.join(root,url)),`${model.id}: ${url}`);
+    }
+  }
+});
+
 test('el cálculo municipal utiliza el suelo y el tipo editados', () => {
   const run = app();
   run('localStorage.setItem(incomeStorageKey(DATA.incomeAssets[0].id, "cadastralLandValue"), "0")');
