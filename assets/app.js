@@ -13,7 +13,7 @@ const views = [
   ["about", "i", "About"]
 ];
 
-const BUILD = "20261222-3";
+const BUILD = "20261222-4";
 const parcelViews = [["parcelas", "Listado"], ["ficha", "Ficha"], ["topografia", "Topografía"], ["comparativa", "Comparativa"], ["costes", "Costes"]];
 const houseViews = [["vivienda", "Concepto"], ["sistemas", "Sistemas"], ["proveedores", "Proveedores"], ["modelos", "Modelos"]];
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -49,7 +49,11 @@ const housePriceWithVat = (house) => {
   const vat = DATA.house.budgetAssumptions?.houseVat ?? DATA.house.simulatorAssumptions.vat;
   return Math.round(house.price * (1 + vat));
 };
-const incomeReserve = () => localStorage.getItem("villa-layos-income:reserve-enabled") === "1" ? Number(localStorage.getItem("villa-layos-income:reserve") || 0) : 0;
+const incomeReserve = () => {
+  if (localStorage.getItem("villa-layos-income:reserve-enabled") !== "1") return 0;
+  const value = Number(localStorage.getItem("villa-layos-income:reserve") || 0);
+  return Number.isFinite(value) ? Math.max(0, value) : 0;
+};
 const dynamicBudgetReference = () => {
   if (!DATA?.incomeAssets || typeof incomeNet !== "function") return DATA?.house?.simulatorAssumptions?.budgetReference || 0;
   return Math.max(0, DATA.incomeAssets.reduce((sum, asset) => sum + incomeNet(asset).net, 0) - incomeReserve());
@@ -66,7 +70,7 @@ const budgetAssumptions = () => DATA.house.budgetAssumptions || {
 };
 const projectBudget = (parcel, house) => {
   if (!parcel || !house || house.price == null) return null;
-  const a = budgetAssumptions();
+  const a = { ...budgetAssumptions(), budgetReference: dynamicBudgetReference() };
   const houseNet = house.vatIncluded === true ? Math.round(house.price / (1 + a.houseVat)) : Math.round(house.price);
   const houseVat = house.vatIncluded === true ? Math.round(house.price - houseNet) : Math.round(houseNet * a.houseVat);
   const houseGross = houseNet + houseVat;
@@ -255,6 +259,7 @@ function openView(id, options = {}) {
   if (id === "simulador") renderSimulador();
   if (id === "ingresos") renderIngresos();
   if (id === "viabilidad") renderViabilidad();
+  if (id === "costes") renderCostes();
   $$(".view").forEach((view) => view.classList.toggle("active", view.id === id));
   const navId = parcelViews.some(([viewId]) => viewId === id) ? "parcelas" : houseViews.some(([viewId]) => viewId === id) ? "vivienda" : id;
   $$("#nav button").forEach((button) => button.classList.toggle("active", button.dataset.view === navId));
@@ -264,14 +269,21 @@ function openView(id, options = {}) {
   $("#menuButton").classList.remove("open");
   $("#overlay").classList.remove("show");
   if (!options.preserveScroll) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-  if (location.hash !== `#${id}`) history.replaceState(null, "", `#${id}`);
+  if (location.hash !== `#${id}`) history[options.replaceHistory ? "replaceState" : "pushState"](null, "", `#${id}`);
   updatePlanProgress();
 }
 
 function openHashView() {
   const hash = location.hash.slice(1) === "gestiones" ? "entrevistas" : location.hash.slice(1);
   const known = views.some(([id]) => id === hash) || parcelViews.some(([id]) => id === hash) || houseViews.some(([id]) => id === hash);
-  openView(known ? hash : "inicio");
+  if (hash === "ficha") {
+    const parcelId = new URLSearchParams(location.search).get("parcela");
+    if (DATA.parcels.some((parcel) => parcel.id === parcelId)) {
+      $("#parcelSelect").value = parcelId;
+      drawFicha();
+    }
+  }
+  openView(known ? hash : "inicio", { replaceHistory: true });
 }
 
 function renderInicio() {
@@ -330,7 +342,7 @@ function renderResumen() {
     <div class="grid cols-2">
       <div class="card dark">
         <h3>Regla de decisión</h3>
-        <p>${esc(DATA.project.decisionRule)}</p>
+        <p>La decisión económica se rige por el escenario desfavorable y los ingresos netos estimados. La reserva seleccionada de ${money.format(incomeReserve())} queda fuera del presupuesto disponible.</p>
         <div class="row"><span>Estado actual</span><strong>${esc(currentPhase?.phase || "Timeline completado")}</strong></div>
         <div class="row"><span>Plan completado</span><strong>${pct(planProgress())}</strong></div>
         <div class="row"><span>Informes QGIS</span><strong>${qgisCount}/${DATA.parcels.length}</strong></div>
@@ -372,7 +384,8 @@ function openParcel(id) {
   drawFicha();
   const url = new URL(location.href);
   url.searchParams.set("parcela", id);
-  history.replaceState(null, "", url);
+  url.hash = "ficha";
+  if (url.href !== location.href) history.pushState(null, "", url);
   openView("ficha");
 }
 
@@ -563,7 +576,7 @@ function renderCostes() {
     <div class="toolbar"><div class="selector-card"><label for="costParcelSelect">Detalle de costes</label><select id="costParcelSelect">${DATA.parcels.map((p) => `<option value="${p.id}" ${p.id === selected.id ? "selected" : ""}>${esc(p.name)} · ${money.format(acquisitionCost(p))}</option>`).join("")}</select></div></div>
     <div class="grid cols-2">
       <div class="card dark"><h3>Parcela de referencia</h3><div class="metric">${esc(selected.name)}<small>${money.format(acquisitionCost(selected))} · escenario desfavorable</small></div></div>
-      <div class="card"><h3>Regla de caja</h3><p class="sub">El fondo personal de ${money.format(DATA.project.reserveProtected)} no se consume en parcela, impuestos, técnicos, licencias, vivienda, urbanización, suministros ni desviaciones.</p></div>
+      <div class="card"><h3>Regla de caja</h3><p class="sub">La reserva elegida en Ingresos de ${money.format(incomeReserve())} queda fuera del presupuesto para parcela, vivienda, impuestos, trámites y desviaciones.</p></div>
     </div>
     <div class="grid cols-2">
       <div class="card">${rows(parts.map(([k, v]) => [k, money.format(v)]).concat([["Total parcela lista para proyecto", money.format(acquisitionCost(selected))]]))}</div>
@@ -656,6 +669,10 @@ function drawHouseCards() {
   }).sort((a, b) => {
     const av = houseSortValue(a, sortKey, parcel);
     const bv = houseSortValue(b, sortKey, parcel);
+    if (typeof av === "number" && typeof bv === "number") {
+      if (!Number.isFinite(av)) return Number.isFinite(bv) ? 1 : 0;
+      if (!Number.isFinite(bv)) return -1;
+    }
     if (typeof av === "string" || typeof bv === "string") return String(av).localeCompare(String(bv), "es") * dir;
     return (av - bv) * dir;
   });
@@ -750,7 +767,6 @@ function renderSimulador() {
 
 function renderViabilidad() {
   const { parcel, house, budget } = selectedBudget();
-  const reserveGap = budget ? budget.budgetReference - budget.total : null;
   $("#viabilidad").innerHTML = `
     ${header("Viabilidad", "Presupuesto real por capítulos", "Lectura económica de la combinación activa del simulador. Separa impuestos y partidas para no comparar precios de catálogo con costes completos.")}
     ${budget ? `
@@ -762,7 +778,7 @@ function renderViabilidad() {
       </div>
       <div class="grid cols-2">
         <div class="card dark"><h3>Dictamen rápido</h3><div class="metric">${budget.delta < 0 ? "No viable sin ajuste" : "Viable en criba"}<small>${budget.delta < 0 ? "reducir alcance, negociar o cambiar combinación" : "pendiente de presupuestos y documentación"}</small></div></div>
-        <div class="card"><h3>Condición de avance</h3><p class="sub">No pasar a señal, anteproyecto de pago o contrato hasta tener presupuesto cerrado por capítulos, nota simple, urbanismo, geotécnico/topográfico y reserva personal de ${money.format(DATA.project.reserveProtected)} intacta.</p></div>
+        <div class="card"><h3>Condición de avance</h3><p class="sub">No pasar a señal, anteproyecto de pago o contrato hasta tener presupuesto cerrado por capítulos, nota simple, urbanismo, geotécnico/topográfico y la reserva seleccionada de ${money.format(incomeReserve())} intacta.</p></div>
       </div>
       <div class="grid cols-2">
         <div class="card"><h3>Construcción y trámites</h3>${rows(budgetRows(budget).slice(1))}</div>
@@ -781,7 +797,9 @@ function renderViabilidad() {
 const incomeStorageKey = (id, field) => `villa-layos-income:${id}:${field}`;
 const incomeValue = (asset, field) => {
   const stored = localStorage.getItem(incomeStorageKey(asset.id, field));
-  return stored == null ? asset[field] : Number(stored);
+  const value = Number(stored == null ? asset[field] : stored);
+  const fallback = Number(asset[field]) || 0;
+  return Number.isFinite(value) ? Math.max(0, field.endsWith("Rate") ? Math.min(1, value) : value) : fallback;
 };
 const fullYearsBetween = (start, end) => {
   const from = new Date(`${start}T00:00:00`);
@@ -800,8 +818,8 @@ const incomeNet = (asset) => {
   const taxRate = incomeValue(asset, "capitalGainTaxRate");
   const gain = Math.max(0, sale - purchase);
   const years = fullYearsBetween(asset.purchaseDate, asset.saleDate);
-  const municipalBase = Math.round(asset.cadastralLandValue * asset.municipalAnnualCoefficient * years);
-  const municipalTax = Math.round(municipalBase * asset.municipalTaxRate);
+  const municipalBase = Math.round(incomeValue(asset, "cadastralLandValue") * asset.municipalAnnualCoefficient * years);
+  const municipalTax = Math.round(municipalBase * incomeValue(asset, "municipalTaxRate"));
   const reinvestment = incomeReinvestment(asset);
   const capitalGainTax = reinvestment && asset.habitualResidence ? 0 : Math.round(gain * taxRate);
   return { sale, purchase, mortgage, saleCosts, mortgageCancellation, taxRate, gain, years, municipalBase, municipalTax, capitalGainTax, reinvestment, net: sale - mortgage - saleCosts - mortgageCancellation - municipalTax - capitalGainTax };
@@ -822,7 +840,7 @@ function renderIngresos() {
     </div>
     <div class="card income-reserve">
       <div><h3>Reserva sobre los ingresos</h3><p class="sub">Se descuenta de la caja disponible para el presupuesto de Villa Layos.</p></div>
-      <label class="income-check"><input type="checkbox" id="incomeReserveEnabled" ${incomeReserve() > 0 ? "checked" : ""}> Aplicar reserva</label>
+      <label class="income-check"><input type="checkbox" id="incomeReserveEnabled" ${localStorage.getItem("villa-layos-income:reserve-enabled") === "1" ? "checked" : ""}> Aplicar reserva</label>
       <label><span>Importe reservado</span><div class="input-suffix"><input id="incomeReserve" type="number" min="0" step="1000" value="${Number(localStorage.getItem("villa-layos-income:reserve") || 0)}"><b>€</b></div></label>
     </div>
     <div class="notice">La plusvalía municipal se estima con valor catastral de suelo, años completos, coeficiente anual y tipo municipal. En Ibiza puedes activar la reinversión en vivienda habitual para no contar provisionalmente el IRPF de la ganancia; debe cumplir los requisitos fiscales y confirmarse con gestoría.</div>
@@ -844,11 +862,10 @@ function renderIngresos() {
     </div>
   `;
   $$("[data-income-field]").forEach((input) => input.addEventListener("change", (event) => {
-    const value = event.target.type === "checkbox" ? (event.target.checked ? 1 : 0) : Number(event.target.value) || 0;
+    const value = event.target.type === "checkbox" ? (event.target.checked ? 1 : 0) : Math.max(0, Number(event.target.value) || 0);
     const field = event.target.dataset.incomeField;
-    const storedValue = ["municipalTaxRate", "capitalGainTaxRate"].includes(field) ? value / 100 : value;
-    if (field === "reinvestment") localStorage.setItem(incomeStorageKey(event.target.dataset.incomeId, field), String(storedValue));
-    else localStorage.setItem(incomeStorageKey(event.target.dataset.incomeId, field), String(storedValue));
+    const storedValue = ["municipalTaxRate", "capitalGainTaxRate"].includes(field) ? Math.min(100, value) / 100 : value;
+    localStorage.setItem(incomeStorageKey(event.target.dataset.incomeId, field), String(storedValue));
     renderIngresos();
     renderInicio();
     renderResumen();
@@ -864,7 +881,7 @@ function renderIngresos() {
     renderViabilidad();
   });
   $("#incomeReserve").addEventListener("change", (event) => {
-    localStorage.setItem("villa-layos-income:reserve", String(Number(event.target.value) || 0));
+    localStorage.setItem("villa-layos-income:reserve", String(Math.max(0, Number(event.target.value) || 0)));
     renderIngresos();
     renderInicio();
     renderResumen();
@@ -899,11 +916,16 @@ function renderEntrevistas() {
   }));
 }
 
+const docComplete = (parcelId, doc) => {
+  const saved = localStorage.getItem(docStorageKey(parcelId, doc.name));
+  return saved == null ? doc.status === "disponible" : saved === "1";
+};
+
 function renderDocumentacion() {
   const selectedId = $("#docParcelSelect")?.value || DATA.parcels[0].id;
   const selected = DATA.parcels.find((p) => p.id === selectedId) || DATA.parcels[0];
   const docs = selected.documentation || DATA.documents;
-  const done = docs.filter((d) => d.status === "disponible" || localStorage.getItem(docStorageKey(selected.id, d.name)) === "1").length;
+  const done = docs.filter((d) => docComplete(selected.id, d)).length;
   const progress = docs.length ? done / docs.length * 100 : 0;
   $("#docProgress").textContent = pct(progress);
   $("#docProgressBar").style.width = pct(progress);
@@ -912,7 +934,7 @@ function renderDocumentacion() {
     <div class="toolbar"><div class="selector-card"><label for="docParcelSelect">Parcela</label><select id="docParcelSelect">${DATA.parcels.map((p) => `<option value="${p.id}" ${p.id === selected.id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></div></div>
     <div class="card"><h3>Parcela seleccionada</h3><div class="metric">${esc(selected.name)}<small>${done}/${docs.length} documentos marcados como conseguidos</small></div></div>
     <div class="table-wrap"><table class="data-table doc-table"><colgroup><col><col><col></colgroup><thead><tr><th>Documento</th><th>Estado</th><th>Acción</th></tr></thead><tbody>${docs.map((d) => {
-      const checked = d.status === "disponible" || localStorage.getItem(docStorageKey(selected.id, d.name)) === "1";
+      const checked = docComplete(selected.id, d);
       const cls = checked ? "ok" : "warn";
       const label = checked ? "conseguida" : "pendiente";
       return `<tr><td><label class="doc-label"><input class="doc-check" type="checkbox" data-doc="${esc(d.name)}" ${checked ? "checked" : ""}><strong>${esc(d.name)}</strong></label></td><td><span class="badge ${cls}">${label}</span></td><td>${esc(d.action)}</td></tr>`;
@@ -948,7 +970,7 @@ function renderPlan() {
         </section>`;
     }).join("")}</div></div>
   `;
-  $$(".check-item input").forEach((box) => box.addEventListener("change", () => {
+  $$("#plan .check-item input").forEach((box) => box.addEventListener("change", () => {
     localStorage.setItem(planStorageKey(box.dataset.phase, box.dataset.item), box.checked ? "1" : "0");
     renderPlan();
   }));
@@ -1007,6 +1029,7 @@ async function init() {
   updatePlanProgress();
   openHashView();
   window.addEventListener("hashchange", openHashView);
+  window.addEventListener("popstate", openHashView);
   $("#menuButton").addEventListener("click", () => {
     const isOpen = $("#sidebar").classList.toggle("open");
     $("#menuButton").classList.toggle("open", isOpen);
