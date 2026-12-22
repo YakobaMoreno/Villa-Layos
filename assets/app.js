@@ -13,7 +13,7 @@ const views = [
   ["about", "i", "About"]
 ];
 
-const BUILD = "20261220-3";
+const BUILD = "20261222-3";
 const parcelViews = [["parcelas", "Listado"], ["ficha", "Ficha"], ["topografia", "Topografía"], ["comparativa", "Comparativa"], ["costes", "Costes"]];
 const houseViews = [["vivienda", "Concepto"], ["sistemas", "Sistemas"], ["proveedores", "Proveedores"], ["modelos", "Modelos"]];
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -40,7 +40,7 @@ const slopeBadge = (parcel) => {
   const cls = parcel.topography.slope < 6 ? "ok" : parcel.topography.slope < 10 ? "warn" : "bad";
   return `<span class="badge ${cls}">QGIS ${num.format(parcel.topography.slope)}%</span>`;
 };
-const pdfButton = (href, label = "Abrir PDF") => `<a class="button-link" href="${encodeURI(href)}" target="_blank" rel="noreferrer">${label}</a>`;
+const pdfButton = (href, label = "Abrir PDF") => href ? `<a class="button-link" href="${encodeURI(href)}" target="_blank" rel="noreferrer">${label}</a>` : `<span class="source">Enlace pendiente de verificar</span>`;
 const reportCount = () => DATA.parcels.filter((p) => p.topography?.hasReport).length;
 const houseCatalog = () => DATA.house.catalog || [];
 const housePriceWithVat = (house) => {
@@ -138,7 +138,7 @@ const selectedBudget = () => {
   const { parcel, house } = simulationSelection();
   return { parcel, house, budget: projectBudget(parcel, house) };
 };
-const modelVisual = (item) => `<div class="model-visual"><span>${esc(item.provider.split(" ")[0])}</span><strong>${esc(item.model)}</strong><small>${item.area ? `${num.format(item.area)} m²` : "Superficie pendiente"}</small></div>`;
+const modelVisual = (item) => item.image ? `<div class="model-visual has-image"><img src="${esc(item.image)}" alt="${esc(item.provider)} ${esc(item.model)}" loading="lazy"></div>` : `<div class="model-visual"><strong>${esc(item.model)}</strong><small>${esc(item.imageCaption || "Imagen no disponible")}</small></div>`;
 const providerOptions = (catalog) => ["Todos los proveedores", ...new Set(catalog.map((item) => item.provider))];
 const fitOptions = (catalog) => ["Todos los encajes", ...new Set(catalog.map((item) => item.fit))];
 const housePriceLabel = (house) => {
@@ -668,8 +668,9 @@ function drawHouseCards() {
           ${modelVisual(item)}
           <div class="model-summary">
             <strong>${esc(item.provider)}</strong>
-            <span>${esc(item.model)} · ${item.area ? `${num.format(item.area)} m²` : "superficie pendiente"}</span>
+            <span>${esc(item.model)} · ${esc(item.areaLabel || (item.area ? `${num.format(item.area)} m²` : "superficie pendiente"))}</span>
             <b>${esc(item.priceLabel)}</b>
+            ${item.webStatus === "pendiente" || item.webStatus === "historico" ? `<span class="badge warn">${item.webStatus === "historico" ? "Modelo histórico · equivalencia pendiente" : "Enlace / modelo pendiente de verificar"}</span>` : ""}
           </div>
         </summary>
         <div class="model-detail">
@@ -681,11 +682,16 @@ function drawHouseCards() {
             ["Impuestos", esc(housePriceLabel(item))]
           ])}</div>
           <p><strong>Incluye / información importante</strong><br>${esc(item.included)}</p>
+          ${item.packageLabel ? `<p><strong>Paquete con opciones</strong><br>${esc(item.packageLabel)}</p>` : ""}
+          ${item.imageCaption && item.image ? `<p class="source">${esc(item.imageCaption)}</p>` : ""}
           <p><strong>Riesgo o pendiente</strong><br>${esc(item.excluded)}</p>
           <p class="source">${esc(item.notes || "Sin nota adicional.")}</p>
           ${covered.length ? `<p class="source"><strong>Marcado como cubierto:</strong> ${covered.map((chapter) => esc(chapter.label)).join(" · ")}</p>` : ""}
           ${missing.length ? `<p class="source"><strong>Partidas comparativas que el simulador puede sumar:</strong> ${missing.slice(0, 5).map((chapter) => esc(chapter.label)).join(" · ")}${missing.length > 5 ? "…" : ""}</p>` : ""}
-          <p>${pdfButton(item.url, "Abrir web")}</p>
+          ${item.plan ? `<p>${pdfButton(item.plan, "Ver plano")}</p>` : ""}
+          ${item.alternatives?.length ? `<p><strong>Alternativas actuales por tamaño o programa</strong><br>${item.alternatives.map((id) => houseCatalog().find((model) => model.id === id)).filter(Boolean).map((model) => pdfButton(model.url, esc(model.model))).join(" ")}<br><span class="source">Equivalencia comercial y precios pendientes de confirmar.</span></p>` : ""}
+          <p>${pdfButton(item.url, esc(item.webLabel || "Abrir web"))}</p>
+          ${item.reviewedAt ? `<p class="source">Revisión: ${esc(item.reviewedAt)}${item.sourceUrl ? ` · <a href="${esc(item.sourceUrl)}" target="_blank" rel="noreferrer">Fuente de precio y alcance</a>` : ""}</p>` : ""}
         </div>
       </details>`;
   }).join("");
