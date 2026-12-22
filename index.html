@@ -7,7 +7,7 @@
   <title>Villa Layos · Panel de proyecto</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="assets/app.css?v=20261222-8">
+  <link rel="stylesheet" href="assets/app.css?v=20261222-9">
 </head>
 <body>
   <aside class="sidebar" id="sidebar">
@@ -59,6 +59,12 @@
     <div id="modelDialogBody"></div>
   </dialog>
 
-  <script src="assets/app.js?v=20261222-8"></script>
+  <dialog id="modelImageDialog" class="model-dialog model-image-dialog" aria-labelledby="modelImageTitle">
+    <div class="model-dialog-heading"><h2 id="modelImageTitle">Imagen de la vivienda</h2><button type="button" id="modelImageClose">Volver a la ficha ×</button></div>
+    <div class="model-image-toolbar"><button type="button" id="modelImageZoom" aria-pressed="false">Ampliar</button></div>
+    <div id="modelImageCanvas" class="model-image-canvas"><img id="modelImage" alt=""></div>
+  </dialog>
+
+  <script src="assets/app.js?v=20261222-9"></script>
 </body>
 </html>

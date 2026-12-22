@@ -13,7 +13,7 @@ const views = [
   ["about", "i", "About"]
 ];
 
-const BUILD = "20261222-8";
+const BUILD = "20261222-9";
 const parcelViews = [["parcelas", "Listado"], ["ficha", "Ficha"], ["topografia", "Topografía"], ["comparativa", "Comparativa"], ["costes", "Costes"]];
 const houseViews = [["vivienda", "Concepto"], ["sistemas", "Sistemas"], ["proveedores", "Proveedores"], ["modelos", "Modelos"]];
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -731,6 +731,25 @@ function drawHouseCards() {
   }));
   $("#modelDialogClose").onclick = () => $("#modelDialog").close();
   $("#modelDialog").onclick = (event) => { if (event.target === event.currentTarget) event.currentTarget.close(); };
+  $("#modelDialogBody").onclick = (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link || !/\.(png|jpe?g|webp|gif|svg|avif)$/i.test(new URL(link.href).pathname)) return;
+    event.preventDefault();
+    $("#modelImageTitle").textContent = `${$("#modelDialogTitle").textContent} · ${link.textContent}`;
+    $("#modelImage").src = link.href;
+    $("#modelImage").alt = $("#modelImageTitle").textContent;
+    $("#modelImageCanvas").classList.remove("zoomed");
+    $("#modelImageZoom").textContent = "Ampliar";
+    $("#modelImageZoom").setAttribute("aria-pressed", "false");
+    $("#modelImageDialog").showModal();
+  };
+  $("#modelImageClose").onclick = () => $("#modelImageDialog").close();
+  $("#modelImageDialog").onclick = (event) => { if (event.target === event.currentTarget) event.currentTarget.close(); };
+  $("#modelImageZoom").onclick = () => {
+    const zoomed = $("#modelImageCanvas").classList.toggle("zoomed");
+    $("#modelImageZoom").textContent = zoomed ? "Ajustar imagen" : "Ampliar";
+    $("#modelImageZoom").setAttribute("aria-pressed", String(zoomed));
+  };
 }
 
 function renderSimulador() {

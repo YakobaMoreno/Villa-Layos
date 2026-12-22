@@ -640,6 +640,15 @@ a:hover { text-decoration: underline; }
 .model-resource-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
 .model-dialog .button-link { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .model-dialog .row > * { min-width: 0; overflow-wrap: anywhere; }
+.model-image-dialog { width: min(1100px, calc(100% - 24px)); height: 90dvh; overflow: hidden; }
+.model-image-dialog[open] { display: flex; flex-direction: column; }
+.model-image-dialog .model-dialog-heading { flex: 0 0 auto; flex-wrap: wrap; }
+.model-image-dialog .model-dialog-heading h2 { font-size: 18px; }
+.model-image-toolbar { padding: 8px 16px; }
+.model-image-toolbar button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; cursor: pointer; }
+.model-image-canvas { flex: 1; min-height: 0; overflow: auto; padding: 12px; background: #fff; }
+.model-image-canvas img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.model-image-canvas.zoomed img { width: max(150%, 1200px); height: auto; max-width: none; max-height: none; }
 .model-visual {
   min-height: 98px;
   display: flex;
