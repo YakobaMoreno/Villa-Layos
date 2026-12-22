@@ -13,7 +13,7 @@ const views = [
   ["about", "i", "About"]
 ];
 
-const BUILD = "20261222-5";
+const BUILD = "20261222-6";
 const parcelViews = [["parcelas", "Listado"], ["ficha", "Ficha"], ["topografia", "Topografía"], ["comparativa", "Comparativa"], ["costes", "Costes"]];
 const houseViews = [["vivienda", "Concepto"], ["sistemas", "Sistemas"], ["proveedores", "Proveedores"], ["modelos", "Modelos"]];
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
