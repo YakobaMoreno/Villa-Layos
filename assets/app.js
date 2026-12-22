@@ -13,7 +13,7 @@ const views = [
   ["about", "i", "About"]
 ];
 
-const BUILD = "20261222-4";
+const BUILD = "20261222-5";
 const parcelViews = [["parcelas", "Listado"], ["ficha", "Ficha"], ["topografia", "Topografía"], ["comparativa", "Comparativa"], ["costes", "Costes"]];
 const houseViews = [["vivienda", "Concepto"], ["sistemas", "Sistemas"], ["proveedores", "Proveedores"], ["modelos", "Modelos"]];
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -809,25 +809,63 @@ const fullYearsBetween = (start, end) => {
   return Math.max(0, Math.min(20, years));
 };
 const incomeReinvestment = (asset) => localStorage.getItem(incomeStorageKey(asset.id, "reinvestment")) === "1";
-const incomeNet = (asset) => {
-  const sale = incomeValue(asset, "salePrice");
-  const purchase = incomeValue(asset, "purchasePrice");
-  const mortgage = incomeValue(asset, "mortgage");
-  const saleCosts = incomeValue(asset, "saleCosts");
-  const mortgageCancellation = incomeValue(asset, "mortgageCancellation");
-  const taxRate = incomeValue(asset, "capitalGainTaxRate");
-  const gain = Math.max(0, sale - purchase);
-  const years = fullYearsBetween(asset.purchaseDate, asset.saleDate);
-  const municipalBase = Math.round(incomeValue(asset, "cadastralLandValue") * asset.municipalAnnualCoefficient * years);
-  const municipalTax = Math.round(municipalBase * incomeValue(asset, "municipalTaxRate"));
-  const reinvestment = incomeReinvestment(asset);
-  const capitalGainTax = reinvestment && asset.habitualResidence ? 0 : Math.round(gain * taxRate);
-  return { sale, purchase, mortgage, saleCosts, mortgageCancellation, taxRate, gain, years, municipalBase, municipalTax, capitalGainTax, reinvestment, net: sale - mortgage - saleCosts - mortgageCancellation - municipalTax - capitalGainTax };
+const incomeDate = (asset, field) => localStorage.getItem(incomeStorageKey(asset.id, field)) || asset[field] || "";
+const cents = (value) => Math.round((value + Number.EPSILON) * 100) / 100;
+const validIncomeDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
+const savingsTax = (base) => {
+  let tax = 0, previous = 0;
+  for (const [limit, rate] of [[6000,.19],[50000,.21],[200000,.23],[300000,.27],[Infinity,.30]]) {
+    tax += Math.max(0, Math.min(base, limit) - previous) * rate;
+    previous = limit;
+  }
+  return cents(tax);
 };
+const incomeBase = (asset) => {
+  const sale = incomeValue(asset, "salePrice"), purchase = incomeValue(asset, "purchasePrice");
+  const mortgage = incomeValue(asset, "mortgage"), saleCosts = incomeValue(asset, "saleCosts");
+  const mortgageCancellation = incomeValue(asset, "mortgageCancellation");
+  const start = incomeDate(asset,"purchaseDate"), end = incomeDate(asset,"saleDate");
+  const validDates = validIncomeDate(start) && validIncomeDate(end) && end >= start;
+  const years = validDates ? fullYearsBetween(start,end) : 0;
+  const verified = validDates && end >= "2026-01-28" && end <= "2026-12-31";
+  const table = end >= "2026-12-01"
+    ? [.17,.16,.16,.17,.17,.19,.21,.23,.24,.25,.22,.18,.14,.12,.11,.11,.11,.11,.13,.20,.30]
+    : [.15,.15,.14,.14,.16,.18,.19,.20,.19,.15,.12,.10,.09,.09,.09,.09,.10,.13,.17,.23,.40];
+  const from = new Date(`${start}T00:00:00`), to = new Date(`${end}T00:00:00`);
+  const months = validDates ? Math.max(0,(to.getFullYear()-from.getFullYear())*12+to.getMonth()-from.getMonth()-(to.getDate()<from.getDate()?1:0)) : 0;
+  const coefficient = table[years] * (years === 0 ? Math.min(12,months)/12 : 1);
+  const land = incomeValue(asset,"cadastralLandValue"), total = incomeValue(asset,"cadastralTotalValue");
+  const objectiveBase = land * coefficient;
+  const realBase = total >= land && total > 0 ? Math.max(0,sale-purchase)*land/total : null;
+  const municipalBase = sale <= purchase ? 0 : Math.min(objectiveBase,realBase ?? objectiveBase);
+  const municipalTax = cents(municipalBase*incomeValue(asset,"municipalTaxRate"));
+  const gain = cents(sale-saleCosts-municipalTax-purchase-incomeValue(asset,"acquisitionCosts")-incomeValue(asset,"improvements")+incomeValue(asset,"depreciation"));
+  const reinvestment = incomeReinvestment(asset);
+  const lastHabitual = incomeDate(asset,"lastHabitualDate");
+  const threshold = new Date(`${end}T00:00:00`); threshold.setFullYear(threshold.getFullYear()-2);
+  const eligible = validDates && asset.habitualResidence && reinvestment && validIncomeDate(lastHabitual) && lastHabitual <= end && new Date(`${lastHabitual}T00:00:00`) >= threshold;
+  const reinvestmentRequired = Math.max(0,sale-saleCosts-municipalTax-Math.min(mortgage,incomeValue(asset,"acquisitionMortgage")));
+  const exemptGain = eligible && reinvestmentRequired > 0 ? cents(Math.max(0,gain)*Math.min(1,incomeValue(asset,"reinvestmentAmount")/reinvestmentRequired)) : 0;
+  return {sale,purchase,mortgage,saleCosts,mortgageCancellation,gain,years,municipalBase,municipalTax,coefficient,realBase,objectiveBase,verified,reinvestment,exemptGain,reinvestmentRequired,taxableGain:gain-exemptGain,year:end.slice(0,4)};
+};
+const incomeCalculations = () => {
+  const items = (DATA.incomeAssets || []).map(incomeBase);
+  for (const year of new Set(items.map(item=>item.year))) {
+    const group = items.filter(item=>item.year===year);
+    const positive = group.reduce((sum,item)=>sum+Math.max(0,item.taxableGain),0);
+    const tax = savingsTax(Math.max(0,group.reduce((sum,item)=>sum+item.taxableGain,0)));
+    let assigned = 0;
+    const taxable = group.filter(item=>item.taxableGain>0);
+    for (const item of group) item.capitalGainTax = 0;
+    taxable.forEach((item,index)=>{item.capitalGainTax=index===taxable.length-1?cents(tax-assigned):cents(tax*item.taxableGain/positive);assigned+=item.capitalGainTax;});
+  }
+  return items.map(item=>({...item,net:cents(item.sale-item.mortgage-item.saleCosts-item.mortgageCancellation-item.municipalTax-item.capitalGainTax)}));
+};
+const incomeNet = (asset) => incomeCalculations()[(DATA.incomeAssets || []).findIndex(item=>item.id===asset.id)];
 
 function renderIngresos() {
   const assets = DATA.incomeAssets || [];
-  const totals = assets.map((asset) => incomeNet(asset));
+  const totals = incomeCalculations();
   const totalNet = totals.reduce((sum, item) => sum + item.net, 0);
   const totalGross = totals.reduce((sum, item) => sum + item.sale, 0);
   const totalDebt = totals.reduce((sum, item) => sum + item.mortgage, 0);
@@ -843,26 +881,33 @@ function renderIngresos() {
       <label class="income-check"><input type="checkbox" id="incomeReserveEnabled" ${localStorage.getItem("villa-layos-income:reserve-enabled") === "1" ? "checked" : ""}> Aplicar reserva</label>
       <label><span>Importe reservado</span><div class="input-suffix"><input id="incomeReserve" type="number" min="0" step="1000" value="${Number(localStorage.getItem("villa-layos-income:reserve") || 0)}"><b>€</b></div></label>
     </div>
-    <div class="notice">La plusvalía municipal se estima con valor catastral de suelo, años completos, coeficiente anual y tipo municipal. En Ibiza puedes activar la reinversión en vivienda habitual para no contar provisionalmente el IRPF de la ganancia; debe cumplir los requisitos fiscales y confirmarse con gestoría.</div>
+    <div class="notice">Plusvalía: se compara el método objetivo con el incremento real. IRPF: escala progresiva del ahorro y ventas agrupadas por ejercicio; reparto entre viviendas proporcional a sus ganancias positivas. Se supone que no existen otras rentas del ahorro ni pérdidas pendientes. Las fechas de venta son simuladas y editables. Faltan importes acreditados: omitir gastos de compra o mejoras eleva el IRPF estimado; omitir amortización del alquiler lo reduce; omitir gastos de venta sobrevalora la caja. Cancelación hipotecaria: gasto de caja, sin deducción automática en IRPF.</div>
     <div class="income-grid">
       ${assets.map((asset, index) => {
         const item = totals[index];
         return `<article class="card income-card">
           <div class="section-heading"><div class="eyebrow">Vivienda ${index + 1}</div><h3>${esc(asset.name)}</h3><p class="sub">${esc(asset.location)}</p></div>
           <div class="income-fields">
-            ${[["salePrice", "Precio de venta", item.sale, "€"], ["purchasePrice", "Precio de compra", item.purchase, "€"], ["mortgage", "Hipoteca pendiente", item.mortgage, "€"], ["saleCosts", "Gastos venta acreditados", item.saleCosts, "€"], ["mortgageCancellation", "Cancelación hipotecaria/registro", item.mortgageCancellation, "€"]].map(([field, label, value, suffix]) => `<label><span>${label}</span><div class="input-suffix"><input type="number" min="0" step="100" data-income-id="${asset.id}" data-income-field="${field}" value="${value}"><b>${suffix}</b></div></label>`).join("")}
+            ${[ ["purchaseDate","Fecha de adquisición"], ["saleDate","Fecha de venta simulada"] ].map(([field,label])=>`<label><span>${label}</span><input type="date" data-income-id="${asset.id}" data-income-field="${field}" value="${esc(incomeDate(asset,field))}"></label>`).join("")}
+
+            ${[["salePrice", "Precio de venta", item.sale, "€"], ["purchasePrice", "Precio de compra", item.purchase, "€"], ["mortgage", "Hipoteca pendiente", item.mortgage, "€"], ["saleCosts", "Gastos venta acreditados", item.saleCosts, "€"], ["mortgageCancellation", "Cancelación hipotecaria/registro", item.mortgageCancellation, "€"], ["acquisitionCosts", "Gastos e impuestos de compra acreditados", incomeValue(asset,"acquisitionCosts"), "€"], ["improvements", "Mejoras fiscalmente computables", incomeValue(asset,"improvements"), "€"], ["depreciation", "Amortización acumulada por alquiler", incomeValue(asset,"depreciation"), "€"], ["cadastralTotalValue", "Valor catastral total", incomeValue(asset,"cadastralTotalValue"), "€"]].map(([field, label, value, suffix]) => `<label><span>${label}</span><div class="input-suffix"><input type="number" min="0" step="100" data-income-id="${asset.id}" data-income-field="${field}" value="${value}"><b>${suffix}</b></div></label>`).join("")}
             <label><span>Valor catastral del suelo</span><div class="input-suffix"><input type="number" min="0" step="0.01" data-income-id="${asset.id}" data-income-field="cadastralLandValue" value="${incomeValue(asset, "cadastralLandValue")}"><b>€</b></div></label>
             <label><span>Tipo municipal IIVTNU</span><div class="input-suffix"><input type="number" min="0" max="100" step="0.1" data-income-id="${asset.id}" data-income-field="municipalTaxRate" value="${incomeValue(asset, "municipalTaxRate") * 100}"><b>%</b></div></label>
-            ${asset.habitualResidence ? `<label class="income-check"><span>Reinvertir en vivienda habitual</span><input type="checkbox" data-income-id="${asset.id}" data-income-field="reinvestment" ${item.reinvestment ? "checked" : ""}></label>` : ""}
+            ${asset.habitualResidence ? `<label class="income-check"><span>Simular reinversión: confirmo requisitos de habitualidad y plazos</span><input type="checkbox" data-income-id="${asset.id}" data-income-field="reinvestment" ${item.reinvestment ? "checked" : ""}></label>
+            <label><span>Último día como vivienda habitual</span><input type="date" data-income-id="${asset.id}" data-income-field="lastHabitualDate" value="${esc(incomeDate(asset,"lastHabitualDate"))}"></label>
+            ${[["reinvestmentAmount","Reinversión admisible en nueva habitual"],["acquisitionMortgage","Hipoteca pendiente destinada a la adquisición (acreditada)"]].map(([field,label])=>`<label><span>${label}</span><input type="number" min="0" data-income-id="${asset.id}" data-income-field="${field}" value="${incomeValue(asset,field)}"></label>`).join("")}` : ""}
           </div>
           <p class="source">${esc(asset.taxNote)} ${asset.municipality ? `Ordenanza aplicada: ${esc(asset.municipality)}.` : ""} Gastos de venta a cero hasta introducir facturas o comisión real.</p>
-          <div class="income-summary">${rows([["Ganancia bruta", money.format(item.gain)], [`Plusvalía municipal (${item.years} años)`, money.format(item.municipalTax)], ["Gastos de venta", money.format(item.saleCosts)], ["IRPF provisional", money.format(item.capitalGainTax)], ["Hipoteca a cancelar", money.format(item.mortgage + item.mortgageCancellation)], ["Neto estimado", money.format(item.net)]])}</div>
+          ${!item.verified ? `<div class="notice">Fecha fuera del periodo fiscal verificado (28/01–31/12/2026) o adquisición inválida: cálculo orientativo pendiente de actualizar; no usar como presupuesto confirmado.</div>` : ""}
+          <p class="source">Coeficiente del periodo: ${num.format(item.coefficient*100)} %. Método ${item.realBase !== null && item.realBase < item.objectiveBase ? "real (requiere solicitarlo)" : "objetivo"}. Reinversión exenta: ${money.format(item.exemptGain)}. ${item.realBase === null ? "Revisar valores catastrales: no se ha podido comparar el método real." : ""}</p>
+          <div class="income-summary">${rows([["Ganancia fiscal antes de exención", money.format(item.gain)], [`Plusvalía municipal (${item.years} años)`, money.format(item.municipalTax)], ["Gastos de venta", money.format(item.saleCosts)], ["IRPF provisional", money.format(item.capitalGainTax)], ["Hipoteca a cancelar", money.format(item.mortgage + item.mortgageCancellation)], ["Neto estimado", money.format(item.net)]])}</div>
         </article>`;
       }).join("")}
     </div>
+    <div class="card"><h3>Fuentes fiscales oficiales · revisión 22/12/2026</h3><p class="source"><a href="https://www.mostoles.es/mostoles/cm/images?idMmedia=1434709" target="_blank" rel="noopener">Móstoles: ordenanza 2026 (25 %)</a> · <a href="https://www.caib.es/eboibfront/pdf/VisPdf?action=VisEdicte&idDocument=1116908&amp;lang=es" target="_blank" rel="noopener">Eivissa: ordenanza (30 %)</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2004-4214#a107" target="_blank" rel="noopener">BOE: coeficientes y métodos</a> · <a href="https://sede.agenciatributaria.gob.es/Sede/vivienda-otros-inmuebles/que-ocurre-cuando-vendo-inmueble.html" target="_blank" rel="noopener">AEAT: venta y reinversión</a></p><p class="source">Estimación para residente fiscal en España, territorio común. No sustituye una liquidación. Revisar valores catastrales del devengo, facturas, amortización mínima del alquiler y condiciones de reinversión. La hipoteca reduce el efectivo disponible, no la ganancia fiscal.</p></div>
   `;
   $$("[data-income-field]").forEach((input) => input.addEventListener("change", (event) => {
-    const value = event.target.type === "checkbox" ? (event.target.checked ? 1 : 0) : Math.max(0, Number(event.target.value) || 0);
+    const value = event.target.type === "date" ? event.target.value : event.target.type === "checkbox" ? (event.target.checked ? 1 : 0) : Math.max(0, Number(event.target.value) || 0);
     const field = event.target.dataset.incomeField;
     const storedValue = ["municipalTaxRate", "capitalGainTaxRate"].includes(field) ? Math.min(100, value) / 100 : value;
     localStorage.setItem(incomeStorageKey(event.target.dataset.incomeId, field), String(storedValue));

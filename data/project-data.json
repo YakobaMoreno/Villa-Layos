@@ -1988,7 +1988,7 @@
         "coveredChapters": ["studies", "technical"],
         "imageSource": "https://irp.cdn-website.com/052ea51c/dms3rep/multi/opt/150-3d-1920w.png",
         "reviewedAt": "2026-12-22",
-        "image": "assets/models/casas-cube-150.jpg"
+        "image": "assets/models/casas-cube-150-cover.png"
       },
       {
         "id": "findnido-cisne",
@@ -2166,7 +2166,7 @@
         "coveredChapters": [],
         "imageSource": "https://www.cidark.com/wp-content/uploads/2021/01/M-Alaior-1024x549.jpg.pagespeed.ce.MTbAPelW1e.jpg",
         "reviewedAt": "2026-12-22",
-        "image": "assets/models/cidark-alaior.jpg"
+        "image": "assets/models/cidark-alaior-cover.png"
       },
       {
         "id": "findnido-cisne-config-108",
@@ -2907,34 +2907,38 @@
       "mortgage": 0,
       "saleCosts": 0,
       "mortgageCancellation": 0,
-      "capitalGainTaxRate": 0.19,
       "purchaseDate": "2018-09-01",
       "saleDate": "2026-09-30",
       "cadastralLandValue": 44122.17,
-      "municipalAnnualCoefficient": 0.035,
       "municipalTaxRate": 0.25,
       "municipality": "Móstoles · ordenanza IIVTNU 2026",
       "habitualResidence": false,
-      "taxNote": "Fecha y valor fiscal de adquisición pendientes de resolver por la incidencia de la extinción de condominio."
+      "taxNote": "Pendientes gastos acreditados de compra y venta, mejoras y amortización fiscal por alquiler. Titularidad simulada: 100 %. Adquisición septiembre de 2018: día 1 provisional.",
+      "cadastralTotalValue": 63637.04,
+      "acquisitionCosts": 0,
+      "improvements": 0,
+      "depreciation": 0
     },
     {
       "id": "ibiza-navarra",
       "name": "Ibiza · C/ Navarra",
-      "location": "Vivienda en venta · hipoteca pendiente",
+      "location": "Actualmente alquilada · antigua vivienda habitual",
       "salePrice": 250000,
       "purchasePrice": 77000,
       "mortgage": 65000,
       "saleCosts": 0,
       "mortgageCancellation": 0,
-      "capitalGainTaxRate": 0.19,
       "purchaseDate": "2017-02-09",
       "saleDate": "2026-09-30",
       "cadastralLandValue": 8791.53,
-      "municipalAnnualCoefficient": 0.032,
       "municipalTaxRate": 0.3,
-      "municipality": "Eivissa · coeficiente de ordenanza pendiente de confirmar en autoliquidación municipal",
+      "municipality": "Eivissa · ordenanza BOIB 103/2022, coeficientes estatales vigentes al devengo",
       "habitualResidence": true,
-      "taxNote": "Residencia habitual declarada; la exención por reinversión requiere cumplir condiciones y acreditarse."
+      "taxNote": "Pendientes gastos acreditados de compra y venta, mejoras y amortización fiscal por alquiler. Titularidad simulada: 100 %. La reinversión requiere acreditar habitualidad y plazos.",
+      "cadastralTotalValue": 15121.43,
+      "acquisitionCosts": 0,
+      "improvements": 0,
+      "depreciation": 0
     }
   ],
   "management": {
