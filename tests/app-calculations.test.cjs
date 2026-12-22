@@ -60,6 +60,15 @@ test('modelos nuevos: archivos accesibles y presupuestos finitos, sin duplicar l
   }
 });
 
+test('Cube actualizado: precio técnico integrado y aerotermia sin duplicar', () => {
+  const run = app();
+  assert.equal(run('housePriceWithVat(houseCatalog().find(m=>m.id==="casas-cube-250"))'),395175);
+  assert.equal(run('projectBudget(DATA.parcels[0],houseCatalog().find(m=>m.id==="casas-cube-100")).chapters.find(c=>c.id==="climate").amount'),0);
+  assert.equal(run('projectBudget(DATA.parcels[0],houseCatalog().find(m=>m.id==="casas-cube-100")).chapters.find(c=>c.id==="technical").amount'),0);
+  assert.ok(run('projectBudget(DATA.parcels[0],houseCatalog().find(m=>m.id==="casas-cube-100")).chapters.find(c=>c.id==="foundation").amount>0'));
+  assert.equal(run('houseCatalog().find(m=>m.id==="modular-home-mh-105-diseno").price'),177000);
+});
+
 test('el cálculo municipal utiliza el suelo y el tipo editados', () => {
   const run = app();
   run('localStorage.setItem(incomeStorageKey(DATA.incomeAssets[0].id, "cadastralLandValue"), "0")');

@@ -1720,8 +1720,8 @@
       },
       {
         "name": "Casas Cube",
-        "reference": "100 m2: 171.600 EUR + IVA; 125 m2: 199.600 EUR + IVA; 150 m2: 214.600 EUR + IVA",
-        "risk": "Confirmar cimentación, transporte, grúa, acometidas, proyecto, licencia y garaje.",
+        "reference": "100 m²: 171.600 EUR; 125 m²: 199.600 EUR; 150 m²: 214.600 EUR; 250 m²: 359.250 EUR. Todos + IVA; trabajos técnicos incluidos. Planos y variantes en cada ficha.",
+        "risk": "Confirmar transporte, tierras, cimentaciones especiales, acometidas, tasas/licencia y desglose de IVA; losa estándar condicionada al terreno.",
         "url": "https://www.casasprefabricadascube.com/"
       },
       {
@@ -1955,17 +1955,35 @@
         "priceLabel": "171.600 EUR + IVA",
         "url": "https://www.casasprefabricadascube.com/casa-prefabricada-modular-100",
         "fit": "objetivo",
-        "confidence": "alta",
-        "included": "Construcción, estudios geotécnico y topográfico, proyecto básico y de ejecución, direcciones técnicas, seguridad y salud, boletines y documentación final. Losa corrida estándar si el terreno lo permite; carga e instalación.",
-        "excluded": "IVA, transporte, movimiento de tierras, cimentaciones especiales, acometidas y tasas/licencias a valorar aparte.",
-        "notes": "La cimentación incluida es estándar y condicionada al terreno: pedir suplemento por pendiente antes de comparar.",
+        "confidence": "precio y alcance contrastados en ficha y planos",
+        "included": "Construcción de la vivienda y acabados de memoria; estudios geotécnico y topográfico; proyecto básico y de ejecución para licencia; dirección de obra y de ejecución, coordinación y control de seguridad y salud; boletines de luz y agua y documentación final; cimentación si el terreno permite losa corrida; carga en fábrica e instalación en parcela. Cocina con muebles y encimera; muebles de baño, sanitarios, grifería y mamparas; iluminación LED; persianas eléctricas en dormitorios; aerotermia con suelo radiante y refrescante. Elección de materiales dentro de las opciones del proveedor.",
+        "excluded": "IVA. A valorar aparte: transporte según distancia y módulos; movimientos de tierras para ejecutar la losa; cimentaciones especiales según geotecnia; acometidas de pluviales, saneamiento, telecomunicaciones, electricidad y agua según parcela. Garajes, piscina, casas de invitados y construcciones auxiliares adicionales; decoración, mobiliario suelto y opciones extra. Tasas, ICIO, licencia municipal y altas de suministros no constan expresamente incluidos: no tratarlos como cubiertos.",
+        "notes": "Construcción: 150.000 EUR; proyecto. trabajo técnico y gestión: 21.600 EUR. ya integrados en el precio de referencia. Confirmar IVA aplicable por concepto, vigencia y calendario de pagos. La losa estándar está condicionada a la geotecnia; tierras y cimentaciones especiales se valoran aparte. Ventilación de doble flujo no acreditada: valorar si se exige. Variantes de distribución con el mismo precio publicado: 2 dormitorios, 3 dormitorios, 2 dormitorios con porche integrado. Confirmar superficie interior y alcance final de cada variante.",
         "coveredChapters": [
           "studies",
-          "technical"
+          "technical",
+          "climate"
         ],
         "imageSource": "https://irp.cdn-website.com/052ea51c/dms3rep/multi/opt/100_casa-prefabricada-modular-moderna4-1920w.jpeg",
         "reviewedAt": "2026-12-22",
-        "image": "assets/models/casas-cube-100.jpg"
+        "image": "assets/models/casas-cube-100-cover.png",
+        "sourceUrl": "https://www.casasprefabricadascube.com/casa-prefabricada-modular-100",
+        "webStatus": "verificado",
+        "plan": "assets/models/resources/casas-cube-100-2d-plan-conditions.pdf",
+        "resources": [
+          {
+            "label": "Plano 3 dormitorios · condiciones",
+            "url": "assets/models/resources/casas-cube-100-3d-plan-conditions.pdf"
+          },
+          {
+            "label": "Plano 2 dormitorios + porche integrado · condiciones",
+            "url": "assets/models/resources/casas-cube-100-2d-porche-plan-conditions.pdf"
+          },
+          {
+            "label": "Interior de referencia",
+            "url": "assets/models/casas-cube-100.jpg"
+          }
+        ]
       },
       {
         "id": "casas-cube-125",
@@ -1978,12 +1996,13 @@
         "url": "https://www.casasprefabricadascube.com/modelo-125",
         "fit": "objetivo",
         "confidence": "alta",
-        "included": "Construcción, estudios geotécnico y topográfico, proyecto básico y de ejecución, direcciones técnicas, seguridad y salud, boletines y documentación final. Losa corrida estándar si el terreno lo permite; carga e instalación.",
+        "included": "Construcción, estudios geotécnico y topográfico, proyecto básico y de ejecución, direcciones técnicas, seguridad y salud, boletines y documentación final. Losa corrida estándar si el terreno lo permite; carga e instalación. Aerotermia con suelo radiante y refrescante según memoria web.",
         "excluded": "IVA, transporte, movimiento de tierras, cimentaciones especiales, acometidas y tasas/licencias a valorar aparte.",
-        "notes": "La cimentación incluida es estándar y condicionada al terreno: pedir suplemento por pendiente antes de comparar.",
+        "notes": "La cimentación incluida es estándar y condicionada al terreno: pedir suplemento por pendiente antes de comparar. Ventilación de doble flujo pendiente de confirmar. Desglose web: construcción 175.000 EUR y paquete técnico 24.600 EUR, incluidos en el precio de referencia.",
         "coveredChapters": [
           "studies",
-          "technical"
+          "technical",
+          "climate"
         ],
         "imageSource": "https://irp.cdn-website.com/052ea51c/dms3rep/multi/opt/125-doble-altura-casa-prefabricada-modular-743c3a34-2880w.jpg",
         "reviewedAt": "2026-12-22",
@@ -1999,17 +2018,31 @@
         "priceLabel": "214.600 EUR + IVA",
         "url": "https://www.casasprefabricadascube.com/casa-prefabricada-modular-150",
         "fit": "amplia",
-        "confidence": "alta",
-        "included": "Construcción, estudios geotécnico y topográfico, proyecto básico y de ejecución, direcciones técnicas, seguridad y salud, boletines y documentación final. Losa corrida estándar si el terreno lo permite; carga e instalación.",
-        "excluded": "IVA, transporte, movimiento de tierras, cimentaciones especiales, acometidas y tasas/licencias a valorar aparte.",
-        "notes": "La cimentación incluida es estándar y condicionada al terreno: pedir suplemento por pendiente antes de comparar.",
+        "confidence": "precio y alcance contrastados en ficha y planos",
+        "included": "Construcción de la vivienda y acabados de memoria; estudios geotécnico y topográfico; proyecto básico y de ejecución para licencia; dirección de obra y de ejecución, coordinación y control de seguridad y salud; boletines de luz y agua y documentación final; cimentación si el terreno permite losa corrida; carga en fábrica e instalación en parcela. Cocina con muebles y encimera; muebles de baño, sanitarios, grifería y mamparas; iluminación LED; persianas eléctricas en dormitorios; aerotermia con suelo radiante y refrescante. Elección de materiales dentro de las opciones del proveedor.",
+        "excluded": "IVA. A valorar aparte: transporte según distancia y módulos; movimientos de tierras para ejecutar la losa; cimentaciones especiales según geotecnia; acometidas de pluviales, saneamiento, telecomunicaciones, electricidad y agua según parcela. Garajes, piscina, casas de invitados y construcciones auxiliares adicionales; decoración, mobiliario suelto y opciones extra. Tasas, ICIO, licencia municipal y altas de suministros no constan expresamente incluidos: no tratarlos como cubiertos.",
+        "notes": "Construcción: 190.000 EUR; proyecto. trabajo técnico y gestión: 24.600 EUR. ya integrados en el precio de referencia. Confirmar IVA aplicable por concepto, vigencia y calendario de pagos. La losa estándar está condicionada a la geotecnia; tierras y cimentaciones especiales se valoran aparte. Ventilación de doble flujo no acreditada: valorar si se exige. Variantes de distribución con el mismo precio publicado: 3 dormitorios, 4 dormitorios, 3 dormitorios con porche integrado. Confirmar superficie interior y alcance final de cada variante.",
         "coveredChapters": [
           "studies",
-          "technical"
+          "technical",
+          "climate"
         ],
         "imageSource": "https://irp.cdn-website.com/052ea51c/dms3rep/multi/opt/150-3d-1920w.png",
         "reviewedAt": "2026-12-22",
-        "image": "assets/models/casas-cube-150-cover.png"
+        "image": "assets/models/casas-cube-150-cover.png",
+        "sourceUrl": "https://www.casasprefabricadascube.com/casa-prefabricada-modular-150",
+        "webStatus": "verificado",
+        "plan": "assets/models/resources/casas-cube-150-3d-plan-conditions.pdf",
+        "resources": [
+          {
+            "label": "Plano 4 dormitorios · condiciones",
+            "url": "assets/models/resources/casas-cube-150-4d-plan-conditions.pdf"
+          },
+          {
+            "label": "Plano 3 dormitorios + porche integrado · condiciones",
+            "url": "assets/models/resources/casas-cube-150-3d-porche-plan-conditions.pdf"
+          }
+        ]
       },
       {
         "id": "findnido-cisne",
@@ -2079,14 +2112,36 @@
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "sourceUrl": "https://tiniliving.com/modelos/tcs-70/",
-        "image": "assets/models/tini-tcs701-cover.png",
+        "image": "assets/models/resources/tini-tcs701-official-3.jpg",
         "plan": "assets/models/resources/tini-tcs701-plan.png",
         "resources": [
           {
+            "label": "Vista técnica de la distribución",
+            "url": "assets/models/tini-tcs701-cover.png"
+          },
+          {
             "label": "Precio publicado · captura 22/12/2026",
             "url": "assets/models/resources/tini-tcs701-price.png"
+          },
+          {
+            "label": "Foto del proveedor 1",
+            "url": "assets/models/resources/tini-tcs701-official-1.jpg"
+          },
+          {
+            "label": "Foto del proveedor 2",
+            "url": "assets/models/resources/tini-tcs701-official-2.jpg"
+          },
+          {
+            "label": "Foto del proveedor 4",
+            "url": "assets/models/resources/tini-tcs701-official-4.jpg"
+          },
+          {
+            "label": "Foto del proveedor 5",
+            "url": "assets/models/resources/tini-tcs701-official-5.jpg"
           }
-        ]
+        ],
+        "imageSource": "https://tiniliving.com/wp-content/uploads/2026/10/tcs701-foto-3-1024x769.jpg",
+        "imageCaption": "Foto de proyecto asociada por Tini Living a TCS701 en su galería oficial. Es referencia del proveedor; confirmar adaptaciones y correspondencia con el plano contratado."
       },
       {
         "id": "tini-tcs702",
@@ -2106,14 +2161,24 @@
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "sourceUrl": "https://tiniliving.com/modelos/tcs-70/",
-        "image": "assets/models/tini-tcs702-cover.png",
+        "image": "assets/models/resources/tini-tcs702-official-2.jpg",
         "plan": "assets/models/resources/tini-tcs702-plan.png",
         "resources": [
           {
+            "label": "Vista técnica de la distribución",
+            "url": "assets/models/tini-tcs702-cover.png"
+          },
+          {
             "label": "Precio publicado · captura 22/12/2026",
             "url": "assets/models/resources/tini-tcs702-price.png"
+          },
+          {
+            "label": "Foto del proveedor 1",
+            "url": "assets/models/resources/tini-tcs702-official-1.jpg"
           }
-        ]
+        ],
+        "imageSource": "https://tiniliving.com/wp-content/uploads/2026/10/tcs702-foto-2-1024x882.jpg",
+        "imageCaption": "Foto de proyecto asociada por Tini Living a TCS702 en su galería oficial. Es referencia del proveedor; confirmar adaptaciones y correspondencia con el plano contratado."
       },
       {
         "id": "vme-108",
@@ -2423,7 +2488,7 @@
         "coveredChapters": [],
         "imageSource": "https://www.modunova.com/s/cc_images/cache_2488310379.jpg?t=1604936263",
         "reviewedAt": "2026-12-22",
-        "image": "assets/models/modumova-polaris.jpg"
+        "image": "assets/models/modumova-polaris-cover.png"
       },
       {
         "id": "modumova-aries",
@@ -2573,14 +2638,24 @@
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "sourceUrl": "https://tiniliving.com/modelos/tcs-70/",
-        "image": "assets/models/tini-72-opcion-3-cover.png",
+        "image": "assets/models/resources/tini-tcs703-official-1.jpg",
         "plan": "assets/models/resources/tini-72-opcion-3-plan.png",
         "resources": [
           {
+            "label": "Vista técnica de la distribución",
+            "url": "assets/models/tini-72-opcion-3-cover.png"
+          },
+          {
             "label": "Precio publicado · captura 22/12/2026",
             "url": "assets/models/resources/tini-72-opcion-3-price.png"
+          },
+          {
+            "label": "Foto del proveedor 2",
+            "url": "assets/models/resources/tini-tcs703-official-2.jpg"
           }
-        ]
+        ],
+        "imageSource": "https://tiniliving.com/wp-content/uploads/2026/10/tcs703-foto-1-1024x576.jpg",
+        "imageCaption": "Foto de proyecto asociada por Tini Living a TCS703 en su galería oficial. Es referencia del proveedor; confirmar adaptaciones y correspondencia con el plano contratado."
       },
       {
         "id": "tini-108-opcion-1",
@@ -2600,14 +2675,28 @@
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "sourceUrl": "https://tiniliving.com/modelos/tcs-108/",
-        "image": "assets/models/tini-108-opcion-1-cover.png",
+        "image": "assets/models/resources/tini-tcs1081-official-1.jpg",
         "plan": "assets/models/resources/tini-108-opcion-1-plan.png",
         "resources": [
           {
+            "label": "Vista técnica de la distribución",
+            "url": "assets/models/tini-108-opcion-1-cover.png"
+          },
+          {
             "label": "Precio publicado · captura 22/12/2026",
             "url": "assets/models/resources/tini-108-opcion-1-price.png"
+          },
+          {
+            "label": "Foto del proveedor 2",
+            "url": "assets/models/resources/tini-tcs1081-official-2.jpg"
+          },
+          {
+            "label": "Foto del proveedor 3",
+            "url": "assets/models/resources/tini-tcs1081-official-3.jpg"
           }
-        ]
+        ],
+        "imageSource": "https://tiniliving.com/wp-content/uploads/2026/10/tcs1081-foto-1-1024x640.jpg",
+        "imageCaption": "Foto de proyecto asociada por Tini Living a TCS1081 en su galería oficial. Es referencia del proveedor; confirmar adaptaciones y correspondencia con el plano contratado."
       },
       {
         "id": "tini-108-opcion-2",
@@ -2627,14 +2716,20 @@
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "sourceUrl": "https://tiniliving.com/modelos/tcs-108/",
-        "image": "assets/models/tini-108-opcion-2-cover.png",
+        "image": "assets/models/resources/tini-tcs1082-official-1.jpg",
         "plan": "assets/models/resources/tini-108-opcion-2-plan.png",
         "resources": [
+          {
+            "label": "Vista técnica de la distribución",
+            "url": "assets/models/tini-108-opcion-2-cover.png"
+          },
           {
             "label": "Precio publicado · captura 22/12/2026",
             "url": "assets/models/resources/tini-108-opcion-2-price.png"
           }
-        ]
+        ],
+        "imageSource": "https://tiniliving.com/wp-content/uploads/2026/10/tcs1082-foto-1-1024x640.jpg",
+        "imageCaption": "Foto de proyecto asociada por Tini Living a TCS1082 en su galería oficial. Es referencia del proveedor; confirmar adaptaciones y correspondencia con el plano contratado."
       },
       {
         "id": "tini-108-opcion-3",
@@ -2654,14 +2749,24 @@
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "sourceUrl": "https://tiniliving.com/modelos/tcs-108/",
-        "image": "assets/models/tini-108-opcion-3-cover.png",
+        "image": "assets/models/resources/tini-tcs1083-official-2.jpg",
         "plan": "assets/models/resources/tini-108-opcion-3-plan.png",
         "resources": [
           {
+            "label": "Vista técnica de la distribución",
+            "url": "assets/models/tini-108-opcion-3-cover.png"
+          },
+          {
             "label": "Precio publicado · captura 22/12/2026",
             "url": "assets/models/resources/tini-108-opcion-3-price.png"
+          },
+          {
+            "label": "Foto del proveedor 1",
+            "url": "assets/models/resources/tini-tcs1083-official-1.jpg"
           }
-        ]
+        ],
+        "imageSource": "https://tiniliving.com/wp-content/uploads/2026/10/tcs1083-foto-2-1024x640.jpg",
+        "imageCaption": "Foto de proyecto asociada por Tini Living a TCS1083 en su galería oficial. Es referencia del proveedor; confirmar adaptaciones y correspondencia con el plano contratado."
       },
       {
         "id": "tini-135",
@@ -2681,14 +2786,28 @@
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "sourceUrl": "https://tiniliving.com/modelos/tcs-135/",
-        "image": "assets/models/tini-135-cover.png",
+        "image": "assets/models/resources/tini-tcs135-official-1.jpg",
         "plan": "assets/models/resources/tini-135-plan.png",
         "resources": [
           {
+            "label": "Vista técnica de la distribución",
+            "url": "assets/models/tini-135-cover.png"
+          },
+          {
             "label": "Precio publicado · captura 22/12/2026",
             "url": "assets/models/resources/tini-135-price.png"
+          },
+          {
+            "label": "Foto del proveedor 2",
+            "url": "assets/models/resources/tini-tcs135-official-2.jpg"
+          },
+          {
+            "label": "Foto del proveedor 3",
+            "url": "assets/models/resources/tini-tcs135-official-3.jpg"
           }
-        ]
+        ],
+        "imageSource": "https://tiniliving.com/wp-content/uploads/2026/10/tcs135-foto-1-1024x797.jpg",
+        "imageCaption": "Foto de proyecto asociada por Tini Living a TCS135 en su galería oficial. Es referencia del proveedor; confirmar adaptaciones y correspondencia con el plano contratado."
       },
       {
         "id": "moodul-enea",
@@ -2872,15 +2991,15 @@
         "url": "https://modularhome.es/viviendas-prefabricadas/casa-gabarron-130/",
         "included": "Casa terminada según ficha; detalle contractual pendiente",
         "excluded": "Transporte a valorar según distancia y accesos",
-        "notes": "18 m² de porche adicional Superficie de descripción oficial; ignorados contadores animados HTML de 1 m². Alternativa Essential desde 99000 EUR: cimentación, estructura y forjado de cubierta; no equivale a casa terminada. IVA no indicado; PDFs locales 2025 son históricos, no usados como precio actual. Foto local compartida de familia; no acredita variante concreta.",
+        "notes": "18 m² de porche adicional Superficie de descripción oficial; ignorados contadores animados HTML de 1 m². Alternativa Essential desde 99000 EUR: cimentación, estructura y forjado de cubierta; no equivale a casa terminada. IVA no indicado; PDFs locales 2025 son históricos, no usados como precio actual. ",
         "coveredChapters": [],
         "confidence": "precio web orientativo",
         "fit": "objetivo",
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "areaLabel": "111 m² de vivienda. 18 m² de porche adicional",
-        "imageCaption": "Imagen representativa de la familia; confirmar correspondencia y acabados de esta variante.",
-        "image": "assets/models/modular-home-gabarron-130-cover.webp",
+        "imageCaption": "Exterior publicado por Modular Home en la ficha de Gabarrón 130; confirmar acabados y versión contratada.",
+        "image": "assets/models/resources/modular-home-gabarron-130-official-1.webp",
         "plan": "assets/models/resources/modular-home-gabarron-130-plan.jpg",
         "resources": [
           {
@@ -2911,7 +3030,8 @@
             "label": "Tarifa histórica · 2025",
             "url": "assets/models/resources/modular-home-tarifa-historica-2025.pdf"
           }
-        ]
+        ],
+        "imageSource": "https://modularhome.es/wp-content/uploads/2023/07/05_Casa-Pregabricada-Gabarron-130_Modular-Home.webp"
       },
       {
         "id": "modular-home-gabarron-180",
@@ -2924,15 +3044,15 @@
         "url": "https://modularhome.es/viviendas-prefabricadas/casa-gabarron-180/",
         "included": "Casa terminada según ficha; detalle contractual pendiente",
         "excluded": "Transporte a valorar según distancia y accesos",
-        "notes": "Casi 19 m² de porche adicional Superficie de descripción oficial; ignorados contadores animados HTML de 1 m². Alternativa Essential desde 127000 EUR: cimentación, estructura y forjado de cubierta; no equivale a casa terminada. IVA no indicado; PDFs locales 2025 son históricos, no usados como precio actual. Foto local compartida de familia; no acredita variante concreta.",
+        "notes": "Casi 19 m² de porche adicional Superficie de descripción oficial; ignorados contadores animados HTML de 1 m². Alternativa Essential desde 127000 EUR: cimentación, estructura y forjado de cubierta; no equivale a casa terminada. IVA no indicado; PDFs locales 2025 son históricos, no usados como precio actual. ",
         "coveredChapters": [],
         "confidence": "precio web orientativo",
         "fit": "amplia",
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "areaLabel": "158 m² de vivienda. Casi 19 m² de porche adicional",
-        "imageCaption": "Imagen representativa de la familia; exterior y acabados de esta variante pendientes de confirmar.",
-        "image": "assets/models/modular-home-gabarron-family-cover.png",
+        "imageCaption": "Exterior publicado por Modular Home en la ficha de Gabarrón 180; confirmar acabados y versión contratada.",
+        "image": "assets/models/resources/modular-home-gabarron-180-official-1.jpg",
         "plan": "assets/models/resources/modular-home-gabarron-180-plan.jpg",
         "resources": [
           {
@@ -2967,7 +3087,8 @@
             "label": "Tarifa histórica · 2025",
             "url": "assets/models/resources/modular-home-tarifa-historica-2025.pdf"
           }
-        ]
+        ],
+        "imageSource": "https://modularhome.es/wp-content/uploads/2023/07/Casa-Gabarron180-lateral.jpg"
       },
       {
         "id": "modular-home-gabarron-210",
@@ -2980,15 +3101,15 @@
         "url": "https://modularhome.es/viviendas-prefabricadas/casa-gabarron-210/",
         "included": "Casa terminada según ficha; detalle contractual pendiente",
         "excluded": "Transporte a valorar según distancia y accesos",
-        "notes": "Casi 19 m² de porche adicional Superficie de descripción oficial; ignorados contadores animados HTML de 1 m². Alternativa Essential desde 140000 EUR: cimentación, estructura y forjado de cubierta; no equivale a casa terminada. IVA no indicado; PDFs locales 2025 son históricos, no usados como precio actual. Foto local compartida de familia; no acredita variante concreta.",
+        "notes": "Casi 19 m² de porche adicional Superficie de descripción oficial; ignorados contadores animados HTML de 1 m². Alternativa Essential desde 140000 EUR: cimentación, estructura y forjado de cubierta; no equivale a casa terminada. IVA no indicado; PDFs locales 2025 son históricos, no usados como precio actual. ",
         "coveredChapters": [],
         "confidence": "precio web orientativo",
         "fit": "amplia",
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "areaLabel": "190 m² de vivienda. Casi 19 m² de porche adicional",
-        "imageCaption": "Imagen representativa de la familia; confirmar correspondencia y acabados de esta variante.",
-        "image": "assets/models/modular-home-gabarron-210-cover.webp",
+        "imageCaption": "Exterior publicado por Modular Home en la ficha de Gabarrón 210; confirmar acabados y versión contratada.",
+        "image": "assets/models/resources/modular-home-gabarron-210-official-1.webp",
         "plan": "assets/models/resources/modular-home-gabarron-210-plan.jpg",
         "resources": [
           {
@@ -3019,7 +3140,8 @@
             "label": "Tarifa histórica · 2025",
             "url": "assets/models/resources/modular-home-tarifa-historica-2025.pdf"
           }
-        ]
+        ],
+        "imageSource": "https://modularhome.es/wp-content/uploads/2025/10/04_Casa-Prefabricada-Gabarron-210_Modular-Home.webp"
       },
       {
         "id": "modular-home-kahlo-126",
@@ -3032,15 +3154,15 @@
         "url": "https://modularhome.es/viviendas-prefabricadas/casa-kahlo-126/",
         "included": "Casa terminada según ficha; detalle contractual pendiente",
         "excluded": "Transporte a valorar según distancia y accesos",
-        "notes": "19,08 m² de pérgola adicional Superficie de descripción oficial; ignorados contadores animados HTML de 1 m². Alternativa Essential desde 94000 EUR: cimentación, estructura y forjado de cubierta; no equivale a casa terminada. IVA no indicado; PDFs locales 2025 son históricos, no usados como precio actual. Foto local compartida de familia; no acredita variante concreta.",
+        "notes": "19,08 m² de pérgola adicional Superficie de descripción oficial; ignorados contadores animados HTML de 1 m². Alternativa Essential desde 94000 EUR: cimentación, estructura y forjado de cubierta; no equivale a casa terminada. IVA no indicado; PDFs locales 2025 son históricos, no usados como precio actual. ",
         "coveredChapters": [],
         "confidence": "precio web orientativo",
         "fit": "objetivo",
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "areaLabel": "106.32 m² de vivienda. 19,08 m² de pérgola adicional",
-        "imageCaption": "Imagen representativa de la familia; confirmar correspondencia y acabados de esta variante.",
-        "image": "assets/models/modular-home-kahlo-126-cover.webp",
+        "imageCaption": "Exterior publicado por Modular Home en la ficha de Kahlo 126; confirmar acabados y versión contratada.",
+        "image": "assets/models/resources/modular-home-kahlo-126-official-1.webp",
         "plan": "assets/models/resources/modular-home-kahlo-126-plan.jpg",
         "resources": [
           {
@@ -3071,7 +3193,8 @@
             "label": "Tarifa histórica · 2025",
             "url": "assets/models/resources/modular-home-tarifa-historica-2025.pdf"
           }
-        ]
+        ],
+        "imageSource": "https://modularhome.es/wp-content/uploads/2023/07/02_Casa-Prefabricada-Kahlo-126_Modular-Home.webp"
       },
       {
         "id": "modular-home-kahlo-174",
@@ -3084,15 +3207,15 @@
         "url": "https://modularhome.es/viviendas-prefabricadas/casa-kahlo-174/",
         "included": "Casa terminada según ficha; detalle contractual pendiente",
         "excluded": "Transporte a valorar según distancia y accesos",
-        "notes": "21,20 m² de pérgola adicional Superficie de descripción oficial; ignorados contadores animados HTML de 1 m². Alternativa Essential desde 114000 EUR: cimentación, estructura y forjado de cubierta; no equivale a casa terminada. IVA no indicado; PDFs locales 2025 son históricos, no usados como precio actual. Foto local compartida de familia; no acredita variante concreta.",
+        "notes": "21,20 m² de pérgola adicional Superficie de descripción oficial; ignorados contadores animados HTML de 1 m². Alternativa Essential desde 114000 EUR: cimentación, estructura y forjado de cubierta; no equivale a casa terminada. IVA no indicado; PDFs locales 2025 son históricos, no usados como precio actual. ",
         "coveredChapters": [],
         "confidence": "precio web orientativo",
         "fit": "amplia",
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "areaLabel": "152.28 m² de vivienda. 21,20 m² de pérgola adicional",
-        "imageCaption": "Imagen representativa de la familia; confirmar correspondencia y acabados de esta variante.",
-        "image": "assets/models/modular-home-kahlo-174-cover.webp",
+        "imageCaption": "Exterior publicado por Modular Home en la ficha de Kahlo 174; confirmar acabados y versión contratada.",
+        "image": "assets/models/resources/modular-home-kahlo-174-official-1.webp",
         "plan": "assets/models/resources/modular-home-kahlo-174-plan.webp",
         "resources": [
           {
@@ -3123,7 +3246,8 @@
             "label": "Tarifa histórica · 2025",
             "url": "assets/models/resources/modular-home-tarifa-historica-2025.pdf"
           }
-        ]
+        ],
+        "imageSource": "https://modularhome.es/wp-content/uploads/2023/07/06_Casa-Prefabricada-Kahlo-174_Modular-Home.webp"
       },
       {
         "id": "modular-home-mh-73-diseno",
@@ -3136,15 +3260,15 @@
         "url": "https://modularhome.es/viviendas-prefabricadas/casa-mh-80-diseno/",
         "included": "Casa terminada según ficha; detalle contractual pendiente",
         "excluded": "Transporte a valorar según distancia y accesos",
-        "notes": "22 m² de porche; URL conserva nombre antiguo Superficie de descripción oficial; ignorados contadores animados HTML de 1 m². Alternativa Essential desde 48000 EUR: cimentación, estructura y forjado de cubierta; no equivale a casa terminada. IVA no indicado; PDFs locales 2025 son históricos, no usados como precio actual. Foto local compartida de familia; no acredita variante concreta.",
+        "notes": "22 m² de porche; URL conserva nombre antiguo Superficie de descripción oficial; ignorados contadores animados HTML de 1 m². Alternativa Essential desde 48000 EUR: cimentación, estructura y forjado de cubierta; no equivale a casa terminada. IVA no indicado; PDFs locales 2025 son históricos, no usados como precio actual. ",
         "coveredChapters": [],
         "confidence": "precio web orientativo",
         "fit": "compacta",
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "areaLabel": "50 m² de vivienda. 22 m² de porche; URL conserva nombre antiguo",
-        "imageCaption": "Imagen representativa de la familia; confirmar correspondencia y acabados de esta variante.",
-        "image": "assets/models/modular-home-mh-73-diseno-cover.webp",
+        "imageCaption": "Exterior publicado por Modular Home en la ficha de MH 73 Diseño; confirmar acabados y versión contratada.",
+        "image": "assets/models/resources/modular-home-mh-73-diseno-official-1.jpg",
         "plan": "assets/models/resources/modular-home-mh-73-diseno-plan.webp",
         "resources": [
           {
@@ -3175,28 +3299,29 @@
             "label": "Tarifa histórica · 2025",
             "url": "assets/models/resources/modular-home-tarifa-historica-2025.pdf"
           }
-        ]
+        ],
+        "imageSource": "https://modularhome.es/wp-content/uploads/2023/07/Casa-MH80-FrontalIzq.jpg"
       },
       {
         "id": "modular-home-mh-105-diseno",
         "provider": "Modular Home",
         "model": "MH 105 Diseño",
         "area": 80,
-        "price": null,
+        "price": 177000,
         "vatIncluded": null,
-        "priceLabel": "Precio no publicado en ficha consultada",
+        "priceLabel": "Desde 177.000 EUR · casa terminada · IVA por confirmar",
         "url": "https://modularhome.es/viviendas-prefabricadas/casa-mh-90-diseno/",
         "included": "Casa terminada según ficha; detalle contractual pendiente",
         "excluded": "Transporte a valorar según distancia y accesos",
-        "notes": "URL conserva nombre antiguo Superficie de descripción oficial; ignorados contadores animados HTML de 1 m². No se encontró precio en ficha oficial. IVA no indicado; PDFs locales 2025 son históricos, no usados como precio actual. Foto local compartida de familia; no acredita variante concreta.",
+        "notes": "URL conserva nombre antiguo Superficie de descripción oficial; ignorados contadores animados HTML de 1 m².  IVA no indicado; PDFs locales 2025 son históricos, no usados como precio actual.  Ficha actual: casa terminada desde 177000 EUR; Essential desde 67000 EUR con alcance estructural diferente.",
         "coveredChapters": [],
-        "confidence": "modelo identificado; presupuesto pendiente",
+        "confidence": "precio web desde; IVA por confirmar",
         "fit": "compacta",
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "areaLabel": "80 m² de vivienda. URL conserva nombre antiguo",
-        "imageCaption": "Imagen representativa de la familia; exterior y acabados de esta variante pendientes de confirmar.",
-        "image": "assets/models/modular-home-mh-family-cover.png",
+        "imageCaption": "Exterior publicado por Modular Home en la ficha de MH 105 Diseño; confirmar acabados y versión contratada.",
+        "image": "assets/models/resources/modular-home-mh-105-diseno-official-1.png",
         "plan": "assets/models/resources/modular-home-mh-105-diseno-plan.webp",
         "resources": [
           {
@@ -3231,7 +3356,8 @@
             "label": "Tarifa histórica · 2025",
             "url": "assets/models/resources/modular-home-tarifa-historica-2025.pdf"
           }
-        ]
+        ],
+        "imageSource": "https://modularhome.es/wp-content/uploads/2023/07/Vista-delantera-perspectiva-derecha-MH-90-1024x576.png"
       },
       {
         "id": "modular-home-mh-117-diseno",
@@ -3244,23 +3370,19 @@
         "url": "https://modularhome.es/viviendas-prefabricadas/casa-mh-100-diseno/",
         "included": "Casa terminada según ficha; detalle contractual pendiente",
         "excluded": "Transporte a valorar según distancia y accesos",
-        "notes": "Porche sin desglose en descripción; URL conserva nombre antiguo Superficie de descripción oficial; ignorados contadores animados HTML de 1 m². Alternativa Essential desde 75000 EUR: cimentación, estructura y forjado de cubierta; no equivale a casa terminada. IVA no indicado; PDFs locales 2025 son históricos, no usados como precio actual. Foto local compartida de familia; no acredita variante concreta. La ficha enlaza un plano con denominación distinta: verificar antes de usarlo.",
+        "notes": "Porche sin desglose en descripción; URL conserva nombre antiguo Superficie de descripción oficial; ignorados contadores animados HTML de 1 m². Alternativa Essential desde 75000 EUR: cimentación, estructura y forjado de cubierta; no equivale a casa terminada. IVA no indicado; PDFs locales 2025 son históricos, no usados como precio actual.  Plano atribuido al modelo en los metadatos oficiales del fabricante; confirmar cuadro de superficies y versión contractual.",
         "coveredChapters": [],
         "confidence": "precio web orientativo",
         "fit": "objetivo",
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "areaLabel": "117 m² de vivienda. Porche sin desglose en descripción; URL conserva nombre antiguo",
-        "imageCaption": "Imagen representativa de la familia; exterior y acabados de esta variante pendientes de confirmar.",
-        "image": "assets/models/modular-home-mh-family-cover.png",
+        "imageCaption": "Exterior publicado por Modular Home en la ficha de MH 117 Diseño; confirmar acabados y versión contratada.",
+        "image": "assets/models/resources/modular-home-mh-117-diseno-official-1.png",
         "resources": [
           {
             "label": "Interior publicado por el fabricante",
             "url": "assets/models/modular-home-mh-117-diseno-cover.webp"
-          },
-          {
-            "label": "Plano publicado · variante por confirmar",
-            "url": "assets/models/resources/modular-home-mh-117-diseno-plan.webp"
           },
           {
             "label": "Catálogo · 2025",
@@ -3290,7 +3412,9 @@
             "label": "Tarifa histórica · 2025",
             "url": "assets/models/resources/modular-home-tarifa-historica-2025.pdf"
           }
-        ]
+        ],
+        "imageSource": "https://modularhome.es/wp-content/uploads/2023/07/Vista-delantera-perspectiva-derecha-MH-100-1024x576.png",
+        "plan": "assets/models/resources/modular-home-mh-117-diseno-plan-official-1.webp"
       },
       {
         "id": "modular-home-mh-130-diseno",
@@ -3310,8 +3434,8 @@
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "areaLabel": "100 m² de vivienda. 30 m² de porche adicional; URL conserva nombre antiguo",
-        "imageCaption": "Imagen representativa de la familia; confirmar correspondencia y acabados de esta variante.",
-        "image": "assets/models/modular-home-mh-130-diseno-cover.webp",
+        "imageCaption": "Exterior representativo de la familia MH Diseño de Modular Home; no acredita la distribución ni las dimensiones de esta variante.",
+        "image": "assets/models/resources/modular-home-mh-130-diseno-official-1.png",
         "plan": "assets/models/resources/modular-home-mh-130-diseno-plan.webp",
         "resources": [
           {
@@ -3342,7 +3466,8 @@
             "label": "Tarifa histórica · 2025",
             "url": "assets/models/resources/modular-home-tarifa-historica-2025.pdf"
           }
-        ]
+        ],
+        "imageSource": "https://modularhome.es/wp-content/uploads/2023/07/Vista-delantera-perspectiva-izquierda-MH-120-1024x576.png"
       },
       {
         "id": "modular-home-mh-137-diseno",
@@ -3355,23 +3480,19 @@
         "url": "https://modularhome.es/viviendas-prefabricadas/casa-mh-120-diseno/",
         "included": "Casa terminada según ficha; detalle contractual pendiente",
         "excluded": "Transporte a valorar según distancia y accesos",
-        "notes": "URL conserva nombre antiguo Superficie de descripción oficial; ignorados contadores animados HTML de 1 m². Alternativa Essential desde 81000 EUR: cimentación, estructura y forjado de cubierta; no equivale a casa terminada. IVA no indicado; PDFs locales 2025 son históricos, no usados como precio actual. Foto local compartida de familia; no acredita variante concreta. Plano enlazado por la ficha se llama Plano-MH-130: discordancia de nombre; correspondencia geométrica no verificada. La ficha enlaza un plano con denominación distinta: verificar antes de usarlo.",
+        "notes": "URL conserva nombre antiguo Superficie de descripción oficial; ignorados contadores animados HTML de 1 m². Alternativa Essential desde 81000 EUR: cimentación, estructura y forjado de cubierta; no equivale a casa terminada. IVA no indicado; PDFs locales 2025 son históricos, no usados como precio actual. Foto local compartida de familia; no acredita variante concreta. Plano enlazado por la ficha se llama Plano-MH-130: discordancia de nombre; correspondencia geométrica no verificada. Plano atribuido al modelo en los metadatos oficiales del fabricante; confirmar cuadro de superficies y versión contractual.",
         "coveredChapters": [],
         "confidence": "precio web orientativo",
         "fit": "objetivo",
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "areaLabel": "110 m² de vivienda. URL conserva nombre antiguo",
-        "imageCaption": "Imagen representativa de la familia; exterior y acabados de esta variante pendientes de confirmar.",
-        "image": "assets/models/modular-home-mh-family-cover.png",
+        "imageCaption": "Exterior representativo de la familia MH Diseño de Modular Home; no acredita la distribución ni las dimensiones de esta variante.",
+        "image": "assets/models/resources/modular-home-mh-137-diseno-official-1.png",
         "resources": [
           {
             "label": "Interior publicado por el fabricante",
             "url": "assets/models/modular-home-mh-137-diseno-cover.webp"
-          },
-          {
-            "label": "Plano publicado · variante por confirmar",
-            "url": "assets/models/resources/modular-home-mh-137-diseno-plan.webp"
           },
           {
             "label": "Catálogo · 2025",
@@ -3401,7 +3522,9 @@
             "label": "Tarifa histórica · 2025",
             "url": "assets/models/resources/modular-home-tarifa-historica-2025.pdf"
           }
-        ]
+        ],
+        "imageSource": "https://modularhome.es/wp-content/uploads/2023/07/Vista-delantera-perspectiva-izquierda-MH-120-1024x576.png",
+        "plan": "assets/models/resources/modular-home-mh-137-diseno-plan-official-1.webp"
       },
       {
         "id": "modular-home-mh-147-diseno",
@@ -3421,8 +3544,8 @@
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "areaLabel": "147 m² de vivienda. Título HTML/local dice MH137; encabezado y descripción MH147. Plano enumera porche 27 m²; confirmar cómputo de los 147 m².",
-        "imageCaption": "Imagen representativa de la familia; confirmar correspondencia y acabados de esta variante.",
-        "image": "assets/models/modular-home-mh-147-diseno-cover.webp",
+        "imageCaption": "Exterior representativo de la familia MH Diseño de Modular Home; no acredita la distribución ni las dimensiones de esta variante.",
+        "image": "assets/models/resources/modular-home-mh-147-diseno-official-1.png",
         "plan": "assets/models/resources/modular-home-mh-147-diseno-plan.webp",
         "resources": [
           {
@@ -3453,7 +3576,8 @@
             "label": "Tarifa histórica · 2025",
             "url": "assets/models/resources/modular-home-tarifa-historica-2025.pdf"
           }
-        ]
+        ],
+        "imageSource": "https://modularhome.es/wp-content/uploads/2023/07/Vista-delantera-perspectiva-izquierda-MH-120-1024x576.png"
       },
       {
         "id": "modumova-karma",
@@ -3723,6 +3847,33 @@
         "webStatus": "verificado",
         "image": "assets/models/room2030-r150-cover.webp",
         "plan": "assets/models/resources/room2030-r150-plan.webp"
+      },
+      {
+        "id": "casas-cube-250",
+        "provider": "Casas Cube",
+        "model": "Cube 250",
+        "area": 250,
+        "fit": "amplia",
+        "vatIncluded": false,
+        "price": 359250,
+        "priceLabel": "359.250 EUR + IVA",
+        "url": "https://www.casasprefabricadascube.com/modelo-250-m2",
+        "included": "Construcción de la vivienda y acabados de memoria; estudios geotécnico y topográfico; proyecto básico y de ejecución para licencia; dirección de obra y de ejecución, coordinación y control de seguridad y salud; boletines de luz y agua y documentación final; cimentación si el terreno permite losa corrida; carga en fábrica e instalación en parcela. Cocina con muebles y encimera; muebles de baño, sanitarios, grifería y mamparas; iluminación LED; persianas eléctricas en dormitorios; aerotermia con suelo radiante y refrescante. Elección de materiales dentro de las opciones del proveedor.",
+        "excluded": "IVA. A valorar aparte: transporte según distancia y módulos; movimientos de tierras para ejecutar la losa; cimentaciones especiales según geotecnia; acometidas de pluviales, saneamiento, telecomunicaciones, electricidad y agua según parcela. Garajes, piscina, casas de invitados y construcciones auxiliares adicionales; decoración, mobiliario suelto y opciones extra. Tasas, ICIO, licencia municipal y altas de suministros no constan expresamente incluidos: no tratarlos como cubiertos.",
+        "notes": "Construcción: 323.250 EUR; proyecto. trabajo técnico y gestión: 36.000 EUR. ya integrados en el precio de referencia. Confirmar IVA aplicable por concepto, vigencia y calendario de pagos. La losa estándar está condicionada a la geotecnia; tierras y cimentaciones especiales se valoran aparte. Ventilación de doble flujo no acreditada: valorar si se exige. El plano incluye cuatro dormitorios y estudio; superficie útil 239,19 m² y construida 263,92 m². La web cuenta cinco dormitorios: confirmar el uso del estudio.",
+        "coveredChapters": [
+          "studies",
+          "technical",
+          "climate"
+        ],
+        "reviewedAt": "2026-12-22",
+        "sourceUrl": "https://www.casasprefabricadascube.com/modelo-250-m2",
+        "confidence": "precio y alcance contrastados en ficha y planos",
+        "webStatus": "verificado",
+        "plan": "assets/models/resources/casas-cube-250-4d-plan-conditions.pdf",
+        "image": "assets/models/casas-cube-250-cover.png",
+        "areaLabel": "250 m² comerciales; plano: 263,92 m² construidos y 239,19 m² útiles.",
+        "resources": []
       }
     ],
     "simulatorAssumptions": {
