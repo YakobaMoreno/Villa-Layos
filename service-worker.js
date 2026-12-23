@@ -1,4 +1,4 @@
-const CACHE = "villa-layos-v35";
+const CACHE = "villa-layos-v36";
 const ASSETS = [
   "./",
   "index.html",

@@ -2314,32 +2314,243 @@
             "url": "assets/models/resources/findnido-gavilan-127-1.jpeg"
           },
           {
-            "label": "Gavilán · Planta Baja. Usos y Superficies 3H · A07 · referencia base",
-            "url": "assets/models/resources/findnido-gavilan-plano-2.jpg"
-          },
-          {
-            "label": "Gavilán · Planta Baja. Usos y Superficies 4H · A13 · referencia base",
-            "url": "assets/models/resources/findnido-gavilan-plano-3.jpg"
+            "label": "Configurar cocinas, baños y extras en FindNido",
+            "url": "https://findnido.com/configurator/gavilan"
           }
         ],
         "provider": "FindNido",
-        "model": "Gavilán 127",
+        "model": "Gavilán S · 2 dormitorios",
         "area": 126.58,
         "price": 259553,
         "vatIncluded": true,
-        "priceLabel": "Desde 259.553 EUR · IVA incluido",
+        "priceLabel": "Desde 259,553 EUR · IVA incluido · acero y sin revestimiento · media nacional",
         "url": "https://findnido.com/catalogo/gavilan",
         "fit": "premium-controlado",
-        "confidence": "media",
-        "included": "Modelo Gavilán de 126,58 m². Precio de partida de vivienda sobre rasante con IVA.",
-        "excluded": "Terreno y obra civil aparte; confirmar cimentación, acometidas, saneamiento, piscina, mobiliario y extras.",
-        "notes": "Referencia útil para comparar coste real llave en mano. Planta oficial rotulada GAVILÁN 2H. Porches en plano: 7,75 + 26,87 = 34,62 m²; cuadro web: 21,34 m². No se acredita correspondencia exacta de superficies con 126,58 m² construidos.",
+        "confidence": "Talla y nueve combinaciones contrastadas en el configurador; plano publicado para esa talla. Superficies contractuales por confirmar.",
+        "included": "Referencia del configurador: vivienda, ventilación doble flujo, obra gris, proyecto técnico e IVA, con descuento online. Base sin cocina y con acabados de baño incluidos.",
+        "excluded": "Terreno, cocina, extras y acabados exteriores adicionales. Confirmar obra civil concreta, movimiento de tierras, acometidas, licencias y alcance contractual para Layos.",
+        "notes": "Precios observados el 23/12/2026, sin provincia elegida (media nacional), con campaña online anunciada hasta el 31/12/2026; no son presupuesto para Toledo. Estructuras: steel frame, madera y hormigón. Revestimientos: sin revestimiento, palillería y cerámica. Cocinas: sin cocina (base), Grafito, Perla o Verde Oscuro; el fabricante muestra +15.000 EUR para cada cocina equipada, antes del recálculo final de impuestos/descuentos. Baños: Beige, Grafito, Gris o Perla, elegibles por baño e incluidos. Extras opcionales: radiante/refrescante, domótica, aire acondicionado, pérgola, piscina, FV 8 kW, pavimentos, vallado y puertas. El precio aquí no incorpora esos extras ni la cocina. Se utiliza el programa de cada talla del configurador; la descripción comercial general puede contener datos de otras versiones. La partida comparativa técnica y la provisión conjunta de cimentación/movimiento de tierras deben revisarse frente a la obra gris/proyecto ya incluido para evitar duplicidades; no se eliminan capítulos completos sin confirmar cobertura. Los rótulos de porches de algunas plantas difieren de las superficies comerciales de la web: usar el plano como distribución publicada, pendiente de cuadro contractual de superficies. En esta talla, los porches del plano suman 34,62 m² y el configurador indica 21,34 m².",
         "coveredChapters": [],
         "imageSource": "https://oovsenoqllohheqlhuqq.supabase.co/storage/v1/object/public/houses/gavilan/default/MAIN_MIN/1787912323932_5hrwth.webp",
         "reviewedAt": "2026-12-23",
         "image": "assets/models/findnido-gavilan-127.jpg",
-        "plan": "assets/models/resources/findnido-gavilan-plano-1.jpg",
-        "planLabel": "Plano oficial 2H · referencia base"
+        "plan": "assets/models/resources/findnido-gavilan-s-plan.svg",
+        "planLabel": "Plano publicado Gavilán S · 2 dormitorios",
+        "areaLabel": "126.58 m² construidos + 21.34 m² de porches (superficies comerciales); 1 planta, 2 dormitorios y 2 baños",
+        "configurationOptions": [
+          {
+            "id": "steel-base",
+            "label": "Steel frame · sin revestimiento",
+            "price": 259553
+          },
+          {
+            "id": "steel-palilleria",
+            "label": "Steel frame · palillería",
+            "price": 269300
+          },
+          {
+            "id": "steel-ceramica",
+            "label": "Steel frame · cerámica",
+            "price": 266515
+          },
+          {
+            "id": "wood-base",
+            "label": "Madera · sin revestimiento",
+            "price": 279395
+          },
+          {
+            "id": "wood-palilleria",
+            "label": "Madera · palillería",
+            "price": 289141
+          },
+          {
+            "id": "wood-ceramica",
+            "label": "Madera · cerámica",
+            "price": 286357
+          },
+          {
+            "id": "concrete-base",
+            "label": "Hormigón · sin revestimiento",
+            "price": 299236
+          },
+          {
+            "id": "concrete-palilleria",
+            "label": "Hormigón · palillería",
+            "price": 308983
+          },
+          {
+            "id": "concrete-ceramica",
+            "label": "Hormigón · cerámica",
+            "price": 306198
+          }
+        ],
+        "webStatus": "verificado",
+        "sourceUrl": "https://findnido.com/configurator/gavilan",
+        "imageCaption": "Imagen publicada para la familia Gavilán; el plano corresponde a la talla indicada. La imagen puede mostrar acabados y extras no incluidos."
+      },
+      {
+        "id": "findnido-gavilan-m",
+        "resources": [
+          {
+            "label": "Otra vista",
+            "url": "assets/models/resources/findnido-gavilan-127-1.jpeg"
+          },
+          {
+            "label": "Configurar cocinas, baños y extras en FindNido",
+            "url": "https://findnido.com/configurator/gavilan"
+          }
+        ],
+        "provider": "FindNido",
+        "model": "Gavilán M · 3 dormitorios",
+        "area": 141.83,
+        "price": 284260,
+        "vatIncluded": true,
+        "priceLabel": "Desde 284,260 EUR · IVA incluido · acero y sin revestimiento · media nacional",
+        "url": "https://findnido.com/catalogo/gavilan",
+        "fit": "premium-controlado",
+        "confidence": "Talla y nueve combinaciones contrastadas en el configurador; plano publicado para esa talla. Superficies contractuales por confirmar.",
+        "included": "Referencia del configurador: vivienda, ventilación doble flujo, obra gris, proyecto técnico e IVA, con descuento online. Base sin cocina y con acabados de baño incluidos.",
+        "excluded": "Terreno, cocina, extras y acabados exteriores adicionales. Confirmar obra civil concreta, movimiento de tierras, acometidas, licencias y alcance contractual para Layos.",
+        "notes": "Precios observados el 23/12/2026, sin provincia elegida (media nacional), con campaña online anunciada hasta el 31/12/2026; no son presupuesto para Toledo. Estructuras: steel frame, madera y hormigón. Revestimientos: sin revestimiento, palillería y cerámica. Cocinas: sin cocina (base), Grafito, Perla o Verde Oscuro; el fabricante muestra +15.000 EUR para cada cocina equipada, antes del recálculo final de impuestos/descuentos. Baños: Beige, Grafito, Gris o Perla, elegibles por baño e incluidos. Extras opcionales: radiante/refrescante, domótica, aire acondicionado, pérgola, piscina, FV 8 kW, pavimentos, vallado y puertas. El precio aquí no incorpora esos extras ni la cocina. Se utiliza el programa de cada talla del configurador; la descripción comercial general puede contener datos de otras versiones. La partida comparativa técnica y la provisión conjunta de cimentación/movimiento de tierras deben revisarse frente a la obra gris/proyecto ya incluido para evitar duplicidades; no se eliminan capítulos completos sin confirmar cobertura. Los rótulos de porches de algunas plantas difieren de las superficies comerciales de la web: usar el plano como distribución publicada, pendiente de cuadro contractual de superficies.",
+        "coveredChapters": [],
+        "imageSource": "https://oovsenoqllohheqlhuqq.supabase.co/storage/v1/object/public/houses/gavilan/default/MAIN_MIN/1787912323932_5hrwth.webp",
+        "reviewedAt": "2026-12-23",
+        "image": "assets/models/findnido-gavilan-127.jpg",
+        "plan": "assets/models/resources/findnido-gavilan-m-plan.svg",
+        "planLabel": "Plano publicado Gavilán M · 3 dormitorios",
+        "areaLabel": "141.83 m² construidos + 20 m² de porches (superficies comerciales); 1 planta, 3 dormitorios y 2 baños",
+        "configurationOptions": [
+          {
+            "id": "steel-base",
+            "label": "Steel frame · sin revestimiento",
+            "price": 284260
+          },
+          {
+            "id": "steel-palilleria",
+            "label": "Steel frame · palillería",
+            "price": 295181
+          },
+          {
+            "id": "steel-ceramica",
+            "label": "Steel frame · cerámica",
+            "price": 292061
+          },
+          {
+            "id": "wood-base",
+            "label": "Madera · sin revestimiento",
+            "price": 306492
+          },
+          {
+            "id": "wood-palilleria",
+            "label": "Madera · palillería",
+            "price": 317413
+          },
+          {
+            "id": "wood-ceramica",
+            "label": "Madera · cerámica",
+            "price": 314293
+          },
+          {
+            "id": "concrete-base",
+            "label": "Hormigón · sin revestimiento",
+            "price": 328724
+          },
+          {
+            "id": "concrete-palilleria",
+            "label": "Hormigón · palillería",
+            "price": 339645
+          },
+          {
+            "id": "concrete-ceramica",
+            "label": "Hormigón · cerámica",
+            "price": 336525
+          }
+        ],
+        "webStatus": "verificado",
+        "sourceUrl": "https://findnido.com/configurator/gavilan",
+        "imageCaption": "Imagen publicada para la familia Gavilán; el plano corresponde a la talla indicada. La imagen puede mostrar acabados y extras no incluidos."
+      },
+      {
+        "id": "findnido-gavilan-l",
+        "resources": [
+          {
+            "label": "Otra vista",
+            "url": "assets/models/resources/findnido-gavilan-127-1.jpeg"
+          },
+          {
+            "label": "Configurar cocinas, baños y extras en FindNido",
+            "url": "https://findnido.com/configurator/gavilan"
+          }
+        ],
+        "provider": "FindNido",
+        "model": "Gavilán L · 4 dormitorios",
+        "area": 196.69,
+        "price": 386511,
+        "vatIncluded": true,
+        "priceLabel": "Desde 386,511 EUR · IVA incluido · acero y sin revestimiento · media nacional",
+        "url": "https://findnido.com/catalogo/gavilan",
+        "fit": "premium-controlado",
+        "confidence": "Talla y nueve combinaciones contrastadas en el configurador; plano publicado para esa talla. Superficies contractuales por confirmar.",
+        "included": "Referencia del configurador: vivienda, ventilación doble flujo, obra gris, proyecto técnico e IVA, con descuento online. Base sin cocina y con acabados de baño incluidos.",
+        "excluded": "Terreno, cocina, extras y acabados exteriores adicionales. Confirmar obra civil concreta, movimiento de tierras, acometidas, licencias y alcance contractual para Layos.",
+        "notes": "Precios observados el 23/12/2026, sin provincia elegida (media nacional), con campaña online anunciada hasta el 31/12/2026; no son presupuesto para Toledo. Estructuras: steel frame, madera y hormigón. Revestimientos: sin revestimiento, palillería y cerámica. Cocinas: sin cocina (base), Grafito, Perla o Verde Oscuro; el fabricante muestra +15.000 EUR para cada cocina equipada, antes del recálculo final de impuestos/descuentos. Baños: Beige, Grafito, Gris o Perla, elegibles por baño e incluidos. Extras opcionales: radiante/refrescante, domótica, aire acondicionado, pérgola, piscina, FV 8 kW, pavimentos, vallado y puertas. El precio aquí no incorpora esos extras ni la cocina. Se utiliza el programa de cada talla del configurador; la descripción comercial general puede contener datos de otras versiones. La partida comparativa técnica y la provisión conjunta de cimentación/movimiento de tierras deben revisarse frente a la obra gris/proyecto ya incluido para evitar duplicidades; no se eliminan capítulos completos sin confirmar cobertura. Los rótulos de porches de algunas plantas difieren de las superficies comerciales de la web: usar el plano como distribución publicada, pendiente de cuadro contractual de superficies. En la planta L, los porches rotulados suman 46,39 m²; el configurador muestra 28,18 m².",
+        "coveredChapters": [],
+        "imageSource": "https://oovsenoqllohheqlhuqq.supabase.co/storage/v1/object/public/houses/gavilan/default/MAIN_MIN/1787912323932_5hrwth.webp",
+        "reviewedAt": "2026-12-23",
+        "image": "assets/models/findnido-gavilan-127.jpg",
+        "plan": "assets/models/resources/findnido-gavilan-l-plan.jpg",
+        "planLabel": "Plano publicado Gavilán L · 4 dormitorios",
+        "areaLabel": "196.69 m² construidos + 28.18 m² de porches (superficies comerciales); 1 planta, 4 dormitorios y 3 baños",
+        "configurationOptions": [
+          {
+            "id": "steel-base",
+            "label": "Steel frame · sin revestimiento",
+            "price": 386511
+          },
+          {
+            "id": "steel-palilleria",
+            "label": "Steel frame · palillería",
+            "price": 401657
+          },
+          {
+            "id": "steel-ceramica",
+            "label": "Steel frame · cerámica",
+            "price": 397329
+          },
+          {
+            "id": "wood-base",
+            "label": "Madera · sin revestimiento",
+            "price": 417343
+          },
+          {
+            "id": "wood-palilleria",
+            "label": "Madera · palillería",
+            "price": 432488
+          },
+          {
+            "id": "wood-ceramica",
+            "label": "Madera · cerámica",
+            "price": 428160
+          },
+          {
+            "id": "concrete-base",
+            "label": "Hormigón · sin revestimiento",
+            "price": 448174
+          },
+          {
+            "id": "concrete-palilleria",
+            "label": "Hormigón · palillería",
+            "price": 463319
+          },
+          {
+            "id": "concrete-ceramica",
+            "label": "Hormigón · cerámica",
+            "price": 458992
+          }
+        ],
+        "webStatus": "verificado",
+        "sourceUrl": "https://findnido.com/configurator/gavilan",
+        "imageCaption": "Imagen publicada para la familia Gavilán; el plano corresponde a la talla indicada. La imagen puede mostrar acabados y extras no incluidos."
       },
       {
         "id": "tini-tcs701",
@@ -3951,39 +4162,29 @@
         "area": 110.2,
         "price": 351220,
         "vatIncluded": true,
-        "priceLabel": "351220 EUR · IVA declarado incluido · configuración guardada",
+        "priceLabel": "351,220 EUR · IVA declarado incluido · configuración histórica",
         "url": "https://findnido.com/catalogo/canario",
         "included": "Precio base configurado: 273584 € Obra gris: 22040 €; exteriores: 1195 € Seguridad y salud 8.000 €; estudios 1.400 € Proyecto: anteproyecto 3.630 €, básico 4.840 €, ejecución 6.050 €",
         "excluded": "Terreno; alcance adicional no documentado en el resumen personal",
-        "notes": "Configuración local guardada del proyecto; no equivale al precio desde del catálogo actual. El total incluye IVA declarado y proyecto. Confirmar obra civil y alcance exacto antes de contratar. Planta oficial rotulada CANARIO 2H. Porche en plano: 19,77 m²; cuadro web: 19,91 m². No se acredita correspondencia exacta de superficies con 110,2 m² construidos. Es referencia base del catálogo: no acredita la configuración personal archivada, estructura, palillería, extras ni revisión contractual. Las rutas públicas /configurator/ solo entregan carcasa HTML sin proyecto personal identificable.",
+        "notes": "Presupuesto personal archivado: se conserva su importe y alcance, sin equipararlo a las tarifas base actuales. Corresponde a la talla S. La web actual permite configurar tres tallas, tres estructuras y tres revestimientos; los acabados y extras de esta oferta necesitan confirmación en una revisión contractual. El plano enlazado es el de referencia de la talla S, no acredita todos los detalles personalizados.",
         "coveredChapters": [
           "studies",
           "technical",
           "waste"
         ],
-        "confidence": "configuración guardada; precio por actualizar",
+        "confidence": "Configuración personal histórica; precio y extras por actualizar",
         "fit": "objetivo",
         "reviewedAt": "2026-12-23",
-        "webStatus": "verificado",
+        "webStatus": "historico",
         "image": "assets/models/findnido-canario-2hab-palilleria-cover.jpeg",
         "resources": [
           {
             "label": "Resumen de presupuesto · archivado",
             "url": "assets/models/resources/findnido-canario-2hab-palilleria-budget-summary.html"
-          },
-          {
-            "label": "Plano del modelo base · configuración por confirmar",
-            "url": "assets/models/resources/findnido-canario-plano-1.jpg"
-          },
-          {
-            "label": "Canario · Planta Baja. Usos y Superficies 3H · A07 · referencia base",
-            "url": "assets/models/resources/findnido-canario-plano-2.jpg"
-          },
-          {
-            "label": "Canario · Planta Baja. Usos y Superficies 4H · A13 · referencia base",
-            "url": "assets/models/resources/findnido-canario-plano-3.jpg"
           }
-        ]
+        ],
+        "plan": "assets/models/resources/findnido-canario-s-plan.svg",
+        "planLabel": "Plano base Canario S · configuración personalizada por confirmar"
       },
       {
         "id": "findnido-gavilan-2hab-palilleria",
@@ -3992,70 +4193,260 @@
         "area": 126.58,
         "price": 384830,
         "vatIncluded": true,
-        "priceLabel": "384830 EUR · IVA declarado incluido · configuración guardada",
+        "priceLabel": "384,830 EUR · IVA declarado incluido · configuración histórica",
         "url": "https://findnido.com/catalogo/gavilan",
         "included": "Precio base configurado: 300777 € Obra gris: 25316 €; exteriores: 1280 € Seguridad y salud 8.000 €; estudios 1.400 € Proyecto: anteproyecto 3.630 €, básico 4.840 €, ejecución 6.050 €",
         "excluded": "Terreno; alcance adicional no documentado en el resumen personal",
-        "notes": "Configuración local guardada del proyecto; no equivale al precio desde del catálogo actual. El total incluye IVA declarado y proyecto. Confirmar obra civil y alcance exacto antes de contratar. Planta oficial rotulada GAVILÁN 2H. Porches en plano: 7,75 + 26,87 = 34,62 m²; cuadro web: 21,34 m². No se acredita correspondencia exacta de superficies con 126,58 m² construidos. Es referencia base del catálogo: no acredita la configuración personal archivada, estructura, palillería, extras ni revisión contractual. Las rutas públicas /configurator/ solo entregan carcasa HTML sin proyecto personal identificable.",
+        "notes": "Presupuesto personal archivado: se conserva su importe y alcance, sin equipararlo a las tarifas base actuales. Corresponde a la talla S. La web actual permite configurar tres tallas, tres estructuras y tres revestimientos; los acabados y extras de esta oferta necesitan confirmación en una revisión contractual. El plano enlazado es el de referencia de la talla S, no acredita todos los detalles personalizados.",
         "coveredChapters": [
           "studies",
           "technical",
           "waste"
         ],
-        "confidence": "configuración guardada; precio por actualizar",
+        "confidence": "Configuración personal histórica; precio y extras por actualizar",
         "fit": "objetivo",
         "reviewedAt": "2026-12-23",
-        "webStatus": "verificado",
+        "webStatus": "historico",
         "image": "assets/models/findnido-gavilan-2hab-palilleria-cover.jpeg",
         "resources": [
           {
             "label": "Resumen de presupuesto · archivado",
             "url": "assets/models/resources/findnido-gavilan-2hab-palilleria-budget-summary.html"
-          },
-          {
-            "label": "Plano del modelo base · configuración por confirmar",
-            "url": "assets/models/resources/findnido-gavilan-plano-1.jpg"
-          },
-          {
-            "label": "Gavilán · Planta Baja. Usos y Superficies 3H · A07 · referencia base",
-            "url": "assets/models/resources/findnido-gavilan-plano-2.jpg"
-          },
-          {
-            "label": "Gavilán · Planta Baja. Usos y Superficies 4H · A13 · referencia base",
-            "url": "assets/models/resources/findnido-gavilan-plano-3.jpg"
           }
-        ]
+        ],
+        "plan": "assets/models/resources/findnido-gavilan-s-plan.svg",
+        "planLabel": "Plano base Gavilán S · configuración personalizada por confirmar"
       },
       {
         "id": "findnido-canario-standard",
         "provider": "FindNido",
-        "model": "Canario",
+        "model": "Canario S · 2 dormitorios",
         "area": 110.2,
         "price": 230065,
-        "vatIncluded": null,
-        "priceLabel": "Desde 230.065 EUR · IVA por confirmar",
+        "vatIncluded": true,
+        "priceLabel": "Desde 230,065 EUR · IVA incluido · acero y sin revestimiento · media nacional",
         "url": "https://findnido.com/catalogo/canario",
-        "included": "Modelo configurable de dos dormitorios y un baño; estructura seleccionable. Superficie del cuadro técnico: 110,2 m².",
-        "excluded": "Terreno y obra civil aparte. Confirmar IVA, cimentación, transporte, montaje, tasas y proyecto.",
-        "notes": "Precio desde de la ficha actual. El texto general menciona 167 m², pero el cuadro técnico indica 110,2 m²: confirmar superficies contractuales. No corresponde a la configuración personal con palillería. Planta oficial rotulada CANARIO 2H. Porche en plano: 19,77 m²; cuadro web: 19,91 m². No se acredita correspondencia exacta de superficies con 110,2 m² construidos.",
+        "included": "Referencia del configurador: vivienda, ventilación doble flujo, obra gris, proyecto técnico e IVA, con descuento online. Base sin cocina y con acabados de baño incluidos.",
+        "excluded": "Terreno, cocina, extras y acabados exteriores adicionales. Confirmar obra civil concreta, movimiento de tierras, acometidas, licencias y alcance contractual para Layos.",
+        "notes": "Precios observados el 23/12/2026, sin provincia elegida (media nacional), con campaña online anunciada hasta el 31/12/2026; no son presupuesto para Toledo. Estructuras: steel frame, madera y hormigón. Revestimientos: sin revestimiento, palillería y cerámica. Cocinas: sin cocina (base), Grafito, Perla o Verde Oscuro; el fabricante muestra +15.000 EUR para cada cocina equipada, antes del recálculo final de impuestos/descuentos. Baños: Beige, Grafito, Gris o Perla, elegibles por baño e incluidos. Extras opcionales: radiante/refrescante, domótica, aire acondicionado, pérgola, piscina, FV 8 kW, pavimentos, vallado y puertas. El precio aquí no incorpora esos extras ni la cocina. Se utiliza el programa de cada talla del configurador; la descripción comercial general puede contener datos de otras versiones. La partida comparativa técnica y la provisión conjunta de cimentación/movimiento de tierras deben revisarse frente a la obra gris/proyecto ya incluido para evitar duplicidades; no se eliminan capítulos completos sin confirmar cobertura. Los rótulos de porches de algunas plantas difieren de las superficies comerciales de la web: usar el plano como distribución publicada, pendiente de cuadro contractual de superficies. En esta talla, el plano rotula 19,77 m² de porche y el configurador 19,91 m².",
         "coveredChapters": [],
-        "confidence": "precio web desde; IVA pendiente",
+        "confidence": "Talla y nueve combinaciones contrastadas en el configurador; plano publicado para esa talla. Superficies contractuales por confirmar.",
         "fit": "objetivo",
         "reviewedAt": "2026-12-23",
         "webStatus": "verificado",
         "image": "assets/models/findnido-canario-2hab-palilleria-cover.jpeg",
-        "plan": "assets/models/resources/findnido-canario-plano-1.jpg",
-        "planLabel": "Plano oficial 2H · referencia base",
+        "plan": "assets/models/resources/findnido-canario-s-plan.svg",
+        "planLabel": "Plano publicado Canario S · 2 dormitorios",
         "resources": [
           {
-            "label": "Canario · Planta Baja. Usos y Superficies 3H · A07 · referencia base",
-            "url": "assets/models/resources/findnido-canario-plano-2.jpg"
+            "label": "Configurar cocinas, baños y extras en FindNido",
+            "url": "https://findnido.com/configurator/canario"
+          }
+        ],
+        "areaLabel": "110.2 m² construidos + 19.91 m² de porches (superficies comerciales); 1 planta, 2 dormitorios y 1 baño",
+        "configurationOptions": [
+          {
+            "id": "steel-base",
+            "label": "Steel frame · sin revestimiento",
+            "price": 230065
           },
           {
-            "label": "Canario · Planta Baja. Usos y Superficies 4H · A13 · referencia base",
-            "url": "assets/models/resources/findnido-canario-plano-3.jpg"
+            "id": "steel-palilleria",
+            "label": "Steel frame · palillería",
+            "price": 238550
+          },
+          {
+            "id": "steel-ceramica",
+            "label": "Steel frame · cerámica",
+            "price": 236126
+          },
+          {
+            "id": "wood-base",
+            "label": "Madera · sin revestimiento",
+            "price": 247338
+          },
+          {
+            "id": "wood-palilleria",
+            "label": "Madera · palillería",
+            "price": 255824
+          },
+          {
+            "id": "wood-ceramica",
+            "label": "Madera · cerámica",
+            "price": 253399
+          },
+          {
+            "id": "concrete-base",
+            "label": "Hormigón · sin revestimiento",
+            "price": 264612
+          },
+          {
+            "id": "concrete-palilleria",
+            "label": "Hormigón · palillería",
+            "price": 273098
+          },
+          {
+            "id": "concrete-ceramica",
+            "label": "Hormigón · cerámica",
+            "price": 270673
           }
-        ]
+        ],
+        "sourceUrl": "https://findnido.com/configurator/canario",
+        "imageCaption": "Imagen publicada para la familia Canario; el plano corresponde a la talla indicada. La imagen puede mostrar acabados y extras no incluidos."
+      },
+      {
+        "id": "findnido-canario-m",
+        "provider": "FindNido",
+        "model": "Canario M · 3 dormitorios",
+        "area": 161.0,
+        "price": 318902,
+        "vatIncluded": true,
+        "priceLabel": "Desde 318,902 EUR · IVA incluido · acero y sin revestimiento · media nacional",
+        "url": "https://findnido.com/catalogo/canario",
+        "included": "Referencia del configurador: vivienda, ventilación doble flujo, obra gris, proyecto técnico e IVA, con descuento online. Base sin cocina y con acabados de baño incluidos.",
+        "excluded": "Terreno, cocina, extras y acabados exteriores adicionales. Confirmar obra civil concreta, movimiento de tierras, acometidas, licencias y alcance contractual para Layos.",
+        "notes": "Precios observados el 23/12/2026, sin provincia elegida (media nacional), con campaña online anunciada hasta el 31/12/2026; no son presupuesto para Toledo. Estructuras: steel frame, madera y hormigón. Revestimientos: sin revestimiento, palillería y cerámica. Cocinas: sin cocina (base), Grafito, Perla o Verde Oscuro; el fabricante muestra +15.000 EUR para cada cocina equipada, antes del recálculo final de impuestos/descuentos. Baños: Beige, Grafito, Gris o Perla, elegibles por baño e incluidos. Extras opcionales: radiante/refrescante, domótica, aire acondicionado, pérgola, piscina, FV 8 kW, pavimentos, vallado y puertas. El precio aquí no incorpora esos extras ni la cocina. Se utiliza el programa de cada talla del configurador; la descripción comercial general puede contener datos de otras versiones. La partida comparativa técnica y la provisión conjunta de cimentación/movimiento de tierras deben revisarse frente a la obra gris/proyecto ya incluido para evitar duplicidades; no se eliminan capítulos completos sin confirmar cobertura. Los rótulos de porches de algunas plantas difieren de las superficies comerciales de la web: usar el plano como distribución publicada, pendiente de cuadro contractual de superficies.",
+        "coveredChapters": [],
+        "confidence": "Talla y nueve combinaciones contrastadas en el configurador; plano publicado para esa talla. Superficies contractuales por confirmar.",
+        "fit": "objetivo",
+        "reviewedAt": "2026-12-23",
+        "webStatus": "verificado",
+        "image": "assets/models/findnido-canario-2hab-palilleria-cover.jpeg",
+        "plan": "assets/models/resources/findnido-canario-m-plan.svg",
+        "planLabel": "Plano publicado Canario M · 3 dormitorios",
+        "resources": [
+          {
+            "label": "Configurar cocinas, baños y extras en FindNido",
+            "url": "https://findnido.com/configurator/canario"
+          }
+        ],
+        "areaLabel": "161 m² construidos + 21.8 m² de porches (superficies comerciales); 1 planta, 3 dormitorios y 2 baños",
+        "configurationOptions": [
+          {
+            "id": "steel-base",
+            "label": "Steel frame · sin revestimiento",
+            "price": 318902
+          },
+          {
+            "id": "steel-palilleria",
+            "label": "Steel frame · palillería",
+            "price": 331299
+          },
+          {
+            "id": "steel-ceramica",
+            "label": "Steel frame · cerámica",
+            "price": 327757
+          },
+          {
+            "id": "wood-base",
+            "label": "Madera · sin revestimiento",
+            "price": 344139
+          },
+          {
+            "id": "wood-palilleria",
+            "label": "Madera · palillería",
+            "price": 356536
+          },
+          {
+            "id": "wood-ceramica",
+            "label": "Madera · cerámica",
+            "price": 352994
+          },
+          {
+            "id": "concrete-base",
+            "label": "Hormigón · sin revestimiento",
+            "price": 369375
+          },
+          {
+            "id": "concrete-palilleria",
+            "label": "Hormigón · palillería",
+            "price": 381772
+          },
+          {
+            "id": "concrete-ceramica",
+            "label": "Hormigón · cerámica",
+            "price": 378230
+          }
+        ],
+        "sourceUrl": "https://findnido.com/configurator/canario",
+        "imageCaption": "Imagen publicada para la familia Canario; el plano corresponde a la talla indicada. La imagen puede mostrar acabados y extras no incluidos."
+      },
+      {
+        "id": "findnido-canario-l",
+        "provider": "FindNido",
+        "model": "Canario L · 4 dormitorios",
+        "area": 202.55,
+        "price": 391639,
+        "vatIncluded": true,
+        "priceLabel": "Desde 391,639 EUR · IVA incluido · acero y sin revestimiento · media nacional",
+        "url": "https://findnido.com/catalogo/canario",
+        "included": "Referencia del configurador: vivienda, ventilación doble flujo, obra gris, proyecto técnico e IVA, con descuento online. Base sin cocina y con acabados de baño incluidos.",
+        "excluded": "Terreno, cocina, extras y acabados exteriores adicionales. Confirmar obra civil concreta, movimiento de tierras, acometidas, licencias y alcance contractual para Layos.",
+        "notes": "Precios observados el 23/12/2026, sin provincia elegida (media nacional), con campaña online anunciada hasta el 31/12/2026; no son presupuesto para Toledo. Estructuras: steel frame, madera y hormigón. Revestimientos: sin revestimiento, palillería y cerámica. Cocinas: sin cocina (base), Grafito, Perla o Verde Oscuro; el fabricante muestra +15.000 EUR para cada cocina equipada, antes del recálculo final de impuestos/descuentos. Baños: Beige, Grafito, Gris o Perla, elegibles por baño e incluidos. Extras opcionales: radiante/refrescante, domótica, aire acondicionado, pérgola, piscina, FV 8 kW, pavimentos, vallado y puertas. El precio aquí no incorpora esos extras ni la cocina. Se utiliza el programa de cada talla del configurador; la descripción comercial general puede contener datos de otras versiones. La partida comparativa técnica y la provisión conjunta de cimentación/movimiento de tierras deben revisarse frente a la obra gris/proyecto ya incluido para evitar duplicidades; no se eliminan capítulos completos sin confirmar cobertura. Los rótulos de porches de algunas plantas difieren de las superficies comerciales de la web: usar el plano como distribución publicada, pendiente de cuadro contractual de superficies.",
+        "coveredChapters": [],
+        "confidence": "Talla y nueve combinaciones contrastadas en el configurador; plano publicado para esa talla. Superficies contractuales por confirmar.",
+        "fit": "objetivo",
+        "reviewedAt": "2026-12-23",
+        "webStatus": "verificado",
+        "image": "assets/models/findnido-canario-2hab-palilleria-cover.jpeg",
+        "plan": "assets/models/resources/findnido-canario-l-plan.svg",
+        "planLabel": "Plano publicado Canario L · 4 dormitorios",
+        "resources": [
+          {
+            "label": "Configurar cocinas, baños y extras en FindNido",
+            "url": "https://findnido.com/configurator/canario"
+          }
+        ],
+        "areaLabel": "202.55 m² construidos + 23.42 m² de porches (superficies comerciales); 1 planta, 4 dormitorios y 3 baños",
+        "configurationOptions": [
+          {
+            "id": "steel-base",
+            "label": "Steel frame · sin revestimiento",
+            "price": 391639
+          },
+          {
+            "id": "steel-palilleria",
+            "label": "Steel frame · palillería",
+            "price": 407236
+          },
+          {
+            "id": "steel-ceramica",
+            "label": "Steel frame · cerámica",
+            "price": 402779
+          },
+          {
+            "id": "wood-base",
+            "label": "Madera · sin revestimiento",
+            "price": 423389
+          },
+          {
+            "id": "wood-palilleria",
+            "label": "Madera · palillería",
+            "price": 438985
+          },
+          {
+            "id": "wood-ceramica",
+            "label": "Madera · cerámica",
+            "price": 434529
+          },
+          {
+            "id": "concrete-base",
+            "label": "Hormigón · sin revestimiento",
+            "price": 455139
+          },
+          {
+            "id": "concrete-palilleria",
+            "label": "Hormigón · palillería",
+            "price": 470735
+          },
+          {
+            "id": "concrete-ceramica",
+            "label": "Hormigón · cerámica",
+            "price": 466279
+          }
+        ],
+        "sourceUrl": "https://findnido.com/configurator/canario",
+        "imageCaption": "Imagen publicada para la familia Canario; el plano corresponde a la talla indicada. La imagen puede mostrar acabados y extras no incluidos."
       },
       {
         "id": "vme-142",

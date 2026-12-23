@@ -103,6 +103,29 @@ test('Cisne: tallas y 27 precios verificados; configuración persistente y presu
   assert.equal(run('simulationSelection().house.price'),251787);
 });
 
+test('Canario y Gavilán: tallas actuales, 54 combinaciones y Canario sin duplicar IVA', () => {
+  const run = app();
+  const cases=[
+    ['findnido-canario-standard',110.2,230065],['findnido-canario-m',161,318902],['findnido-canario-l',202.55,391639],
+    ['findnido-gavilan-127',126.58,259553],['findnido-gavilan-m',141.83,284260],['findnido-gavilan-l',196.69,386511]
+  ];
+  for (const [id,area,price] of cases) {
+    const model=JSON.parse(run(`JSON.stringify(houseCatalog().find(m=>m.id==="${id}"))`));
+    assert.equal(model.area,area); assert.equal(model.price,price);
+    assert.equal(model.configurationOptions.length,9);
+    assert.equal(new Set(model.configurationOptions.map(o=>o.id)).size,9);
+    assert.ok(model.plan && fs.existsSync(path.join(root,model.plan)));
+    assert.equal(run(`housePriceWithVat(houseCatalog().find(m=>m.id==="${id}"))`),price);
+  }
+  assert.ok(run('houseCatalog().filter(m=>m.id.startsWith("findnido-") && m.configurationOptions).every(m=>m.configurationOptions.every(o=>Number.isFinite(projectBudget(DATA.parcels[0],{...m,price:o.price}).total)))'));
+  run('localStorage.setItem(simStorageKey("house"),"findnido-canario-l");localStorage.setItem(simStorageKey("configuration:findnido-canario-l"),"concrete-palilleria")');
+  assert.equal(run('simulationSelection().house.price'),470735);
+  run('localStorage.setItem(simStorageKey("house"),"findnido-gavilan-l");localStorage.setItem(simStorageKey("configuration:findnido-gavilan-l"),"concrete-palilleria")');
+  assert.equal(run('simulationSelection().house.price'),463319);
+  assert.equal(run('houseCatalog().find(m=>m.id==="findnido-canario-2hab-palilleria").price'),351220);
+  assert.equal(run('houseCatalog().find(m=>m.id==="findnido-gavilan-2hab-palilleria").price'),384830);
+});
+
 test('el cálculo municipal utiliza el suelo y el tipo editados', () => {
   const run = app();
   run('localStorage.setItem(incomeStorageKey(DATA.incomeAssets[0].id, "cadastralLandValue"), "0")');
