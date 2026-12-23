@@ -2005,8 +2005,24 @@
           "climate"
         ],
         "imageSource": "https://irp.cdn-website.com/052ea51c/dms3rep/multi/opt/125-doble-altura-casa-prefabricada-modular-743c3a34-2880w.jpg",
-        "reviewedAt": "2026-12-22",
-        "image": "assets/models/casas-cube-125.jpg"
+        "reviewedAt": "2026-12-23",
+        "image": "assets/models/casas-cube-125.jpg",
+        "plan": "assets/models/resources/casas-cube-125-plan.pdf",
+        "planLabel": "Plano oficial publicado",
+        "resources": [
+          {
+            "label": "Plano 3 dormitorios; dos plantas; imagen web",
+            "url": "assets/models/resources/casas-cube-125-cube125-3d.png"
+          },
+          {
+            "label": "Plano 4 dormitorios; dos plantas",
+            "url": "assets/models/resources/casas-cube-125-cube125-4d.pdf"
+          },
+          {
+            "label": "Plano 4 dormitorios; dos plantas; imagen web",
+            "url": "assets/models/resources/casas-cube-125-cube125-4d.png"
+          }
+        ]
       },
       {
         "id": "casas-cube-150",
@@ -2060,14 +2076,15 @@
         "priceLabel": "Desde 251.787 EUR · IVA incluido",
         "url": "https://findnido.com/catalogo/cisne",
         "fit": "premium-controlado",
-        "confidence": "media",
+        "confidence": "ficha y plano publicados discrepantes; confirmar versión",
         "included": "Modelo Cisne de 108,47 m² y dos dormitorios. Precio de partida de vivienda sobre rasante con IVA.",
         "excluded": "Terreno, obra civil, cimentación, acometidas, saneamiento, piscina y mobiliario aparte. Validar extras de configuración.",
-        "notes": "Más caro pero potencialmente menos sorpresas si el alcance se confirma cerrado.",
+        "notes": "Más caro pero potencialmente menos sorpresas si el alcance se confirma cerrado. Plano correcto pendiente: el fabricante publica una planta de 4 dormitorios y 135,87 m² útiles que no corresponde a esta ficha de 2 dormitorios y 108,47 m².",
         "coveredChapters": [],
         "imageSource": "https://oovsenoqllohheqlhuqq.supabase.co/storage/v1/object/public/houses/cisne/default/MAIN_MIN/1787934551621_qprw8j.webp",
         "reviewedAt": "2026-12-22",
-        "image": "assets/models/findnido-cisne.jpg"
+        "image": "assets/models/findnido-cisne.jpg",
+        "webStatus": "pendiente"
       },
       {
         "id": "findnido-gavilan-127",
@@ -2075,6 +2092,14 @@
           {
             "label": "Otra vista",
             "url": "assets/models/resources/findnido-gavilan-127-1.jpeg"
+          },
+          {
+            "label": "Gavilán · Planta Baja. Usos y Superficies 3H · A07 · referencia base",
+            "url": "assets/models/resources/findnido-gavilan-plano-2.jpg"
+          },
+          {
+            "label": "Gavilán · Planta Baja. Usos y Superficies 4H · A13 · referencia base",
+            "url": "assets/models/resources/findnido-gavilan-plano-3.jpg"
           }
         ],
         "provider": "FindNido",
@@ -2088,11 +2113,13 @@
         "confidence": "media",
         "included": "Modelo Gavilán de 126,58 m². Precio de partida de vivienda sobre rasante con IVA.",
         "excluded": "Terreno y obra civil aparte; confirmar cimentación, acometidas, saneamiento, piscina, mobiliario y extras.",
-        "notes": "Referencia útil para comparar coste real llave en mano.",
+        "notes": "Referencia útil para comparar coste real llave en mano. Planta oficial rotulada GAVILÁN 2H. Porches en plano: 7,75 + 26,87 = 34,62 m²; cuadro web: 21,34 m². No se acredita correspondencia exacta de superficies con 126,58 m² construidos.",
         "coveredChapters": [],
         "imageSource": "https://oovsenoqllohheqlhuqq.supabase.co/storage/v1/object/public/houses/gavilan/default/MAIN_MIN/1787912323932_5hrwth.webp",
-        "reviewedAt": "2026-12-22",
-        "image": "assets/models/findnido-gavilan-127.jpg"
+        "reviewedAt": "2026-12-23",
+        "image": "assets/models/findnido-gavilan-127.jpg",
+        "plan": "assets/models/resources/findnido-gavilan-plano-1.jpg",
+        "planLabel": "Plano oficial 2H · referencia base"
       },
       {
         "id": "tini-tcs701",
@@ -2196,31 +2223,11 @@
         "notes": "La web publica una base distinta de los 123.284,12 EUR de la referencia anterior; pedir oferta comparable por capítulos.",
         "coveredChapters": [],
         "imageSource": "https://viviendasvme.es/wp-content/uploads/2024/05/Casa-prefabricada-moderna-VME-modelo-10837m.jpg",
-        "reviewedAt": "2026-12-22",
-        "image": "assets/models/vme-108.jpg"
-      },
-      {
-        "id": "modularhome-mh90",
-        "provider": "Modular Home",
-        "model": "MH 90 Prime",
-        "area": 90,
-        "price": 169065,
-        "vatIncluded": false,
-        "priceLabel": "169.065 EUR + IVA · referencia Prime archivada",
-        "url": "https://modularhome.es/viviendas-prefabricadas/casa-mh-90-diseno/",
-        "fit": "compacta",
-        "confidence": "presupuesto anterior",
-        "included": "Vivienda y paquete técnico mínimo según referencia previa.",
-        "excluded": "Cocina, exteriores, licencias, acometidas y personalizaciones.",
-        "notes": "La URL MH90 presenta MH105 Diseño, con superficies contradictorias. Sustitución y precio actual pendientes de verificar. Se conserva el presupuesto histórico de MH90 Prime.",
-        "coveredChapters": [
-          "technical"
-        ],
-        "imageSource": "https://modularhome.es/wp-content/uploads/2025/10/02_Casa-Prefabricada-M90-Diseno_Modular-Home-800x600.webp",
-        "reviewedAt": "2026-12-22",
-        "image": "assets/models/modularhome-mh90.jpg",
-        "webStatus": "pendiente",
-        "webLabel": "Página actual MH105 · equivalencia pendiente"
+        "reviewedAt": "2026-12-23",
+        "image": "assets/models/vme-108.jpg",
+        "plan": "assets/models/resources/vme-108-plan.png",
+        "planLabel": "Plano oficial publicado",
+        "areaLabel": "85,50 m² de vivienda + 22,87 m² de terraza/porche; total comercial 108,37 m²"
       },
       {
         "id": "emsamble-120",
@@ -2256,11 +2263,13 @@
         "confidence": "pendiente",
         "included": "Modelo Alaior: 149,80 m² construidos y 126,96 m² útiles. Sistema de paneles P3; sin precio publicado.",
         "excluded": "Precio y alcance completo pendientes.",
-        "notes": "Pedir propuesta de suministro y construcción para la parcela; superficie confirmada en la ficha oficial.",
+        "notes": "Pedir propuesta de suministro y construcción para la parcela; superficie confirmada en la ficha oficial. Plano enlazado desde la ficha oficial de Alaior; el título interno del adjunto WordPress es inconsistente. Superficies publicadas: 149,80 m² construidos y 126,96 m² útiles.",
         "coveredChapters": [],
         "imageSource": "https://www.cidark.com/wp-content/uploads/2021/01/M-Alaior-1024x549.jpg.pagespeed.ce.MTbAPelW1e.jpg",
-        "reviewedAt": "2026-12-22",
-        "image": "assets/models/cidark-alaior-cover.png"
+        "reviewedAt": "2026-12-23",
+        "image": "assets/models/cidark-alaior-cover.png",
+        "plan": "assets/models/resources/cidark-alaior-plan.jpg",
+        "planLabel": "Plano oficial publicado"
       },
       {
         "id": "findnido-cisne-config-108",
@@ -2272,10 +2281,10 @@
         "priceLabel": "373.255 EUR · configuración archivada, no tarifa actual",
         "url": "https://findnido.com/catalogo/cisne",
         "fit": "premium-controlado",
-        "confidence": "presupuesto anterior",
+        "confidence": "ficha y plano publicados discrepantes; confirmar versión",
         "included": "Configuración guardada: 2 hab/2 baños, porches 38,73 m2, cocina, baños, pavimento, vallado, puertas, doble flujo, suelo radiante/refrescante, domótica, aire acondicionado, FV 8 kW, obra gris, seguridad, estudios técnicos, IVA y proyecto técnico.",
         "excluded": "Terreno aparte; confirmar acometidas reales, tasas municipales, licencia, geotécnico/topográfico si no quedan totalmente incluidos y coste final tras proyecto.",
-        "notes": "Configuración guardada del proyecto. La web actual confirma el modelo, pero no permite acreditar ese precio para hormigón + palillería. Pedir actualización del presupuesto.",
+        "notes": "Configuración guardada del proyecto. La web actual confirma el modelo, pero no permite acreditar ese precio para hormigón + palillería. Pedir actualización del presupuesto. Plano correcto pendiente: el fabricante publica una planta de 4 dormitorios y 135,87 m² útiles que no corresponde a esta ficha de 2 dormitorios y 108,47 m².",
         "coveredChapters": [
           "foundation",
           "climate",
@@ -2288,7 +2297,8 @@
           "paving"
         ],
         "reviewedAt": "2026-12-22",
-        "image": "assets/models/findnido-cisne-config-108.jpg"
+        "image": "assets/models/findnido-cisne-config-108.jpg",
+        "webStatus": "pendiente"
       },
       {
         "id": "resan-z2",
@@ -3267,7 +3277,7 @@
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "areaLabel": "50 m² de vivienda. 22 m² de porche; URL conserva nombre antiguo",
-        "imageCaption": "Exterior publicado por Modular Home en la ficha de MH 73 Diseño; confirmar acabados y versión contratada.",
+        "imageCaption": "Imagen de referencia de la serie MH. La distribución y la superficie son las del plano de esta ficha.",
         "image": "assets/models/resources/modular-home-mh-73-diseno-official-1.jpg",
         "plan": "assets/models/resources/modular-home-mh-73-diseno-plan.webp",
         "resources": [
@@ -3320,7 +3330,7 @@
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "areaLabel": "80 m² de vivienda. URL conserva nombre antiguo",
-        "imageCaption": "Exterior publicado por Modular Home en la ficha de MH 105 Diseño; confirmar acabados y versión contratada.",
+        "imageCaption": "Imagen de referencia de la serie MH. La distribución y la superficie son las del plano de esta ficha.",
         "image": "assets/models/resources/modular-home-mh-105-diseno-official-1.png",
         "plan": "assets/models/resources/modular-home-mh-105-diseno-plan.webp",
         "resources": [
@@ -3355,6 +3365,10 @@
           {
             "label": "Tarifa histórica · 2025",
             "url": "assets/models/resources/modular-home-tarifa-historica-2025.pdf"
+          },
+          {
+            "label": "Ficha oficial actualizada · diciembre 2026",
+            "url": "assets/models/resources/modular-home-mh-105-diseno-ficha-20261223.pdf"
           }
         ],
         "imageSource": "https://modularhome.es/wp-content/uploads/2023/07/Vista-delantera-perspectiva-derecha-MH-90-1024x576.png"
@@ -3377,7 +3391,7 @@
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "areaLabel": "117 m² de vivienda. Porche sin desglose en descripción; URL conserva nombre antiguo",
-        "imageCaption": "Exterior publicado por Modular Home en la ficha de MH 117 Diseño; confirmar acabados y versión contratada.",
+        "imageCaption": "Imagen de referencia de la serie MH. La distribución y la superficie son las del plano de esta ficha.",
         "image": "assets/models/resources/modular-home-mh-117-diseno-official-1.png",
         "resources": [
           {
@@ -3411,6 +3425,10 @@
           {
             "label": "Tarifa histórica · 2025",
             "url": "assets/models/resources/modular-home-tarifa-historica-2025.pdf"
+          },
+          {
+            "label": "Ficha oficial actualizada · diciembre 2026",
+            "url": "assets/models/resources/modular-home-mh-117-diseno-ficha-20261223.pdf"
           }
         ],
         "imageSource": "https://modularhome.es/wp-content/uploads/2023/07/Vista-delantera-perspectiva-derecha-MH-100-1024x576.png",
@@ -3434,7 +3452,7 @@
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "areaLabel": "100 m² de vivienda. 30 m² de porche adicional; URL conserva nombre antiguo",
-        "imageCaption": "Exterior representativo de la familia MH Diseño de Modular Home; no acredita la distribución ni las dimensiones de esta variante.",
+        "imageCaption": "Imagen de referencia de la serie MH. La distribución y la superficie son las del plano de esta ficha.",
         "image": "assets/models/resources/modular-home-mh-130-diseno-official-1.png",
         "plan": "assets/models/resources/modular-home-mh-130-diseno-plan.webp",
         "resources": [
@@ -3465,6 +3483,10 @@
           {
             "label": "Tarifa histórica · 2025",
             "url": "assets/models/resources/modular-home-tarifa-historica-2025.pdf"
+          },
+          {
+            "label": "Ficha oficial actualizada · diciembre 2026",
+            "url": "assets/models/resources/modular-home-mh-130-diseno-ficha-20261223.pdf"
           }
         ],
         "imageSource": "https://modularhome.es/wp-content/uploads/2023/07/Vista-delantera-perspectiva-izquierda-MH-120-1024x576.png"
@@ -3487,7 +3509,7 @@
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "areaLabel": "110 m² de vivienda. URL conserva nombre antiguo",
-        "imageCaption": "Exterior representativo de la familia MH Diseño de Modular Home; no acredita la distribución ni las dimensiones de esta variante.",
+        "imageCaption": "Imagen de referencia de la serie MH. La distribución y la superficie son las del plano de esta ficha.",
         "image": "assets/models/resources/modular-home-mh-137-diseno-official-1.png",
         "resources": [
           {
@@ -3521,6 +3543,10 @@
           {
             "label": "Tarifa histórica · 2025",
             "url": "assets/models/resources/modular-home-tarifa-historica-2025.pdf"
+          },
+          {
+            "label": "Ficha oficial actualizada · diciembre 2026",
+            "url": "assets/models/resources/modular-home-mh-137-diseno-ficha-20261223.pdf"
           }
         ],
         "imageSource": "https://modularhome.es/wp-content/uploads/2023/07/Vista-delantera-perspectiva-izquierda-MH-120-1024x576.png",
@@ -3544,7 +3570,7 @@
         "reviewedAt": "2026-12-22",
         "webStatus": "verificado",
         "areaLabel": "147 m² de vivienda. Título HTML/local dice MH137; encabezado y descripción MH147. Plano enumera porche 27 m²; confirmar cómputo de los 147 m².",
-        "imageCaption": "Exterior representativo de la familia MH Diseño de Modular Home; no acredita la distribución ni las dimensiones de esta variante.",
+        "imageCaption": "Imagen de referencia de la serie MH. La distribución y la superficie son las del plano de esta ficha.",
         "image": "assets/models/resources/modular-home-mh-147-diseno-official-1.png",
         "plan": "assets/models/resources/modular-home-mh-147-diseno-plan.webp",
         "resources": [
@@ -3575,6 +3601,10 @@
           {
             "label": "Tarifa histórica · 2025",
             "url": "assets/models/resources/modular-home-tarifa-historica-2025.pdf"
+          },
+          {
+            "label": "Ficha oficial actualizada · diciembre 2026",
+            "url": "assets/models/resources/modular-home-mh-147-diseno-ficha-20261223.pdf"
           }
         ],
         "imageSource": "https://modularhome.es/wp-content/uploads/2023/07/Vista-delantera-perspectiva-izquierda-MH-120-1024x576.png"
@@ -3703,7 +3733,7 @@
         "url": "https://findnido.com/catalogo/canario",
         "included": "Precio base configurado: 273584 € Obra gris: 22040 €; exteriores: 1195 € Seguridad y salud 8.000 €; estudios 1.400 € Proyecto: anteproyecto 3.630 €, básico 4.840 €, ejecución 6.050 €",
         "excluded": "Terreno; alcance adicional no documentado en el resumen personal",
-        "notes": "Configuración local guardada del proyecto; no equivale al precio desde del catálogo actual. El total incluye IVA declarado y proyecto. Confirmar obra civil y alcance exacto antes de contratar.",
+        "notes": "Configuración local guardada del proyecto; no equivale al precio desde del catálogo actual. El total incluye IVA declarado y proyecto. Confirmar obra civil y alcance exacto antes de contratar. Planta oficial rotulada CANARIO 2H. Porche en plano: 19,77 m²; cuadro web: 19,91 m². No se acredita correspondencia exacta de superficies con 110,2 m² construidos. Es referencia base del catálogo: no acredita la configuración personal archivada, estructura, palillería, extras ni revisión contractual. Las rutas públicas /configurator/ solo entregan carcasa HTML sin proyecto personal identificable.",
         "coveredChapters": [
           "studies",
           "technical",
@@ -3711,13 +3741,25 @@
         ],
         "confidence": "configuración guardada; precio por actualizar",
         "fit": "objetivo",
-        "reviewedAt": "2026-12-22",
+        "reviewedAt": "2026-12-23",
         "webStatus": "verificado",
         "image": "assets/models/findnido-canario-2hab-palilleria-cover.jpeg",
         "resources": [
           {
             "label": "Resumen de presupuesto · archivado",
             "url": "assets/models/resources/findnido-canario-2hab-palilleria-budget-summary.html"
+          },
+          {
+            "label": "Plano del modelo base · configuración por confirmar",
+            "url": "assets/models/resources/findnido-canario-plano-1.jpg"
+          },
+          {
+            "label": "Canario · Planta Baja. Usos y Superficies 3H · A07 · referencia base",
+            "url": "assets/models/resources/findnido-canario-plano-2.jpg"
+          },
+          {
+            "label": "Canario · Planta Baja. Usos y Superficies 4H · A13 · referencia base",
+            "url": "assets/models/resources/findnido-canario-plano-3.jpg"
           }
         ]
       },
@@ -3732,7 +3774,7 @@
         "url": "https://findnido.com/catalogo/gavilan",
         "included": "Precio base configurado: 300777 € Obra gris: 25316 €; exteriores: 1280 € Seguridad y salud 8.000 €; estudios 1.400 € Proyecto: anteproyecto 3.630 €, básico 4.840 €, ejecución 6.050 €",
         "excluded": "Terreno; alcance adicional no documentado en el resumen personal",
-        "notes": "Configuración local guardada del proyecto; no equivale al precio desde del catálogo actual. El total incluye IVA declarado y proyecto. Confirmar obra civil y alcance exacto antes de contratar.",
+        "notes": "Configuración local guardada del proyecto; no equivale al precio desde del catálogo actual. El total incluye IVA declarado y proyecto. Confirmar obra civil y alcance exacto antes de contratar. Planta oficial rotulada GAVILÁN 2H. Porches en plano: 7,75 + 26,87 = 34,62 m²; cuadro web: 21,34 m². No se acredita correspondencia exacta de superficies con 126,58 m² construidos. Es referencia base del catálogo: no acredita la configuración personal archivada, estructura, palillería, extras ni revisión contractual. Las rutas públicas /configurator/ solo entregan carcasa HTML sin proyecto personal identificable.",
         "coveredChapters": [
           "studies",
           "technical",
@@ -3740,13 +3782,25 @@
         ],
         "confidence": "configuración guardada; precio por actualizar",
         "fit": "objetivo",
-        "reviewedAt": "2026-12-22",
+        "reviewedAt": "2026-12-23",
         "webStatus": "verificado",
         "image": "assets/models/findnido-gavilan-2hab-palilleria-cover.jpeg",
         "resources": [
           {
             "label": "Resumen de presupuesto · archivado",
             "url": "assets/models/resources/findnido-gavilan-2hab-palilleria-budget-summary.html"
+          },
+          {
+            "label": "Plano del modelo base · configuración por confirmar",
+            "url": "assets/models/resources/findnido-gavilan-plano-1.jpg"
+          },
+          {
+            "label": "Gavilán · Planta Baja. Usos y Superficies 3H · A07 · referencia base",
+            "url": "assets/models/resources/findnido-gavilan-plano-2.jpg"
+          },
+          {
+            "label": "Gavilán · Planta Baja. Usos y Superficies 4H · A13 · referencia base",
+            "url": "assets/models/resources/findnido-gavilan-plano-3.jpg"
           }
         ]
       },
@@ -3761,13 +3815,25 @@
         "url": "https://findnido.com/catalogo/canario",
         "included": "Modelo configurable de dos dormitorios y un baño; estructura seleccionable. Superficie del cuadro técnico: 110,2 m².",
         "excluded": "Terreno y obra civil aparte. Confirmar IVA, cimentación, transporte, montaje, tasas y proyecto.",
-        "notes": "Precio desde de la ficha actual. El texto general menciona 167 m², pero el cuadro técnico indica 110,2 m²: confirmar superficies contractuales. No corresponde a la configuración personal con palillería.",
+        "notes": "Precio desde de la ficha actual. El texto general menciona 167 m², pero el cuadro técnico indica 110,2 m²: confirmar superficies contractuales. No corresponde a la configuración personal con palillería. Planta oficial rotulada CANARIO 2H. Porche en plano: 19,77 m²; cuadro web: 19,91 m². No se acredita correspondencia exacta de superficies con 110,2 m² construidos.",
         "coveredChapters": [],
         "confidence": "precio web desde; IVA pendiente",
         "fit": "objetivo",
-        "reviewedAt": "2026-12-22",
+        "reviewedAt": "2026-12-23",
         "webStatus": "verificado",
-        "image": "assets/models/findnido-canario-2hab-palilleria-cover.jpeg"
+        "image": "assets/models/findnido-canario-2hab-palilleria-cover.jpeg",
+        "plan": "assets/models/resources/findnido-canario-plano-1.jpg",
+        "planLabel": "Plano oficial 2H · referencia base",
+        "resources": [
+          {
+            "label": "Canario · Planta Baja. Usos y Superficies 3H · A07 · referencia base",
+            "url": "assets/models/resources/findnido-canario-plano-2.jpg"
+          },
+          {
+            "label": "Canario · Planta Baja. Usos y Superficies 4H · A13 · referencia base",
+            "url": "assets/models/resources/findnido-canario-plano-3.jpg"
+          }
+        ]
       },
       {
         "id": "vme-142",
@@ -3874,6 +3940,190 @@
         "image": "assets/models/casas-cube-250-cover.png",
         "areaLabel": "250 m² comerciales; plano: 263,92 m² construidos y 239,19 m² útiles.",
         "resources": []
+      },
+      {
+        "id": "modular-home-i-home-105",
+        "provider": "Modular Home",
+        "model": "I-Home 105",
+        "area": 84,
+        "areaLabel": "84 m² de vivienda publicados; nominal 105; pérgola 18,84 m² según tabla",
+        "price": 178500,
+        "vatIncluded": null,
+        "url": "https://modularhome.es/viviendas-prefabricadas/casa-i-home-105/",
+        "confidence": "PDF local y web oficial actual coinciden; precio desde, IVA sin indicar",
+        "imageCaption": "Exterior publicado para I-Home 105; render ilustrativo, acabados y elementos exteriores sujetos a contrato.",
+        "reviewedAt": "2026-12-23",
+        "webStatus": "verificado",
+        "fit": "a contrastar",
+        "priceLabel": "Desde 178,500 EUR · casa terminada · IVA por confirmar",
+        "included": "Casa terminada Living: estructura, cimentación estándar, envolvente, instalaciones y acabados según comparación del fabricante; alcance contractual por confirmar.",
+        "excluded": "Transporte a valorar; impuestos, honorarios y gastos de parcela pendientes de presupuesto Cocina, piscina, jardín y adaptación específica del terreno por confirmar.",
+        "coveredChapters": [
+          "climate"
+        ],
+        "notes": "Superficie nominal comercial distinta de la superficie construida de vivienda. No usar la nominal para calcular €/m² construido. Pérgola: texto comercial redondea a 18 m²; tabla PDF/plano local dice 18,84 m²; etiquetas web dicen 18,78 m². Pendiente cuadro contractual. La suma vivienda + pérgola no reproduce exactamente el nombre nominal; no corregir mediante suposición. Doble altura es un atributo de espacio, no otra planta ni superficie que deba sumarse. Ignorados los contadores HTML estáticos de 1 m²/1 dormitorio: valores tomados de descripción, PDF y plano. La descripción dice superficie de 84 m² sin precisar explícitamente construida; se usa como superficie de vivienda publicada, pendiente confirmación de cómputo. Precio Essential desde 74000 EUR: estructura con alcance distinto; no se usa para comparar la casa terminada. IVA no confirmado; la app muestra la estimación fiscal marcada con asterisco. La partida conjunta de cimentación y movimiento de tierras se mantiene como provisión para adaptación de la parcela: debe ajustarse al presupuesto específico para evitar duplicar la cimentación estándar incluida.",
+        "image": "assets/models/resources/modular-home-i-home-105-cover.webp",
+        "plan": "assets/models/resources/modular-home-i-home-105-plan.png",
+        "resources": [
+          {
+            "label": "Ficha oficial guardada el 23/12/2026",
+            "url": "assets/models/resources/modular-home-i-home-105-resource-0.pdf"
+          },
+          {
+            "label": "interior: salón-comedor",
+            "url": "assets/models/resources/modular-home-i-home-105-resource-2.webp"
+          },
+          {
+            "label": "interior: dormitorio",
+            "url": "assets/models/resources/modular-home-i-home-105-resource-3.webp"
+          },
+          {
+            "label": "exterior: lateral",
+            "url": "assets/models/resources/modular-home-i-home-105-resource-4.webp"
+          }
+        ]
+      },
+      {
+        "id": "modular-home-i-home-125",
+        "provider": "Modular Home",
+        "model": "I-Home 125",
+        "area": 103,
+        "areaLabel": "103 m² de vivienda publicados; nominal 125; pérgola 18,84 m² según tabla",
+        "price": 212000,
+        "vatIncluded": null,
+        "url": "https://modularhome.es/viviendas-prefabricadas/casa-i-home-125/",
+        "confidence": "PDF local y web oficial actual coinciden; precio desde, IVA sin indicar",
+        "imageCaption": "Exterior publicado para I-Home 125; render ilustrativo, acabados y elementos exteriores sujetos a contrato.",
+        "reviewedAt": "2026-12-23",
+        "webStatus": "verificado",
+        "fit": "a contrastar",
+        "priceLabel": "Desde 212,000 EUR · casa terminada · IVA por confirmar",
+        "included": "Casa terminada Living: estructura, cimentación estándar, envolvente, instalaciones y acabados según comparación del fabricante; alcance contractual por confirmar.",
+        "excluded": "Transporte a valorar; impuestos, honorarios y gastos de parcela pendientes de presupuesto Cocina, piscina, jardín y adaptación específica del terreno por confirmar.",
+        "coveredChapters": [
+          "climate"
+        ],
+        "notes": "Superficie nominal comercial distinta de la superficie construida de vivienda. No usar la nominal para calcular €/m² construido. Pérgola: texto comercial redondea a 18 m²; tabla PDF/plano local dice 18,84 m²; etiquetas web dicen 18,78 m². Pendiente cuadro contractual. La suma vivienda + pérgola no reproduce exactamente el nombre nominal; no corregir mediante suposición. Doble altura es un atributo de espacio, no otra planta ni superficie que deba sumarse. Ignorados los contadores HTML estáticos de 1 m²/1 dormitorio: valores tomados de descripción, PDF y plano. Precio Essential desde 82000 EUR: estructura con alcance distinto; no se usa para comparar la casa terminada. IVA no confirmado; la app muestra la estimación fiscal marcada con asterisco. La partida conjunta de cimentación y movimiento de tierras se mantiene como provisión para adaptación de la parcela: debe ajustarse al presupuesto específico para evitar duplicar la cimentación estándar incluida.",
+        "image": "assets/models/resources/modular-home-i-home-125-cover.webp",
+        "plan": "assets/models/resources/modular-home-i-home-125-plan.png",
+        "resources": [
+          {
+            "label": "Ficha oficial guardada el 23/12/2026",
+            "url": "assets/models/resources/modular-home-i-home-125-resource-0.pdf"
+          },
+          {
+            "label": "interior: dormitorio secundario",
+            "url": "assets/models/resources/modular-home-i-home-125-resource-2.webp"
+          },
+          {
+            "label": "interior: dormitorio principal",
+            "url": "assets/models/resources/modular-home-i-home-125-resource-3.webp"
+          },
+          {
+            "label": "interior: cocina",
+            "url": "assets/models/resources/modular-home-i-home-125-resource-4.webp"
+          }
+        ]
+      },
+      {
+        "id": "modular-home-i-home-135",
+        "provider": "Modular Home",
+        "model": "I-Home 135",
+        "area": 117,
+        "areaLabel": "117 m² de vivienda publicados; nominal 135; pérgola 18,84 m² según tabla",
+        "price": 227000,
+        "vatIncluded": null,
+        "url": "https://modularhome.es/viviendas-prefabricadas/casa-i-home-135/",
+        "confidence": "PDF local y web oficial actual coinciden; precio desde, IVA sin indicar",
+        "imageCaption": "Exterior publicado para I-Home 135; render ilustrativo, acabados y elementos exteriores sujetos a contrato.",
+        "reviewedAt": "2026-12-23",
+        "webStatus": "verificado",
+        "fit": "a contrastar",
+        "priceLabel": "Desde 227,000 EUR · casa terminada · IVA por confirmar",
+        "included": "Casa terminada Living: estructura, cimentación estándar, envolvente, instalaciones y acabados según comparación del fabricante; alcance contractual por confirmar.",
+        "excluded": "Transporte a valorar; impuestos, honorarios y gastos de parcela pendientes de presupuesto Cocina, piscina, jardín y adaptación específica del terreno por confirmar.",
+        "coveredChapters": [
+          "climate"
+        ],
+        "notes": "Superficie nominal comercial distinta de la superficie construida de vivienda. No usar la nominal para calcular €/m² construido. Pérgola: texto comercial redondea a 18 m²; tabla PDF/plano local dice 18,84 m²; etiquetas web dicen 18,78 m². Pendiente cuadro contractual. La suma vivienda + pérgola no reproduce exactamente el nombre nominal; no corregir mediante suposición. Doble altura es un atributo de espacio, no otra planta ni superficie que deba sumarse. Ignorados los contadores HTML estáticos de 1 m²/1 dormitorio: valores tomados de descripción, PDF y plano. Precio Essential desde 82000 EUR: estructura con alcance distinto; no se usa para comparar la casa terminada. IVA no confirmado; la app muestra la estimación fiscal marcada con asterisco. La partida conjunta de cimentación y movimiento de tierras se mantiene como provisión para adaptación de la parcela: debe ajustarse al presupuesto específico para evitar duplicar la cimentación estándar incluida.",
+        "image": "assets/models/resources/modular-home-i-home-135-cover.webp",
+        "plan": "assets/models/resources/modular-home-i-home-135-plan.png",
+        "resources": [
+          {
+            "label": "Ficha oficial guardada el 23/12/2026",
+            "url": "assets/models/resources/modular-home-i-home-135-resource-0.pdf"
+          },
+          {
+            "label": "interior: baño",
+            "url": "assets/models/resources/modular-home-i-home-135-resource-2.webp"
+          },
+          {
+            "label": "interior: dormitorio",
+            "url": "assets/models/resources/modular-home-i-home-135-resource-3.webp"
+          },
+          {
+            "label": "interior: cocina",
+            "url": "assets/models/resources/modular-home-i-home-135-resource-4.webp"
+          },
+          {
+            "label": "exterior: vista aérea",
+            "url": "assets/models/resources/modular-home-i-home-135-resource-5.webp"
+          },
+          {
+            "label": "exterior: pérgola",
+            "url": "assets/models/resources/modular-home-i-home-135-resource-6.webp"
+          }
+        ]
+      },
+      {
+        "id": "modular-home-i-home-160",
+        "provider": "Modular Home",
+        "model": "I-Home 160",
+        "area": 139,
+        "areaLabel": "139 m² de vivienda publicados; nominal 160; pérgola 18,84 m² según tabla",
+        "price": 241000,
+        "vatIncluded": null,
+        "url": "https://modularhome.es/viviendas-prefabricadas/casa-i-home-160/",
+        "confidence": "PDF local y web oficial actual coinciden; precio desde, IVA sin indicar",
+        "imageCaption": "Exterior publicado para I-Home 160; render ilustrativo, acabados y elementos exteriores sujetos a contrato.",
+        "reviewedAt": "2026-12-23",
+        "webStatus": "verificado",
+        "fit": "a contrastar",
+        "priceLabel": "Desde 241,000 EUR · casa terminada · IVA por confirmar",
+        "included": "Casa terminada Living: estructura, cimentación estándar, envolvente, instalaciones y acabados según comparación del fabricante; alcance contractual por confirmar.",
+        "excluded": "Transporte a valorar; impuestos, honorarios y gastos de parcela pendientes de presupuesto Cocina, piscina, jardín y adaptación específica del terreno por confirmar.",
+        "coveredChapters": [
+          "climate"
+        ],
+        "notes": "Superficie nominal comercial distinta de la superficie construida de vivienda. No usar la nominal para calcular €/m² construido. Pérgola: texto comercial redondea a 18 m²; tabla PDF/plano local dice 18,84 m²; etiquetas web dicen 18,78 m². Pendiente cuadro contractual. La suma vivienda + pérgola no reproduce exactamente el nombre nominal; no corregir mediante suposición. Doble altura es un atributo de espacio, no otra planta ni superficie que deba sumarse. Ignorados los contadores HTML estáticos de 1 m²/1 dormitorio: valores tomados de descripción, PDF y plano. Salón: descripción/etiqueta web 48,71 m² frente a tabla técnica y plano local 48,37 m²; se conserva discrepancia. Recibidor descrito 16,01 m². Precio Essential desde 107000 EUR: estructura con alcance distinto; no se usa para comparar la casa terminada. IVA no confirmado; la app muestra la estimación fiscal marcada con asterisco. La partida conjunta de cimentación y movimiento de tierras se mantiene como provisión para adaptación de la parcela: debe ajustarse al presupuesto específico para evitar duplicar la cimentación estándar incluida.",
+        "image": "assets/models/resources/modular-home-i-home-160-cover.webp",
+        "plan": "assets/models/resources/modular-home-i-home-160-plan.png",
+        "resources": [
+          {
+            "label": "Ficha oficial guardada el 23/12/2026",
+            "url": "assets/models/resources/modular-home-i-home-160-resource-0.pdf"
+          },
+          {
+            "label": "interior: dormitorio",
+            "url": "assets/models/resources/modular-home-i-home-160-resource-2.webp"
+          },
+          {
+            "label": "interior: salón",
+            "url": "assets/models/resources/modular-home-i-home-160-resource-3.webp"
+          },
+          {
+            "label": "interior: baño",
+            "url": "assets/models/resources/modular-home-i-home-160-resource-4.webp"
+          },
+          {
+            "label": "exterior: perspectiva lateral",
+            "url": "assets/models/resources/modular-home-i-home-160-resource-5.webp"
+          },
+          {
+            "label": "exterior: vista aérea",
+            "url": "assets/models/resources/modular-home-i-home-160-resource-6.webp"
+          }
+        ]
       }
     ],
     "simulatorAssumptions": {

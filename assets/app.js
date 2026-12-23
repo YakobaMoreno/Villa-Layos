@@ -13,7 +13,7 @@ const views = [
   ["about", "i", "About"]
 ];
 
-const BUILD = "20261222-10";
+const BUILD = "20261223-1";
 const parcelViews = [["parcelas", "Listado"], ["ficha", "Ficha"], ["topografia", "Topografía"], ["comparativa", "Comparativa"], ["costes", "Costes"]];
 const houseViews = [["vivienda", "Concepto"], ["sistemas", "Sistemas"], ["proveedores", "Proveedores"], ["modelos", "Modelos"]];
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -698,7 +698,7 @@ function drawHouseCards() {
           ${item.price != null && item.vatIncluded !== true ? `<p class="source">Comparación: ${money.format(housePriceWithVat(item))}, aplicando el IVA estimado del simulador (${num.format((budgetAssumptions().houseVat ?? 0.1)*100)} %). El tipo depende del contrato y de la naturaleza de la operación; confirmar con el proveedor. <a href="https://www3.agenciatributaria.gob.es/Sede/iva/iva-operaciones-inmobiliarias/que-tipo-se-aplica-obras-viviendas/obras-construccion-rehabilitacion.html" target="_blank" rel="noreferrer">Criterio AEAT</a>.</p>` : ""}
           <div class="model-resource-links">
             ${item.image ? pdfButton(item.image, "Ver imagen") : ""}
-            ${item.plan ? pdfButton(item.plan, "Ver plano") : ""}
+            ${item.plan ? pdfButton(item.plan, esc(item.planLabel || "Ver plano")) : ""}
             ${(item.resources || []).map((resource) => pdfButton(resource.url, esc(resource.label))).join("")}
             ${pdfButton(item.url, esc(item.webLabel || "Abrir web"))}
           </div>

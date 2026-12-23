@@ -69,6 +69,20 @@ test('Cube actualizado: precio técnico integrado y aerotermia sin duplicar', ()
   assert.equal(run('houseCatalog().find(m=>m.id==="modular-home-mh-105-diseno").price'),177000);
 });
 
+test('I-HOME terminadas y planos contrastados; MH90 retirada sin romper la selección', () => {
+  const run = app();
+  for (const [size, price] of [[105,178500],[125,212000],[135,227000],[160,241000]]) {
+    const model = JSON.parse(run(`JSON.stringify(houseCatalog().find(m=>m.id==="modular-home-i-home-${size}"))`));
+    assert.equal(model.price,price);
+    assert.ok(model.plan && model.image && model.resources.some(r=>r.url.endsWith('.pdf')));
+  }
+  assert.equal(run('houseCatalog().some(m=>m.id==="modularhome-mh90")'),false);
+  run('localStorage.setItem(simStorageKey("house"),"modularhome-mh90")');
+  assert.ok(run('Number.isFinite(selectedBudget().budget.total)'));
+  assert.equal(run('houseCatalog().filter(m=>m.id.startsWith("findnido-cisne") && m.plan).length'),0);
+  assert.ok(run('houseCatalog().find(m=>m.id==="cidark-alaior").plan'));
+});
+
 test('el cálculo municipal utiliza el suelo y el tipo editados', () => {
   const run = app();
   run('localStorage.setItem(incomeStorageKey(DATA.incomeAssets[0].id, "cadastralLandValue"), "0")');
