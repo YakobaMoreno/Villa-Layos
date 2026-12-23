@@ -13,7 +13,7 @@ const views = [
   ["about", "i", "About"]
 ];
 
-const BUILD = "20261223-1";
+const BUILD = "20261223-2";
 const parcelViews = [["parcelas", "Listado"], ["ficha", "Ficha"], ["topografia", "Topografía"], ["comparativa", "Comparativa"], ["costes", "Costes"]];
 const houseViews = [["vivienda", "Concepto"], ["sistemas", "Sistemas"], ["proveedores", "Proveedores"], ["modelos", "Modelos"]];
 const money = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -42,7 +42,13 @@ const slopeBadge = (parcel) => {
 };
 const pdfButton = (href, label = "Abrir PDF") => href ? `<a class="button-link" href="${encodeURI(href)}" target="_blank" rel="noreferrer">${label}</a>` : `<span class="source">Enlace pendiente de verificar</span>`;
 const reportCount = () => DATA.parcels.filter((p) => p.topography?.hasReport).length;
-const houseCatalog = () => DATA.house.catalog || [];
+const houseCatalog = () => (DATA.house.catalog || []).map((model) => {
+  if (!model.configurationOptions?.length) return model;
+  const option = model.configurationOptions.find((item) => item.id === localStorage.getItem(simStorageKey(`configuration:${model.id}`))) || model.configurationOptions[0];
+  return { ...model, configurationId: option.id, price: option.price,
+    priceLabel: `${money.format(option.price)} · IVA incluido · ${option.label} · media nacional` };
+});
+const modelConfigurationSelect = (model, id) => model?.configurationOptions?.length ? `<div class="model-configuration"><label for="${id}">Estructura y revestimiento · referencia sin cocina</label><select id="${id}">${model.configurationOptions.map((option) => `<option value="${esc(option.id)}" ${option.id === model.configurationId ? "selected" : ""}>${esc(option.label)} · ${money.format(option.price)}</option>`).join("")}</select><p class="source">Precio observado el 23/12/2026, con promoción y media nacional; confirmar Toledo. Cocina y extras se configuran en la web del fabricante.</p></div>` : "";
 const housePriceWithVat = (house) => {
   if (!house || house.price == null) return null;
   if (house.vatIncluded === true) return Math.round(house.price);
@@ -695,6 +701,7 @@ function drawHouseCards() {
         <div class="model-detail">
           ${item.webStatus === "pendiente" || item.webStatus === "historico" ? `<p class="badge warn">${item.webStatus === "historico" ? "Referencia histórica" : "Enlace / modelo pendiente de verificar"}</p>` : ""}
           <p><strong>Precio y alcance de referencia</strong><br>${esc(item.priceLabel)}</p>
+          ${modelConfigurationSelect(item, "modelConfiguration")}
           ${item.price != null && item.vatIncluded !== true ? `<p class="source">Comparación: ${money.format(housePriceWithVat(item))}, aplicando el IVA estimado del simulador (${num.format((budgetAssumptions().houseVat ?? 0.1)*100)} %). El tipo depende del contrato y de la naturaleza de la operación; confirmar con el proveedor. <a href="https://www3.agenciatributaria.gob.es/Sede/iva/iva-operaciones-inmobiliarias/que-tipo-se-aplica-obras-viviendas/obras-construccion-rehabilitacion.html" target="_blank" rel="noreferrer">Criterio AEAT</a>.</p>` : ""}
           <div class="model-resource-links">
             ${item.image ? pdfButton(item.image, "Ver imagen") : ""}
@@ -727,7 +734,16 @@ function drawHouseCards() {
     const item = catalog.find((model) => model.id === button.dataset.modelId);
     $("#modelDialogTitle").textContent = `${item.provider} · ${item.model}`;
     $("#modelDialogBody").replaceChildren(button.parentElement.querySelector("template").content.cloneNode(true));
-    $("#modelDialog").showModal();
+    if (!$("#modelDialog").open) $("#modelDialog").showModal();
+    const configuration = $("#modelConfiguration");
+    if (configuration) configuration.onchange = (event) => {
+      localStorage.setItem(simStorageKey(`configuration:${item.id}`), event.target.value);
+      drawHouseCards();
+      renderSimulador(); renderInicio(); renderResumen(); renderViabilidad();
+      const updatedButton = $$("#houseCards .model-open").find((node) => node.dataset.modelId === item.id);
+      if (updatedButton) { updatedButton.click(); $("#modelConfiguration").focus(); }
+      else $("#modelDialog").close();
+    };
   }));
   $("#modelDialogClose").onclick = () => $("#modelDialog").close();
   $("#modelDialog").onclick = (event) => { if (event.target === event.currentTarget) event.currentTarget.close(); };
@@ -762,6 +778,7 @@ function renderSimulador() {
       <div class="selector-card"><label for="simParcelSelect">Parcela</label><select id="simParcelSelect">${DATA.parcels.map((p) => `<option value="${p.id}" ${p.id === parcel.id ? "selected" : ""}>${esc(p.name)} · ${money.format(acquisitionCost(p))}</option>`).join("")}</select></div>
       <div class="selector-card"><label for="simHouseSelect">Vivienda</label><select id="simHouseSelect">${catalog.map((item) => `<option value="${item.id}" ${item.id === house?.id ? "selected" : ""} ${item.price == null ? "disabled" : ""}>${esc(item.provider)} · ${esc(item.model)} · ${esc(item.priceLabel)}</option>`).join("")}</select></div>
     </div>
+    ${modelConfigurationSelect(house, "simHouseConfiguration")}
     ${budget ? `
       <div class="grid cols-4">
         ${stat("Parcela lista", money.format(budget.parcelReady), parcel.name)}
@@ -801,6 +818,11 @@ function renderSimulador() {
     renderResumen();
     renderViabilidad();
   });
+  const configuration = $("#simHouseConfiguration");
+  if (configuration) configuration.onchange = (event) => {
+    localStorage.setItem(simStorageKey(`configuration:${house.id}`), event.target.value);
+    renderSimulador(); renderInicio(); renderResumen(); renderViabilidad(); drawHouseCards();
+  };
 }
 
 function renderViabilidad() {

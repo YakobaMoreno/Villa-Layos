@@ -79,8 +79,28 @@ test('I-HOME terminadas y planos contrastados; MH90 retirada sin romper la selec
   assert.equal(run('houseCatalog().some(m=>m.id==="modularhome-mh90")'),false);
   run('localStorage.setItem(simStorageKey("house"),"modularhome-mh90")');
   assert.ok(run('Number.isFinite(selectedBudget().budget.total)'));
-  assert.equal(run('houseCatalog().filter(m=>m.id.startsWith("findnido-cisne") && m.plan).length'),0);
   assert.ok(run('houseCatalog().find(m=>m.id==="cidark-alaior").plan'));
+});
+
+test('Cisne: tallas y 27 precios verificados; configuración persistente y presupuesto sincronizado', () => {
+  const run = app();
+  for (const [id,area,price] of [['findnido-cisne',108.47,251787],['findnido-cisne-m',126.81,283158],['findnido-cisne-l',142,309140]]) {
+    const model=JSON.parse(run(`JSON.stringify(houseCatalog().find(m=>m.id==="${id}"))`));
+    assert.equal(model.area,area); assert.equal(model.price,price);
+    assert.equal(model.configurationOptions.length,9);
+    assert.ok(model.plan.endsWith('.svg'));
+    assert.equal(new Set(model.configurationOptions.map(o=>o.id)).size,9);
+  }
+  run('localStorage.setItem(simStorageKey("house"),"findnido-cisne")');
+  const before=run('selectedBudget().budget.total');
+  run('localStorage.setItem(simStorageKey("configuration:findnido-cisne"),"concrete-palilleria")');
+  assert.equal(run('simulationSelection().house.price'),294145);
+  assert.equal(run('housePriceWithVat(simulationSelection().house)'),294145);
+  assert.ok(run('selectedBudget().budget.total')>before);
+  assert.equal(run('houseCatalog().find(m=>m.id==="findnido-cisne-m").price'),283158);
+  assert.equal(run('houseCatalog().find(m=>m.id==="findnido-cisne-config-108").price'),373255);
+  run('localStorage.setItem(simStorageKey("configuration:findnido-cisne"),"unknown")');
+  assert.equal(run('simulationSelection().house.price'),251787);
 });
 
 test('el cálculo municipal utiliza el suelo y el tipo editados', () => {

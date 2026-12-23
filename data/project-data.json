@@ -2066,25 +2066,245 @@
           {
             "label": "Otra vista",
             "url": "assets/models/resources/findnido-cisne-1.jpeg"
+          },
+          {
+            "label": "Configurar cocinas, baños y extras en FindNido",
+            "url": "https://findnido.com/configurator/cisne"
           }
         ],
         "provider": "FindNido",
-        "model": "Cisne",
+        "model": "Cisne S · 2 dormitorios",
         "area": 108.47,
         "price": 251787,
         "vatIncluded": true,
-        "priceLabel": "Desde 251.787 EUR · IVA incluido",
+        "priceLabel": "Desde 251,787 EUR · IVA incluido · acero y sin revestimiento · media nacional",
         "url": "https://findnido.com/catalogo/cisne",
         "fit": "premium-controlado",
-        "confidence": "ficha y plano publicados discrepantes; confirmar versión",
-        "included": "Modelo Cisne de 108,47 m² y dos dormitorios. Precio de partida de vivienda sobre rasante con IVA.",
-        "excluded": "Terreno, obra civil, cimentación, acometidas, saneamiento, piscina y mobiliario aparte. Validar extras de configuración.",
-        "notes": "Más caro pero potencialmente menos sorpresas si el alcance se confirma cerrado. Plano correcto pendiente: el fabricante publica una planta de 4 dormitorios y 135,87 m² útiles que no corresponde a esta ficha de 2 dormitorios y 108,47 m².",
+        "confidence": "Talla, plano y 9 combinaciones de estructura/revestimiento contrastados en el configurador oficial.",
+        "included": "Referencia del configurador: vivienda, ventilación doble flujo, obra gris, proyecto técnico e IVA, con descuento online. Base sin cocina y con acabados de baño incluidos.",
+        "excluded": "Terreno, cocina, extras y acabados exteriores adicionales. Confirmar obra civil concreta, movimiento de tierras, acometidas, licencias y alcance contractual para Layos.",
+        "notes": "Precios observados el 23/12/2026, sin provincia elegida (media nacional), con campaña online anunciada hasta el 31/12/2026; no son presupuesto para Toledo. Revestimientos: sin revestimiento, palillería y cerámica. Cocinas: sin cocina (base), Grafito, Perla o Verde Oscuro; el fabricante muestra +15.000 EUR para cada cocina equipada, antes del recálculo final de impuestos/descuentos. Baños: Beige, Grafito, Gris o Perla, elegibles por baño e incluidos. Extras opcionales: radiante/refrescante, domótica, aire acondicionado, pérgola, piscina, FV 8 kW, pavimentos, vallado y puertas. El precio aquí no incorpora esos extras ni la cocina. La partida comparativa técnica y la provisión conjunta de cimentación/movimiento de tierras deben revisarse frente al alcance de obra gris/proyecto ya incluido para evitar duplicidades; no se eliminan capítulos completos sin confirmar su cobertura. La descripción comercial estática conserva datos contradictorios: para talla y superficie se ha usado el configurador y el plano específico.",
         "coveredChapters": [],
         "imageSource": "https://oovsenoqllohheqlhuqq.supabase.co/storage/v1/object/public/houses/cisne/default/MAIN_MIN/1787934551621_qprw8j.webp",
-        "reviewedAt": "2026-12-22",
+        "reviewedAt": "2026-12-23",
         "image": "assets/models/findnido-cisne.jpg",
-        "webStatus": "pendiente"
+        "webStatus": "verificado",
+        "areaLabel": "108.47 m² construidos + 38,73 m² de porches; 1 planta, 2 dormitorios y 2 baños",
+        "configurationOptions": [
+          {
+            "id": "steel-base",
+            "label": "Steel frame · sin revestimiento",
+            "price": 251787
+          },
+          {
+            "id": "wood-base",
+            "label": "Madera · sin revestimiento",
+            "price": 268790
+          },
+          {
+            "id": "wood-palilleria",
+            "label": "Madera · palillería",
+            "price": 277142
+          },
+          {
+            "id": "wood-ceramica",
+            "label": "Madera · cerámica",
+            "price": 274756
+          },
+          {
+            "id": "steel-palilleria",
+            "label": "Steel frame · palillería",
+            "price": 260139
+          },
+          {
+            "id": "steel-ceramica",
+            "label": "Steel frame · cerámica",
+            "price": 257753
+          },
+          {
+            "id": "concrete-base",
+            "label": "Hormigón · sin revestimiento",
+            "price": 285792
+          },
+          {
+            "id": "concrete-palilleria",
+            "label": "Hormigón · palillería",
+            "price": 294145
+          },
+          {
+            "id": "concrete-ceramica",
+            "label": "Hormigón · cerámica",
+            "price": 291758
+          }
+        ],
+        "plan": "assets/models/resources/findnido-cisne-s-plan.svg",
+        "planLabel": "Plano oficial Cisne S · 2 dormitorios",
+        "sourceUrl": "https://findnido.com/configurator/cisne",
+        "imageCaption": "Imagen publicada para la familia Cisne; el plano de esta ficha corresponde a la talla indicada. Acabados y extras de la imagen pueden no estar incluidos."
+      },
+      {
+        "id": "findnido-cisne-m",
+        "resources": [
+          {
+            "label": "Otra vista",
+            "url": "assets/models/resources/findnido-cisne-1.jpeg"
+          },
+          {
+            "label": "Configurar cocinas, baños y extras en FindNido",
+            "url": "https://findnido.com/configurator/cisne"
+          }
+        ],
+        "provider": "FindNido",
+        "model": "Cisne M · 3 dormitorios",
+        "area": 126.81,
+        "price": 283158,
+        "vatIncluded": true,
+        "priceLabel": "Desde 283,158 EUR · IVA incluido · acero y sin revestimiento · media nacional",
+        "url": "https://findnido.com/catalogo/cisne",
+        "fit": "premium-controlado",
+        "confidence": "Talla, plano y 9 combinaciones de estructura/revestimiento contrastados en el configurador oficial.",
+        "included": "Referencia del configurador: vivienda, ventilación doble flujo, obra gris, proyecto técnico e IVA, con descuento online. Base sin cocina y con acabados de baño incluidos.",
+        "excluded": "Terreno, cocina, extras y acabados exteriores adicionales. Confirmar obra civil concreta, movimiento de tierras, acometidas, licencias y alcance contractual para Layos.",
+        "notes": "Precios observados el 23/12/2026, sin provincia elegida (media nacional), con campaña online anunciada hasta el 31/12/2026; no son presupuesto para Toledo. Revestimientos: sin revestimiento, palillería y cerámica. Cocinas: sin cocina (base), Grafito, Perla o Verde Oscuro; el fabricante muestra +15.000 EUR para cada cocina equipada, antes del recálculo final de impuestos/descuentos. Baños: Beige, Grafito, Gris o Perla, elegibles por baño e incluidos. Extras opcionales: radiante/refrescante, domótica, aire acondicionado, pérgola, piscina, FV 8 kW, pavimentos, vallado y puertas. El precio aquí no incorpora esos extras ni la cocina. La partida comparativa técnica y la provisión conjunta de cimentación/movimiento de tierras deben revisarse frente al alcance de obra gris/proyecto ya incluido para evitar duplicidades; no se eliminan capítulos completos sin confirmar su cobertura. La descripción comercial estática conserva datos contradictorios: para talla y superficie se ha usado el configurador y el plano específico.",
+        "coveredChapters": [],
+        "imageSource": "https://oovsenoqllohheqlhuqq.supabase.co/storage/v1/object/public/houses/cisne/default/MAIN_MIN/1787934551621_qprw8j.webp",
+        "reviewedAt": "2026-12-23",
+        "image": "assets/models/findnido-cisne.jpg",
+        "webStatus": "verificado",
+        "areaLabel": "126.81 m² construidos + 38,73 m² de porches; 1 planta, 3 dormitorios y 2 baños",
+        "configurationOptions": [
+          {
+            "id": "steel-base",
+            "label": "Steel frame · sin revestimiento",
+            "price": 283158
+          },
+          {
+            "id": "wood-base",
+            "label": "Madera · sin revestimiento",
+            "price": 303035
+          },
+          {
+            "id": "wood-palilleria",
+            "label": "Madera · palillería",
+            "price": 312800
+          },
+          {
+            "id": "wood-ceramica",
+            "label": "Madera · cerámica",
+            "price": 310010
+          },
+          {
+            "id": "steel-palilleria",
+            "label": "Steel frame · palillería",
+            "price": 292922
+          },
+          {
+            "id": "steel-ceramica",
+            "label": "Steel frame · cerámica",
+            "price": 290132
+          },
+          {
+            "id": "concrete-base",
+            "label": "Hormigón · sin revestimiento",
+            "price": 322913
+          },
+          {
+            "id": "concrete-palilleria",
+            "label": "Hormigón · palillería",
+            "price": 332677
+          },
+          {
+            "id": "concrete-ceramica",
+            "label": "Hormigón · cerámica",
+            "price": 329887
+          }
+        ],
+        "plan": "assets/models/resources/findnido-cisne-m-plan.svg",
+        "planLabel": "Plano oficial Cisne M · 3 dormitorios",
+        "sourceUrl": "https://findnido.com/configurator/cisne",
+        "imageCaption": "Imagen publicada para la familia Cisne; el plano de esta ficha corresponde a la talla indicada. Acabados y extras de la imagen pueden no estar incluidos."
+      },
+      {
+        "id": "findnido-cisne-l",
+        "resources": [
+          {
+            "label": "Otra vista",
+            "url": "assets/models/resources/findnido-cisne-1.jpeg"
+          },
+          {
+            "label": "Configurar cocinas, baños y extras en FindNido",
+            "url": "https://findnido.com/configurator/cisne"
+          }
+        ],
+        "provider": "FindNido",
+        "model": "Cisne L · 4 dormitorios",
+        "area": 142,
+        "price": 309140,
+        "vatIncluded": true,
+        "priceLabel": "Desde 309,140 EUR · IVA incluido · acero y sin revestimiento · media nacional",
+        "url": "https://findnido.com/catalogo/cisne",
+        "fit": "premium-controlado",
+        "confidence": "Talla, plano y 9 combinaciones de estructura/revestimiento contrastados en el configurador oficial.",
+        "included": "Referencia del configurador: vivienda, ventilación doble flujo, obra gris, proyecto técnico e IVA, con descuento online. Base sin cocina y con acabados de baño incluidos.",
+        "excluded": "Terreno, cocina, extras y acabados exteriores adicionales. Confirmar obra civil concreta, movimiento de tierras, acometidas, licencias y alcance contractual para Layos.",
+        "notes": "Precios observados el 23/12/2026, sin provincia elegida (media nacional), con campaña online anunciada hasta el 31/12/2026; no son presupuesto para Toledo. Revestimientos: sin revestimiento, palillería y cerámica. Cocinas: sin cocina (base), Grafito, Perla o Verde Oscuro; el fabricante muestra +15.000 EUR para cada cocina equipada, antes del recálculo final de impuestos/descuentos. Baños: Beige, Grafito, Gris o Perla, elegibles por baño e incluidos. Extras opcionales: radiante/refrescante, domótica, aire acondicionado, pérgola, piscina, FV 8 kW, pavimentos, vallado y puertas. El precio aquí no incorpora esos extras ni la cocina. La partida comparativa técnica y la provisión conjunta de cimentación/movimiento de tierras deben revisarse frente al alcance de obra gris/proyecto ya incluido para evitar duplicidades; no se eliminan capítulos completos sin confirmar su cobertura. La descripción comercial estática conserva datos contradictorios: para talla y superficie se ha usado el configurador y el plano específico.",
+        "coveredChapters": [],
+        "imageSource": "https://oovsenoqllohheqlhuqq.supabase.co/storage/v1/object/public/houses/cisne/default/MAIN_MIN/1787934551621_qprw8j.webp",
+        "reviewedAt": "2026-12-23",
+        "image": "assets/models/findnido-cisne.jpg",
+        "webStatus": "verificado",
+        "areaLabel": "142 m² construidos + 38,73 m² de porches; 1 planta, 4 dormitorios y 2 baños",
+        "configurationOptions": [
+          {
+            "id": "steel-base",
+            "label": "Steel frame · sin revestimiento",
+            "price": 309140
+          },
+          {
+            "id": "wood-base",
+            "label": "Madera · sin revestimiento",
+            "price": 331399
+          },
+          {
+            "id": "wood-palilleria",
+            "label": "Madera · palillería",
+            "price": 342333
+          },
+          {
+            "id": "wood-ceramica",
+            "label": "Madera · cerámica",
+            "price": 339209
+          },
+          {
+            "id": "steel-palilleria",
+            "label": "Steel frame · palillería",
+            "price": 320074
+          },
+          {
+            "id": "steel-ceramica",
+            "label": "Steel frame · cerámica",
+            "price": 316950
+          },
+          {
+            "id": "concrete-base",
+            "label": "Hormigón · sin revestimiento",
+            "price": 353657
+          },
+          {
+            "id": "concrete-palilleria",
+            "label": "Hormigón · palillería",
+            "price": 364591
+          },
+          {
+            "id": "concrete-ceramica",
+            "label": "Hormigón · cerámica",
+            "price": 361467
+          }
+        ],
+        "plan": "assets/models/resources/findnido-cisne-l-plan.svg",
+        "planLabel": "Plano oficial Cisne L · 4 dormitorios",
+        "sourceUrl": "https://findnido.com/configurator/cisne",
+        "imageCaption": "Imagen publicada para la familia Cisne; el plano de esta ficha corresponde a la talla indicada. Acabados y extras de la imagen pueden no estar incluidos."
       },
       {
         "id": "findnido-gavilan-127",
@@ -2281,10 +2501,10 @@
         "priceLabel": "373.255 EUR · configuración archivada, no tarifa actual",
         "url": "https://findnido.com/catalogo/cisne",
         "fit": "premium-controlado",
-        "confidence": "ficha y plano publicados discrepantes; confirmar versión",
+        "confidence": "Configuración histórica; precio y extras pendientes de actualización",
         "included": "Configuración guardada: 2 hab/2 baños, porches 38,73 m2, cocina, baños, pavimento, vallado, puertas, doble flujo, suelo radiante/refrescante, domótica, aire acondicionado, FV 8 kW, obra gris, seguridad, estudios técnicos, IVA y proyecto técnico.",
         "excluded": "Terreno aparte; confirmar acometidas reales, tasas municipales, licencia, geotécnico/topográfico si no quedan totalmente incluidos y coste final tras proyecto.",
-        "notes": "Configuración guardada del proyecto. La web actual confirma el modelo, pero no permite acreditar ese precio para hormigón + palillería. Pedir actualización del presupuesto. Plano correcto pendiente: el fabricante publica una planta de 4 dormitorios y 135,87 m² útiles que no corresponde a esta ficha de 2 dormitorios y 108,47 m².",
+        "notes": "Configuración guardada del proyecto: conservar como presupuesto histórico, sin confundir con las tarifas base actuales. El configurador actual distingue tallas S/M/L; esta referencia corresponde a S. Acabados y extras personalizados pendientes de contrastar con una oferta vigente.",
         "coveredChapters": [
           "foundation",
           "climate",
@@ -2298,7 +2518,9 @@
         ],
         "reviewedAt": "2026-12-22",
         "image": "assets/models/findnido-cisne-config-108.jpg",
-        "webStatus": "pendiente"
+        "webStatus": "historico",
+        "plan": "assets/models/resources/findnido-cisne-s-plan.svg",
+        "planLabel": "Plano base Cisne S · adaptación personalizada por confirmar"
       },
       {
         "id": "resan-z2",
